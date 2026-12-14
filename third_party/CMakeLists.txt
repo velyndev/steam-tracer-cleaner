@@ -20,7 +20,7 @@ set(FACET_BUILD_CONSUMER_TEST OFF)
 
 FetchContent_Declare(facet
     GIT_REPOSITORY https://github.com/velyndev/imgui-facet.git
-    GIT_TAG        6efdc2274976500aad0694d1970aef38c808e640
+    GIT_TAG        8d58a69bf5fd5e1008fb1f48c3362161079e1b4d
 )
 FetchContent_MakeAvailable(facet)
 
