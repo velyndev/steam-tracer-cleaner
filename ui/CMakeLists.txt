@@ -7,6 +7,7 @@ add_library(stc_ui STATIC
     fonts.cpp
     language.cpp
     language_menu.cpp
+    tour.cpp
     pages/cleanup_page.cpp
     pages/cleanup_jobs.cpp
     pages/cleanup_dev_states.cpp

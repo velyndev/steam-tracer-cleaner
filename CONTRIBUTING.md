@@ -79,7 +79,7 @@ $exe = "build\release\bin\steam-tracer-cleaner.exe"
 | Option | What it does |
 |---|---|
 | `--capture <dir>` | Writes one PNG per page and theme into `<dir>`, plus `capture.log`. |
-| `--selftest` | Clicks every sidebar item, checks the layout rules, opens and closes the command palette, switches the theme and the language. Exit code 0 means it passed. |
+| `--selftest` | Clicks every sidebar item, checks the layout rules, opens and closes the command palette, switches the theme and the language, walks through the tour. Exit code 0 means it passed. |
 | `--page <id>` | Only one page: `cleanup`, `backups`, `exclusions`, `audit`, `configs`, `settings`. |
 | `--theme light\|dark\|both` | Which theme to capture. |
 | `--size WxH`, `--scale f` | Window size and interface scale. |
@@ -107,7 +107,7 @@ core/         cleaning logic: the 34 cleanup items (targets.cpp), profiles (prof
 core/i18n/    the translation calls, plural rules and the .po reader
 platform/     thin Win32 wrappers: registry, filesystem, processes, known folders
 ui/           the Facet app shell (title bar, sidebar, command palette, update dialog),
-              appearance, language and fonts, the language menu, shared page helpers (common.hpp)
+              appearance, language and fonts, the language menu, the tour, shared page helpers (common.hpp)
 ui/pages/     one file set per page: cleanup, backups, exclusions, audit, configs, settings
 translations/ one .po file per language, compiled into the exe (see its README)
 scripts/      translations.py: texts from the source into the .po files, and their check

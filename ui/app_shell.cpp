@@ -26,6 +26,7 @@
 #include "ui/pages/configs_page.hpp"
 #include "ui/pages/exclusions_page.hpp"
 #include "ui/pages/settings_page.hpp"
+#include "ui/tour.hpp"
 
 namespace stc::ui {
 namespace {
@@ -53,14 +54,15 @@ struct PageEntry {
     Page page;
     const char* label;
     const char* icon;
+    tour::Mark mark;  // what the tour points at
 };
 constexpr std::array<PageEntry, stc::app::kPageCount> kPages{{
-    {Page::Cleanup, N_("Cleanup"), "trash"},
-    {Page::Backups, N_("Backups"), "undo"},
-    {Page::Exclusions, N_("Exclusions"), "lock"},
-    {Page::Audit, N_("Audit"), "eye"},
-    {Page::Configs, N_("Configs"), "file"},
-    {Page::Settings, N_("Settings"), "settings"},
+    {Page::Cleanup, N_("Cleanup"), "trash", tour::Mark::Cleanup},
+    {Page::Backups, N_("Backups"), "undo", tour::Mark::Backups},
+    {Page::Exclusions, N_("Exclusions"), "lock", tour::Mark::Exclusions},
+    {Page::Audit, N_("Audit"), "eye", tour::Mark::Audit},
+    {Page::Configs, N_("Configs"), "file", tour::Mark::Configs},
+    {Page::Settings, N_("Settings"), "settings", tour::Mark::Settings},
 }};
 
 // The title bar activity indicator. A job shows only after it has run this long (seconds), so the
@@ -138,6 +140,7 @@ void draw_title_bar(AppState& state, HostWindow& host) {
         g_shell.palette_open = true;
     }
     g_debug.palette_button = last_item_rect();
+    tour::mark(tour::Mark::TitleItems);
     ImGui::SameLine();
     draw_language_menu(state);
     g_debug.language_button = language_menu_button();
@@ -178,6 +181,7 @@ void sidebar_item(AppState& state, const PageEntry& entry) {
         state.current_page = entry.page;
     }
     g_debug.sidebar_items[static_cast<int>(entry.page)] = last_item_rect();
+    tour::mark(entry.mark);
 }
 
 void draw_sidebar(AppState& state, float height_px) {
@@ -306,6 +310,7 @@ enum class Command {
     OpenBackups,
     OpenLogs,
     OpenRepository,
+    StartTour,
     ThemeSystem,
     ThemeLight,
     ThemeDark,
@@ -344,6 +349,7 @@ void run_command(AppState& state, Command command) {
             }
             break;
         case Command::OpenRepository: open_url(kRepoUrl); break;
+        case Command::StartTour: tour::start(state); break;
         case Command::ThemeSystem: set_theme(state, stc::app::ThemeChoice::System); break;
         case Command::ThemeLight: set_theme(state, stc::app::ThemeChoice::Light); break;
         case Command::ThemeDark: set_theme(state, stc::app::ThemeChoice::Dark); break;
@@ -367,6 +373,7 @@ void draw_command_palette(AppState& state) {
         {.label = tr("Open the backups folder"), .icon = facet::Icon("folder"), .group = tr("Folders")},
         {.label = tr("Open the log folder"), .icon = facet::Icon("folder"), .group = tr("Folders")},
         {.label = tr("Open the repository on GitHub"), .icon = assets::github(), .group = tr("About")},
+        {.label = tr("Start the tour"), .icon = facet::Icon("info"), .group = tr("About")},
         {.label = tr("Use the system theme"), .icon = facet::Icon("monitor"), .detail = theme_detail(stc::app::ThemeChoice::System), .group = tr("Appearance")},
         {.label = tr("Use the light theme"), .icon = facet::Icon("sun"), .detail = theme_detail(stc::app::ThemeChoice::Light), .group = tr("Appearance")},
         {.label = tr("Use the dark theme"), .icon = facet::Icon("moon"), .detail = theme_detail(stc::app::ThemeChoice::Dark), .group = tr("Appearance")},
@@ -377,7 +384,9 @@ void draw_command_palette(AppState& state) {
     int picked = -1;
     facet::CommandPaletteOptions options;
     options.placeholder = tr("Type a command");
-    options.openShortcut = open_shortcut;
+    if (!tour::active()) {
+        options.openShortcut = open_shortcut;
+    }
     const std::span<const facet::ChoiceItem> shown(commands, std::size(commands) - (i18n::current_language() == "en" ? 1 : 0));
     if (facet::CommandPalette("##palette", &g_shell.palette_open, &picked, shown, options) && picked >= 0) {
         run_command(state, static_cast<Command>(picked));
@@ -393,7 +402,8 @@ void draw_update_flow(AppState& state) {
     }
     const std::string& tag = state.update_result->latest_tag;
     // Not behind a dialog that opened by itself: the toast would be gone before it is seen.
-    if (!g_shell.update_toast_shown && !state.update_modal_dismissed_this_session && !translations_intro_pending(state)) {
+    if (!g_shell.update_toast_shown && !state.update_modal_dismissed_this_session && !translations_intro_pending(state) &&
+        !tour::pending(state)) {
         const std::string text = trf("Steam Tracer Cleaner {version} is available", tag);
         const std::string description = trf("You have {version}.", stc::core::kAppVersionTag);
         g_shell.update_toast = facet::ShowToast(text.c_str(), {.tone = facet::Tone::Accent,
@@ -538,6 +548,7 @@ bool draw_app(AppState& state, HostWindow& host) {
     draw_translation_dialogs(state);
     draw_update_flow(state);
     draw_close_notice(state);
+    tour::draw(state, origin.y);
     return true;
 }
 

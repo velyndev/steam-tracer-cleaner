@@ -39,6 +39,8 @@ and restored. No installer and no telemetry, and nothing about you leaves your m
 - The search icon in the title bar opens the command palette (**Ctrl+K**). It goes to any
   page, re-detects Steam, opens the backups or log folder, opens the repository and switches
   the theme or the language.
+- A new installation starts with a short tour: a bubble with an arrow at each part of the app, with
+  Next, Back and Skip tour. It comes once. Settings > About starts it again.
 - 13 languages: English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Türkçe,
   Русский, Українська, 简体中文, 日本語 and 한국어. The flag at the top right switches the language and
   the theme. The translations are AI generated: a wrong text can be corrected in the app and sent

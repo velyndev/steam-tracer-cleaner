@@ -11,6 +11,9 @@ described on the [Releases](https://github.com/velyndev/steam-tracer-cleaner/rel
 - **Corrections welcome.** The translations are AI generated and can contain mistakes. "Correct a
   translation" fixes a text on your PC and can send it to the project. Merged corrections arrive
   without a new release ("Update translations" in Settings turns that off).
+- **A tour for new users.** After the first start, bubbles with arrows show the main parts of the
+  app. It comes once and only for new installations; "Start the tour" in Settings, under About,
+  shows it to everyone else.
 - Facet, the UI framework, is updated to 0.1.0.
 
 ## 2.0.0 (2026-11-23)

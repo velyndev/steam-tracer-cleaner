@@ -10,32 +10,37 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_page.cpp
-#: ui/pages/settings_page.cpp
 msgid "Cleanup"
 msgstr "清理"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/backups_page.cpp
 msgid "Backups"
 msgstr "备份"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/exclusions_page.cpp
 msgid "Exclusions"
 msgstr "排除项"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/audit_page.cpp
 msgid "Audit"
 msgstr "检查"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/configs_page.cpp
 msgid "Configs"
 msgstr "配置"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/settings_page.cpp
 msgid "Settings"
 msgstr "设置"
@@ -146,6 +151,12 @@ msgstr "在 GitHub 上打开仓库"
 #: ui/pages/settings_page.cpp
 msgid "About"
 msgstr "关于"
+
+#: ui/app_shell.cpp
+#: ui/tour.cpp
+#: ui/pages/settings_page.cpp
+msgid "Start the tour"
+msgstr "开始导览"
 
 #: ui/app_shell.cpp
 msgid "Use the system theme"
@@ -313,6 +324,7 @@ msgid "Cancel"
 msgstr "取消"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Close"
 msgstr "关闭"
 
@@ -358,10 +370,12 @@ msgid "Reset"
 msgstr "重置"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Back"
 msgstr "返回"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Next"
 msgstr "下一步"
 
@@ -601,6 +615,7 @@ msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" u
 msgstr "翻译可能包含错误。如需修正，请在旗帜按钮下选择“更正翻译”。更正后的文本会立即显示，您还可以将其发送到 GitHub 上的项目，供所有人使用。"
 
 #: ui/language_menu.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_summary.cpp
 msgid "Done"
 msgstr "完成"
@@ -622,6 +637,70 @@ msgstr "主题"
 #: ui/language_menu.cpp
 msgid "The translations are AI generated and can contain mistakes."
 msgstr "翻译由 AI 生成，可能包含错误。"
+
+#: ui/tour.cpp
+msgid "Choose how much to remove"
+msgstr "选择要删除多少内容"
+
+#: ui/tour.cpp
+msgid "Look first, then clean"
+msgstr "先查看，再清理"
+
+#: ui/tour.cpp
+msgid "Commands and language"
+msgstr "命令和语言"
+
+#: ui/tour.cpp
+msgid "Removes what Steam leaves on this PC, from caches to saved sign-ins. Steam was not found yet: install it or start it once, then re-detect it here."
+msgstr "删除 Steam 在这台电脑上留下的内容，从缓存到已保存的登录信息。目前尚未找到 Steam：请安装或启动一次 Steam，然后在此处重新检测。"
+
+#: ui/tour.cpp
+msgid "Quick Clean removes only what Steam rebuilds by itself. Account Reset also signs accounts out, Full Wipe deletes game saves too, and Game Reset clears the games you pick."
+msgstr "“快速清理”只删除 Steam 会自行重建的内容。“帐户重置”还会让帐户退出登录，“完全清除”会进一步删除游戏存档，“游戏重置”则清除您所选游戏的数据。"
+
+#: ui/tour.cpp
+msgid "Here you see how much goes before anything happens. Review items lists every file, and with Back up first on you can undo the cleanup."
+msgstr "在执行任何操作之前，您可以在这里看到将删除多少内容。“查看项目”会列出每个文件。开启“先备份”后，您可以撤销清理。"
+
+#: ui/tour.cpp
+msgid "Every cleanup with a backup shows up here. Restore puts its files and settings back where they were."
+msgstr "每次带备份的清理都会显示在这里。“还原”会将其中的文件和设置放回原处。"
+
+#: ui/tour.cpp
+msgid "What no cleanup may touch: the accounts you want to keep, and any file, folder or registry entry."
+msgstr "任何清理都不得触碰的内容：您要保留的帐户，以及任意文件、文件夹或注册表条目。"
+
+#: ui/tour.cpp
+msgid "Shows what Steam and your browsers keep about your accounts on this PC. It only looks and changes nothing."
+msgstr "显示 Steam 和浏览器在这台电脑上保存了哪些与您的帐户有关的内容。此功能只查看，不会更改任何内容。"
+
+#: ui/tour.cpp
+msgid "Keep your autoexec files and CS2 video settings in one place and install them into a game with one click."
+msgstr "将您的 autoexec 文件和 CS2 视频设置集中保存在一处，一键即可安装到游戏中。"
+
+#: ui/tour.cpp
+msgid "The magnifier finds every page and command, also with Ctrl+K. The flag changes the language and the theme."
+msgstr "放大镜可以查找所有页面和命令，也可以按 Ctrl+K。旗帜按钮用于更改语言和主题。"
+
+#: ui/tour.cpp
+msgid "Choose how many backups to keep, whether Quick Clean runs when you sign in to Windows, and how the app looks. You can start this tour again here."
+msgstr "选择保留多少个备份、登录 Windows 时是否运行“快速清理”，以及应用的外观。您可以在这里再次开始导览。"
+
+#: ui/tour.cpp
+msgid "Skip tour"
+msgstr "跳过导览"
+
+#: ui/tour.cpp
+msgid "Welcome to Steam Tracer Cleaner"
+msgstr "欢迎使用 Steam Tracer Cleaner"
+
+#: ui/tour.cpp
+msgid "A short tour shows you the main parts of the app and what they are for. You can leave it at any time and start it again in Settings, under About."
+msgstr "简短的导览会介绍应用的主要部分及其用途。您可以随时退出，并在“设置”的“关于”中重新开始。"
+
+#: ui/tour.cpp
+msgid "{step} of {total}"
+msgstr "第 {step} 步，共 {total} 步"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2162,6 +2241,14 @@ msgstr "源代码"
 #: ui/pages/settings_page.cpp
 msgid "Releases"
 msgstr "发布版本"
+
+#: ui/pages/settings_page.cpp
+msgid "Tour of the app"
+msgstr "应用导览"
+
+#: ui/pages/settings_page.cpp
+msgid "Shows the main parts of the app again."
+msgstr "再次介绍应用的主要部分。"
 
 #: ui/pages/settings_page.cpp
 msgid "Purple"

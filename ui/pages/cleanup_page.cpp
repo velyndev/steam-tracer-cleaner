@@ -21,6 +21,7 @@
 #include "ui/common.hpp"
 #include "ui/pages/cleanup_state.hpp"
 #include "ui/pages/cleanup_view.hpp"
+#include "ui/tour.hpp"
 
 // --- Shared helpers (cleanup_view.hpp) -------------------------------------------------------------
 
@@ -240,6 +241,7 @@ void draw_profile_section(AppState& state, float width_px) {
         state.selected_profile_index = index;
         apply_profile(state);
     }
+    tour::mark(tour::Mark::Profiles);
 }
 
 void draw_full_wipe_alert(AppState& state, float width_px) {
@@ -452,6 +454,7 @@ void draw_pinned_summary(AppState& state, PageState& ps, PlanStatus status, floa
         // The bands are the page's block gap, so the gaps around the card match every other block.
         stc::ui::page_block_gap();
         draw_summary_card(state, ps, status, width_px);
+        tour::mark(tour::Mark::Clean);
         stc::ui::page_block_gap();
     }
     ImGui::EndChild();

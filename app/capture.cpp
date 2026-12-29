@@ -45,6 +45,7 @@
 #include "ui/fonts.hpp"
 #include "ui/language.hpp"
 #include "ui/language_menu.hpp"
+#include "ui/tour.hpp"
 
 namespace stc::app {
 namespace {
@@ -518,6 +519,7 @@ bool init_state(AppState& state, const Options& o, DevLog& log) {
     state.ui_scale = o.scale;
     state.language = o.language;
     state.translations_intro_seen = true;  // nothing opens by itself in a dev run
+    state.tour_seen = true;
     log.line("steam: %s", state.install ? "found" : "not found");
     if (!o.fixture.empty() && state.install) {
         // What the fixture gives the planner: every target, with the fixture's ignore list.
@@ -547,6 +549,7 @@ bool init_state(AppState& state, const Options& o, DevLog& log) {
 // The states of --state that belong to the shell; the pages read theirs from state.dev_state.
 void open_dev_state(AppState& state) {
     ui::reset_language_menu();
+    ui::tour::reset();
     if (state.dev_state == "language-menu") {
         ui::open_language_menu();
     } else if (state.dev_state == "language-intro") {
@@ -557,6 +560,10 @@ void open_dev_state(AppState& state) {
         state.update_result = stc::core::update_check::Result{"v9.9.9", true};
         state.update_modal_dismissed_this_session = true;  // no toast next to it
         ui::open_update_dialog();
+    } else if (state.dev_state == "tour-welcome") {
+        ui::tour::show_step(state, -1);
+    } else if (state.dev_state.starts_with("tour-")) {
+        ui::tour::show_step(state, std::atoi(state.dev_state.c_str() + 5) - 1);
     }
 }
 
@@ -669,6 +676,60 @@ public:
     // The page column: the first page card of the last frame (when the page drew one) starts at
     // the header's left edge and ends at the header's right edge, which the trailing actions end
     // at too, whether the page body overflows or not.
+    // Takes the tour in every language, from the current page and back to it, with the keyboard; then
+    // leaves it in the ways there are.
+    bool tour_ok(const char* where) {
+        const Page from = state_.current_page;
+        char what[160];
+        for (const i18n::Language& language : i18n::languages()) {
+            state_.language = language.code;
+            ui::tour::start(state_);
+            screen_.frames(state_, 6);
+            if (!check(ui::tour::step() == -1, "the tour opens with its welcome")) return false;
+            key(ImGuiKey_Enter);
+            const int count = ui::tour::step_count(state_);
+            for (int i = 0; i < count; ++i) {
+                screen_.frames(state_, 4);
+                std::snprintf(what, sizeof(what), "Enter opens step %d of the tour (%s, %s)", i + 1, language.code, where);
+                if (!check(ui::tour::step() == i, what)) return false;
+                const ui::tour::Placement& p = ui::tour::placement();
+                const ImVec2 window = ImGui::GetMainViewport()->Size;
+                std::snprintf(what, sizeof(what), "the bubble of step %d is inside the window (%s, %s)", i + 1, language.code, where);
+                if (!check(p.bubble_min.x >= 0.0F && p.bubble_min.y >= 0.0F && p.bubble_max.x <= window.x &&
+                               p.bubble_max.y <= window.y && p.bubble_max.x > p.bubble_min.x, what)) return false;
+                std::snprintf(what, sizeof(what), "it points at something it does not cover (%s, %s)", language.code, where);
+                // Where the window has no room for both, it may reach over the edge of what it points at.
+                const float across = std::min(p.bubble_max.x, p.target_max.x) - std::max(p.bubble_min.x, p.target_min.x);
+                const float down = std::min(p.bubble_max.y, p.target_max.y) - std::max(p.bubble_min.y, p.target_min.y);
+                const float height = p.target_max.y - p.target_min.y;
+                const bool room = height + (p.bubble_max.y - p.bubble_min.y) < window.y * 0.7F;
+                if (across > 0.0F && down > 0.0F) {
+                    log_.line("  step %d, %s, %s: the bubble covers %.0f of %.0f px", i + 1, language.code, where,
+                              static_cast<double>(down), static_cast<double>(height));
+                }
+                if (!check(height > 10.0F && (across <= 0.0F || down <= (room ? 0.0F : height * 0.25F)), what)) return false;
+                key(ImGuiKey_Enter);
+            }
+            if (!check(!ui::tour::active() && state_.current_page == from, "the tour ends on the page it was started from")) return false;
+        }
+        state_.language = "en";
+        ui::tour::show_step(state_, 1);
+        screen_.frames(state_, 6);
+        key(ImGuiKey_K, true);
+        if (!check(!ui::shell_debug().palette_open, "Ctrl+K rests during the tour")) return false;
+        const Page during = state_.current_page;
+        click(ui::shell_debug().sidebar_items[static_cast<int>(Page::Configs)].center());
+        if (!check(state_.current_page == during && ui::tour::step() == 1, "a click beside the bubble does nothing")) return false;
+        key(ImGuiKey_Escape);
+        if (!check(!ui::tour::active() && state_.tour_seen, "Escape leaves the tour")) return false;
+        ui::tour::start(state_);
+        screen_.frames(state_, 6);
+        key(ImGuiKey_Escape);
+        if (!check(!ui::tour::active(), "Escape leaves the welcome")) return false;
+        state_.current_page = from;
+        screen_.frames(state_, 6);
+        return true;
+    }
     bool edges_ok(const char* page) {
         const ui::PageLayoutDebug& d = ui::page_layout_debug();
         const int last = ImGui::GetFrameCount() - 1;
@@ -899,6 +960,7 @@ public:
         }
         state_.language = "en";
         screen_.frames(state_, 6);
+        if (!tour_ok("the start size")) return 1;
         if (!errors_ok("changing the language reports no Dear ImGui or Facet error")) return 1;
 
         // The sidebar turns into the icon rail at the minimum window size.
@@ -914,6 +976,7 @@ public:
         if (!check(screen_.settle_jobs(state_), "the jobs of 'settings' finish at 760 x 520")) return 1;
         screen_.frames(state_, 10);
         if (!edges_ok("settings at 760 x 520")) return 1;
+        if (!tour_ok("760 x 520")) return 1;
         // The page body scrolls: the wheel over it moves the content, not only the bar.
         {
             const ui::PageLayoutDebug& before = ui::page_layout_debug();

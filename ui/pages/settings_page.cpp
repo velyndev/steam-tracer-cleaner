@@ -26,6 +26,7 @@
 #include "ui/language.hpp"
 #include "ui/language_menu.hpp"
 #include "ui/pages/settings_widgets.hpp"
+#include "ui/tour.hpp"
 
 namespace stc::ui::pages {
 namespace {
@@ -172,7 +173,10 @@ constexpr RowSpec kAppVersionRow{.label = N_("Version"), .description = nullptr,
 constexpr RowSpec kRepoRow{.label = N_("Source code"), .description = nullptr, .keywords = "github repository about"};
 constexpr RowSpec kReleasesRow{
     .label = N_("Releases"), .description = nullptr, .keywords = "download changelog github about"};
-constexpr RowSpec kAboutRows[] = {kAppVersionRow, kRepoRow, kReleasesRow};
+constexpr RowSpec kTourRow{.label = N_("Tour of the app"),
+                           .description = N_("Shows the main parts of the app again."),
+                           .keywords = "help guide introduction first start"};
+constexpr RowSpec kAboutRows[] = {kAppVersionRow, kTourRow, kRepoRow, kReleasesRow};
 
 constexpr std::span<const RowSpec> kSectionRows[kSectionCount] = {
     kAppearanceRows, kLanguageRows, kCleanupRows, kAutomationRows, kUpdateRows, kSteamRows, kStorageRows, kAboutRows};
@@ -819,12 +823,18 @@ void storage_section(AppState& state, bool scroll_here) {
 
 // --- About ---------------------------------------------------------------------------------------
 
-void about_section(bool scroll_here) {
+void about_section(AppState& state, bool scroll_here) {
     SectionCard card(kAbout, scroll_here);
     if (card.begin(kAppVersionRow)) {
         const std::string version = std::string("Steam Tracer Cleaner ") + stc::core::kAppVersion;  // i18n: not shown
         settings_widgets::align_text_to_control();
         facet::StyledText(version.c_str());
+        card.end();
+    }
+    if (card.begin(kTourRow)) {
+        if (facet::Button(trl("Start the tour"))) {
+            tour::start(state);
+        }
         card.end();
     }
     if (card.begin(kRepoRow)) {
@@ -889,7 +899,7 @@ void draw_settings_page(AppState& state) {
         if (shown[kUpdates]) updates_section(state, here(kUpdates), dev);
         if (!steam_first && shown[kSteam]) steam_section(state, here(kSteam));
         if (shown[kStorage]) storage_section(state, here(kStorage));
-        if (shown[kAbout]) about_section(here(kAbout));
+        if (shown[kAbout]) about_section(state, here(kAbout));
         facet::EndSettingsSearch();
 
         if (std::none_of(std::begin(shown), std::end(shown), [](bool b) { return b; })) {

@@ -10,32 +10,37 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_page.cpp
-#: ui/pages/settings_page.cpp
 msgid "Cleanup"
 msgstr "Temizlik"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/backups_page.cpp
 msgid "Backups"
 msgstr "Yedekler"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/exclusions_page.cpp
 msgid "Exclusions"
 msgstr "Hariç tutulanlar"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/audit_page.cpp
 msgid "Audit"
 msgstr "Denetim"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/configs_page.cpp
 msgid "Configs"
 msgstr "Yapılandırmalar"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/settings_page.cpp
 msgid "Settings"
 msgstr "Ayarlar"
@@ -146,6 +151,12 @@ msgstr "GitHub'daki depoyu aç"
 #: ui/pages/settings_page.cpp
 msgid "About"
 msgstr "Hakkında"
+
+#: ui/app_shell.cpp
+#: ui/tour.cpp
+#: ui/pages/settings_page.cpp
+msgid "Start the tour"
+msgstr "Turu başlat"
 
 #: ui/app_shell.cpp
 msgid "Use the system theme"
@@ -319,6 +330,7 @@ msgid "Cancel"
 msgstr "İptal"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Close"
 msgstr "Kapat"
 
@@ -364,10 +376,12 @@ msgid "Reset"
 msgstr "Sıfırla"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Back"
 msgstr "Geri"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Next"
 msgstr "İleri"
 
@@ -608,6 +622,7 @@ msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" u
 msgstr "Hata içerebilirler. Bir hatayı düzeltmek için bayrak düğmesinin altındaki \"Çeviriyi düzelt\" seçeneğini kullanın. Düzeltilen metin hemen görünür ve bunu herkes için GitHub'daki projeye gönderebilirsiniz."
 
 #: ui/language_menu.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_summary.cpp
 msgid "Done"
 msgstr "Bitti"
@@ -629,6 +644,70 @@ msgstr "Tema"
 #: ui/language_menu.cpp
 msgid "The translations are AI generated and can contain mistakes."
 msgstr "Çeviriler yapay zekâ ile oluşturuldu ve hata içerebilir."
+
+#: ui/tour.cpp
+msgid "Choose how much to remove"
+msgstr "Ne kadarının kaldırılacağını seçin"
+
+#: ui/tour.cpp
+msgid "Look first, then clean"
+msgstr "Önce bakın, sonra temizleyin"
+
+#: ui/tour.cpp
+msgid "Commands and language"
+msgstr "Komutlar ve dil"
+
+#: ui/tour.cpp
+msgid "Removes what Steam leaves on this PC, from caches to saved sign-ins. Steam was not found yet: install it or start it once, then re-detect it here."
+msgstr "Önbelleklerden kayıtlı girişlere kadar, Steam'in bu bilgisayarda bıraktıklarını kaldırır. Steam henüz bulunamadı: yükleyin veya bir kez başlatın, ardından buradan yeniden algılayın."
+
+#: ui/tour.cpp
+msgid "Quick Clean removes only what Steam rebuilds by itself. Account Reset also signs accounts out, Full Wipe deletes game saves too, and Game Reset clears the games you pick."
+msgstr "Hızlı temizlik yalnızca Steam'in kendiliğinden yeniden oluşturduklarını kaldırır. Hesap sıfırlama ayrıca hesapların oturumunu kapatır, Tam silme oyun kayıtlarını da siler, Oyun sıfırlama ise seçtiğiniz oyunların verilerini siler."
+
+#: ui/tour.cpp
+msgid "Here you see how much goes before anything happens. Review items lists every file, and with Back up first on you can undo the cleanup."
+msgstr "Hiçbir şey yapılmadan önce ne kadarının kaldırılacağını burada görürsünüz. \"Öğeleri incele\" her dosyayı listeler, \"Önce yedekle\" açıksa temizliği geri alabilirsiniz."
+
+#: ui/tour.cpp
+msgid "Every cleanup with a backup shows up here. Restore puts its files and settings back where they were."
+msgstr "Yedek alınan her temizlik burada görünür. \"Geri yükle\", dosyaları ve ayarları eski yerlerine koyar."
+
+#: ui/tour.cpp
+msgid "What no cleanup may touch: the accounts you want to keep, and any file, folder or registry entry."
+msgstr "Hiçbir temizliğin dokunamayacağı şeyler: korumak istediğiniz hesaplar ve istediğiniz dosya, klasör veya kayıt defteri girdisi."
+
+#: ui/tour.cpp
+msgid "Shows what Steam and your browsers keep about your accounts on this PC. It only looks and changes nothing."
+msgstr "Steam'in ve tarayıcılarınızın hesaplarınız hakkında bu bilgisayarda neler tuttuğunu gösterir. Yalnızca bakar, hiçbir şeyi değiştirmez."
+
+#: ui/tour.cpp
+msgid "Keep your autoexec files and CS2 video settings in one place and install them into a game with one click."
+msgstr "Autoexec dosyalarınızı ve CS2 video ayarlarınızı tek yerde tutun ve tek tıklamayla bir oyuna yükleyin."
+
+#: ui/tour.cpp
+msgid "The magnifier finds every page and command, also with Ctrl+K. The flag changes the language and the theme."
+msgstr "Büyüteç her sayfayı ve komutu bulur, Ctrl+K ile de açılır. Bayrak dili ve temayı değiştirir."
+
+#: ui/tour.cpp
+msgid "Choose how many backups to keep, whether Quick Clean runs when you sign in to Windows, and how the app looks. You can start this tour again here."
+msgstr "Kaç yedeğin saklanacağını, Windows'ta oturum açtığınızda Hızlı temizlik yapılıp yapılmayacağını ve uygulamanın görünümünü seçin. Bu turu buradan yeniden başlatabilirsiniz."
+
+#: ui/tour.cpp
+msgid "Skip tour"
+msgstr "Turu atla"
+
+#: ui/tour.cpp
+msgid "Welcome to Steam Tracer Cleaner"
+msgstr "Steam Tracer Cleaner'a hoş geldiniz"
+
+#: ui/tour.cpp
+msgid "A short tour shows you the main parts of the app and what they are for. You can leave it at any time and start it again in Settings, under About."
+msgstr "Kısa bir tur, uygulamanın ana bölümlerini ve ne işe yaradıklarını gösterir. İstediğiniz zaman çıkabilir ve Ayarlar sayfasındaki Hakkında bölümünden yeniden başlatabilirsiniz."
+
+#: ui/tour.cpp
+msgid "{step} of {total}"
+msgstr "{step} / {total}"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2196,6 +2275,14 @@ msgstr "Kaynak kodu"
 #: ui/pages/settings_page.cpp
 msgid "Releases"
 msgstr "Sürümler"
+
+#: ui/pages/settings_page.cpp
+msgid "Tour of the app"
+msgstr "Uygulama turu"
+
+#: ui/pages/settings_page.cpp
+msgid "Shows the main parts of the app again."
+msgstr "Uygulamanın ana bölümlerini yeniden gösterir."
 
 #: ui/pages/settings_page.cpp
 msgid "Purple"

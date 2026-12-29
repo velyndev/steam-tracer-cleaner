@@ -10,32 +10,37 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_page.cpp
-#: ui/pages/settings_page.cpp
 msgid "Cleanup"
 msgstr "Очистка"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/backups_page.cpp
 msgid "Backups"
 msgstr "Резервные копии"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/exclusions_page.cpp
 msgid "Exclusions"
 msgstr "Исключения"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/audit_page.cpp
 msgid "Audit"
 msgstr "Аудит"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/configs_page.cpp
 msgid "Configs"
 msgstr "Конфиги"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/settings_page.cpp
 msgid "Settings"
 msgstr "Настройки"
@@ -146,6 +151,12 @@ msgstr "Открыть репозиторий на GitHub"
 #: ui/pages/settings_page.cpp
 msgid "About"
 msgstr "О программе"
+
+#: ui/app_shell.cpp
+#: ui/tour.cpp
+#: ui/pages/settings_page.cpp
+msgid "Start the tour"
+msgstr "Начать обзор"
 
 #: ui/app_shell.cpp
 msgid "Use the system theme"
@@ -325,6 +336,7 @@ msgid "Cancel"
 msgstr "Отмена"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Close"
 msgstr "Закрыть"
 
@@ -370,10 +382,12 @@ msgid "Reset"
 msgstr "Сбросить"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Back"
 msgstr "Назад"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Next"
 msgstr "Далее"
 
@@ -615,6 +629,7 @@ msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" u
 msgstr "Они могут содержать ошибки. Чтобы исправить текст, выберите «Исправить перевод» под кнопкой с флагом. Исправленный текст появится сразу, и его можно отправить в проект на GitHub для всех."
 
 #: ui/language_menu.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_summary.cpp
 msgid "Done"
 msgstr "Готово"
@@ -636,6 +651,70 @@ msgstr "Тема"
 #: ui/language_menu.cpp
 msgid "The translations are AI generated and can contain mistakes."
 msgstr "Переводы созданы ИИ и могут содержать ошибки."
+
+#: ui/tour.cpp
+msgid "Choose how much to remove"
+msgstr "Выберите, сколько удалить"
+
+#: ui/tour.cpp
+msgid "Look first, then clean"
+msgstr "Сначала посмотрите, потом очищайте"
+
+#: ui/tour.cpp
+msgid "Commands and language"
+msgstr "Команды и язык"
+
+#: ui/tour.cpp
+msgid "Removes what Steam leaves on this PC, from caches to saved sign-ins. Steam was not found yet: install it or start it once, then re-detect it here."
+msgstr "Удаляет то, что Steam оставляет на этом ПК, от кэша до сохранённых входов. Steam пока не найден: установите его или запустите один раз, затем повторите поиск здесь."
+
+#: ui/tour.cpp
+msgid "Quick Clean removes only what Steam rebuilds by itself. Account Reset also signs accounts out, Full Wipe deletes game saves too, and Game Reset clears the games you pick."
+msgstr "«Быстрая очистка» удаляет только то, что Steam сам создаёт заново. «Сброс аккаунтов» ещё и выполняет выход из аккаунтов, «Полное стирание» удаляет также сохранения игр, а «Сброс игр» очищает выбранные вами игры."
+
+#: ui/tour.cpp
+msgid "Here you see how much goes before anything happens. Review items lists every file, and with Back up first on you can undo the cleanup."
+msgstr "Здесь видно, сколько будет удалено, ещё до начала очистки. «Просмотр элементов» показывает каждый файл, а с включённым параметром «Сначала копия» очистку можно отменить."
+
+#: ui/tour.cpp
+msgid "Every cleanup with a backup shows up here. Restore puts its files and settings back where they were."
+msgstr "Здесь появляется каждая очистка с резервной копией. Кнопка «Восстановить» возвращает её файлы и настройки туда, где они были."
+
+#: ui/tour.cpp
+msgid "What no cleanup may touch: the accounts you want to keep, and any file, folder or registry entry."
+msgstr "То, что не тронет ни одна очистка: аккаунты, которые вы хотите сохранить, и любые файлы, папки и записи реестра."
+
+#: ui/tour.cpp
+msgid "Shows what Steam and your browsers keep about your accounts on this PC. It only looks and changes nothing."
+msgstr "Показывает, что Steam и ваши браузеры хранят о ваших аккаунтах на этом ПК. Это только просмотр, ничего не меняется."
+
+#: ui/tour.cpp
+msgid "Keep your autoexec files and CS2 video settings in one place and install them into a game with one click."
+msgstr "Храните файлы autoexec и настройки видео CS2 в одном месте и устанавливайте их в игру одним нажатием."
+
+#: ui/tour.cpp
+msgid "The magnifier finds every page and command, also with Ctrl+K. The flag changes the language and the theme."
+msgstr "Лупа находит любую страницу и команду, её также открывает Ctrl+K. Флаг меняет язык и тему."
+
+#: ui/tour.cpp
+msgid "Choose how many backups to keep, whether Quick Clean runs when you sign in to Windows, and how the app looks. You can start this tour again here."
+msgstr "Выберите, сколько резервных копий хранить, должна ли «Быстрая очистка» запускаться при входе в Windows и как выглядит приложение. Здесь же можно снова начать этот обзор."
+
+#: ui/tour.cpp
+msgid "Skip tour"
+msgstr "Пропустить обзор"
+
+#: ui/tour.cpp
+msgid "Welcome to Steam Tracer Cleaner"
+msgstr "Добро пожаловать в Steam Tracer Cleaner"
+
+#: ui/tour.cpp
+msgid "A short tour shows you the main parts of the app and what they are for. You can leave it at any time and start it again in Settings, under About."
+msgstr "Короткий обзор покажет основные части приложения и их назначение. Его можно прервать в любой момент и снова начать в настройках, в разделе «О программе»."
+
+#: ui/tour.cpp
+msgid "{step} of {total}"
+msgstr "{step} из {total}"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2230,6 +2309,14 @@ msgstr "Исходный код"
 #: ui/pages/settings_page.cpp
 msgid "Releases"
 msgstr "Релизы"
+
+#: ui/pages/settings_page.cpp
+msgid "Tour of the app"
+msgstr "Обзор приложения"
+
+#: ui/pages/settings_page.cpp
+msgid "Shows the main parts of the app again."
+msgstr "Снова показывает основные части приложения."
 
 #: ui/pages/settings_page.cpp
 msgid "Purple"

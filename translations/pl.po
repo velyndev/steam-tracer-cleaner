@@ -10,32 +10,37 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_page.cpp
-#: ui/pages/settings_page.cpp
 msgid "Cleanup"
 msgstr "Czyszczenie"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/backups_page.cpp
 msgid "Backups"
 msgstr "Kopie zapasowe"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/exclusions_page.cpp
 msgid "Exclusions"
 msgstr "Wykluczenia"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/audit_page.cpp
 msgid "Audit"
 msgstr "Audyt"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/configs_page.cpp
 msgid "Configs"
 msgstr "Konfiguracje"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/settings_page.cpp
 msgid "Settings"
 msgstr "Ustawienia"
@@ -146,6 +151,12 @@ msgstr "Otwórz repozytorium na GitHubie"
 #: ui/pages/settings_page.cpp
 msgid "About"
 msgstr "O programie"
+
+#: ui/app_shell.cpp
+#: ui/tour.cpp
+#: ui/pages/settings_page.cpp
+msgid "Start the tour"
+msgstr "Rozpocznij przewodnik"
 
 #: ui/app_shell.cpp
 msgid "Use the system theme"
@@ -325,6 +336,7 @@ msgid "Cancel"
 msgstr "Anuluj"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Close"
 msgstr "Zamknij"
 
@@ -370,10 +382,12 @@ msgid "Reset"
 msgstr "Resetuj"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Back"
 msgstr "Wstecz"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Next"
 msgstr "Dalej"
 
@@ -615,6 +629,7 @@ msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" u
 msgstr "Mogą zawierać błędy. Aby poprawić tekst, wybierz „Popraw tłumaczenie” pod przyciskiem z flagą. Poprawiony tekst widać od razu, a poprawkę możesz wysłać do projektu na GitHubie dla wszystkich."
 
 #: ui/language_menu.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_summary.cpp
 msgid "Done"
 msgstr "Gotowe"
@@ -636,6 +651,70 @@ msgstr "Motyw"
 #: ui/language_menu.cpp
 msgid "The translations are AI generated and can contain mistakes."
 msgstr "Tłumaczenia są generowane przez AI i mogą zawierać błędy."
+
+#: ui/tour.cpp
+msgid "Choose how much to remove"
+msgstr "Wybierz, ile usunąć"
+
+#: ui/tour.cpp
+msgid "Look first, then clean"
+msgstr "Najpierw sprawdź, potem wyczyść"
+
+#: ui/tour.cpp
+msgid "Commands and language"
+msgstr "Polecenia i język"
+
+#: ui/tour.cpp
+msgid "Removes what Steam leaves on this PC, from caches to saved sign-ins. Steam was not found yet: install it or start it once, then re-detect it here."
+msgstr "Usuwa to, co Steam zostawia na tym komputerze, od pamięci podręcznej po zapisane logowania. Nie znaleziono jeszcze Steam: zainstaluj go lub uruchom raz, a potem wykryj go tutaj ponownie."
+
+#: ui/tour.cpp
+msgid "Quick Clean removes only what Steam rebuilds by itself. Account Reset also signs accounts out, Full Wipe deletes game saves too, and Game Reset clears the games you pick."
+msgstr "Szybkie czyszczenie usuwa tylko to, co Steam sam odtwarza. Reset kont także wylogowuje konta, Pełne wymazanie usuwa też zapisy gier, a Reset gier czyści wybrane przez Ciebie gry."
+
+#: ui/tour.cpp
+msgid "Here you see how much goes before anything happens. Review items lists every file, and with Back up first on you can undo the cleanup."
+msgstr "Tutaj widzisz, ile zostanie usunięte, zanim cokolwiek się stanie. „Przejrzyj elementy” pokazuje każdy plik, a z włączoną opcją „Najpierw kopia” możesz cofnąć czyszczenie."
+
+#: ui/tour.cpp
+msgid "Every cleanup with a backup shows up here. Restore puts its files and settings back where they were."
+msgstr "Tutaj pojawia się każde czyszczenie z kopią zapasową. „Przywróć” umieszcza pliki i ustawienia z powrotem tam, gdzie były."
+
+#: ui/tour.cpp
+msgid "What no cleanup may touch: the accounts you want to keep, and any file, folder or registry entry."
+msgstr "To, czego nie ruszy żadne czyszczenie: konta, które chcesz zachować, oraz dowolne pliki, foldery i wpisy rejestru."
+
+#: ui/tour.cpp
+msgid "Shows what Steam and your browsers keep about your accounts on this PC. It only looks and changes nothing."
+msgstr "Pokazuje, co Steam i Twoje przeglądarki przechowują o Twoich kontach na tym komputerze. Tylko sprawdza i niczego nie zmienia."
+
+#: ui/tour.cpp
+msgid "Keep your autoexec files and CS2 video settings in one place and install them into a game with one click."
+msgstr "Trzymaj pliki autoexec i ustawienia wideo CS2 w jednym miejscu i instaluj je w grze jednym kliknięciem."
+
+#: ui/tour.cpp
+msgid "The magnifier finds every page and command, also with Ctrl+K. The flag changes the language and the theme."
+msgstr "Lupa znajduje każdą stronę i każde polecenie, także po naciśnięciu Ctrl+K. Flaga zmienia język i motyw."
+
+#: ui/tour.cpp
+msgid "Choose how many backups to keep, whether Quick Clean runs when you sign in to Windows, and how the app looks. You can start this tour again here."
+msgstr "Wybierz, ile kopii zapasowych zachować, czy Szybkie czyszczenie ma się uruchamiać po zalogowaniu do Windows i jak wygląda aplikacja. Tutaj możesz też ponownie uruchomić ten przewodnik."
+
+#: ui/tour.cpp
+msgid "Skip tour"
+msgstr "Pomiń przewodnik"
+
+#: ui/tour.cpp
+msgid "Welcome to Steam Tracer Cleaner"
+msgstr "Witaj w Steam Tracer Cleaner"
+
+#: ui/tour.cpp
+msgid "A short tour shows you the main parts of the app and what they are for. You can leave it at any time and start it again in Settings, under About."
+msgstr "Krótki przewodnik pokazuje główne części aplikacji i do czego służą. Możesz go przerwać w każdej chwili i uruchomić ponownie w Ustawieniach, w sekcji „O programie”."
+
+#: ui/tour.cpp
+msgid "{step} of {total}"
+msgstr "{step} z {total}"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2230,6 +2309,14 @@ msgstr "Kod źródłowy"
 #: ui/pages/settings_page.cpp
 msgid "Releases"
 msgstr "Wydania"
+
+#: ui/pages/settings_page.cpp
+msgid "Tour of the app"
+msgstr "Przewodnik po aplikacji"
+
+#: ui/pages/settings_page.cpp
+msgid "Shows the main parts of the app again."
+msgstr "Ponownie pokazuje główne części aplikacji."
 
 #: ui/pages/settings_page.cpp
 msgid "Purple"

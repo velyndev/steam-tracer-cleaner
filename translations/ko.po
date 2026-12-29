@@ -10,32 +10,37 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_page.cpp
-#: ui/pages/settings_page.cpp
 msgid "Cleanup"
 msgstr "정리"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/backups_page.cpp
 msgid "Backups"
 msgstr "백업"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/exclusions_page.cpp
 msgid "Exclusions"
 msgstr "제외 항목"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/audit_page.cpp
 msgid "Audit"
 msgstr "검사"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/configs_page.cpp
 msgid "Configs"
 msgstr "구성 파일"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/settings_page.cpp
 msgid "Settings"
 msgstr "설정"
@@ -146,6 +151,12 @@ msgstr "GitHub 저장소 열기"
 #: ui/pages/settings_page.cpp
 msgid "About"
 msgstr "정보"
+
+#: ui/app_shell.cpp
+#: ui/tour.cpp
+#: ui/pages/settings_page.cpp
+msgid "Start the tour"
+msgstr "둘러보기 시작"
 
 #: ui/app_shell.cpp
 msgid "Use the system theme"
@@ -313,6 +324,7 @@ msgid "Cancel"
 msgstr "취소"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Close"
 msgstr "닫기"
 
@@ -358,10 +370,12 @@ msgid "Reset"
 msgstr "초기화"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Back"
 msgstr "뒤로"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Next"
 msgstr "다음"
 
@@ -601,6 +615,7 @@ msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" u
 msgstr "잘못된 부분이 있을 수 있습니다. 수정하려면 깃발 버튼에서 “번역 수정”을 선택하세요. 수정한 텍스트는 바로 표시되며, 모두가 사용할 수 있도록 GitHub의 프로젝트에 보낼 수 있습니다."
 
 #: ui/language_menu.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_summary.cpp
 msgid "Done"
 msgstr "완료"
@@ -622,6 +637,70 @@ msgstr "테마"
 #: ui/language_menu.cpp
 msgid "The translations are AI generated and can contain mistakes."
 msgstr "번역은 AI로 생성되어 잘못된 부분이 있을 수 있습니다."
+
+#: ui/tour.cpp
+msgid "Choose how much to remove"
+msgstr "얼마나 삭제할지 선택"
+
+#: ui/tour.cpp
+msgid "Look first, then clean"
+msgstr "먼저 확인하고 정리하기"
+
+#: ui/tour.cpp
+msgid "Commands and language"
+msgstr "명령 및 언어"
+
+#: ui/tour.cpp
+msgid "Removes what Steam leaves on this PC, from caches to saved sign-ins. Steam was not found yet: install it or start it once, then re-detect it here."
+msgstr "캐시부터 저장된 로그인 정보까지, Steam이 이 PC에 남긴 것을 삭제합니다. 아직 Steam을 찾지 못했습니다. Steam을 설치하거나 한 번 실행한 다음 여기에서 다시 찾으세요."
+
+#: ui/tour.cpp
+msgid "Quick Clean removes only what Steam rebuilds by itself. Account Reset also signs accounts out, Full Wipe deletes game saves too, and Game Reset clears the games you pick."
+msgstr "“빠른 정리”는 Steam이 스스로 다시 만드는 것만 삭제합니다. “계정 초기화”는 계정도 로그아웃하고, “완전 삭제”는 게임 세이브까지 삭제합니다. “게임 초기화”는 선택한 게임의 데이터를 지웁니다."
+
+#: ui/tour.cpp
+msgid "Here you see how much goes before anything happens. Review items lists every file, and with Back up first on you can undo the cleanup."
+msgstr "실행하기 전에 얼마나 삭제되는지 여기에서 볼 수 있습니다. “항목 검토”에는 모든 파일이 표시되며, “먼저 백업”을 켜 두면 정리를 되돌릴 수 있습니다."
+
+#: ui/tour.cpp
+msgid "Every cleanup with a backup shows up here. Restore puts its files and settings back where they were."
+msgstr "백업을 켜고 정리한 내용은 모두 여기에 표시됩니다. “복원”을 누르면 파일과 설정이 원래 위치로 돌아갑니다."
+
+#: ui/tour.cpp
+msgid "What no cleanup may touch: the accounts you want to keep, and any file, folder or registry entry."
+msgstr "어떤 정리에서도 건드리면 안 되는 것입니다. 유지하려는 계정과 모든 파일, 폴더, 레지스트리 항목을 지정할 수 있습니다."
+
+#: ui/tour.cpp
+msgid "Shows what Steam and your browsers keep about your accounts on this PC. It only looks and changes nothing."
+msgstr "Steam과 브라우저가 계정에 관해 이 PC에 보관하는 내용을 보여 줍니다. 보기만 하고 아무것도 변경하지 않습니다."
+
+#: ui/tour.cpp
+msgid "Keep your autoexec files and CS2 video settings in one place and install them into a game with one click."
+msgstr "autoexec 파일과 CS2 비디오 설정을 한곳에 보관하고 클릭 한 번으로 게임에 설치하세요."
+
+#: ui/tour.cpp
+msgid "The magnifier finds every page and command, also with Ctrl+K. The flag changes the language and the theme."
+msgstr "돋보기로 모든 페이지와 명령을 찾을 수 있으며, Ctrl+K로도 열립니다. 깃발 버튼으로 언어와 테마를 바꿀 수 있습니다."
+
+#: ui/tour.cpp
+msgid "Choose how many backups to keep, whether Quick Clean runs when you sign in to Windows, and how the app looks. You can start this tour again here."
+msgstr "유지할 백업 수, Windows에 로그인할 때 “빠른 정리”를 실행할지 여부, 앱의 모양을 선택하세요. 이 둘러보기도 여기에서 다시 시작할 수 있습니다."
+
+#: ui/tour.cpp
+msgid "Skip tour"
+msgstr "둘러보기 건너뛰기"
+
+#: ui/tour.cpp
+msgid "Welcome to Steam Tracer Cleaner"
+msgstr "Steam Tracer Cleaner에 오신 것을 환영합니다"
+
+#: ui/tour.cpp
+msgid "A short tour shows you the main parts of the app and what they are for. You can leave it at any time and start it again in Settings, under About."
+msgstr "짧은 둘러보기로 앱의 주요 부분과 용도를 알려 드립니다. 언제든지 나갈 수 있고, “설정”의 “정보”에서 다시 시작할 수 있습니다."
+
+#: ui/tour.cpp
+msgid "{step} of {total}"
+msgstr "{step} / {total}"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2162,6 +2241,14 @@ msgstr "소스 코드"
 #: ui/pages/settings_page.cpp
 msgid "Releases"
 msgstr "릴리스"
+
+#: ui/pages/settings_page.cpp
+msgid "Tour of the app"
+msgstr "앱 둘러보기"
+
+#: ui/pages/settings_page.cpp
+msgid "Shows the main parts of the app again."
+msgstr "앱의 주요 부분을 다시 보여 줍니다."
 
 #: ui/pages/settings_page.cpp
 msgid "Purple"

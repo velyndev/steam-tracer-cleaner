@@ -10,32 +10,37 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_page.cpp
-#: ui/pages/settings_page.cpp
 msgid "Cleanup"
 msgstr "クリーンアップ"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/backups_page.cpp
 msgid "Backups"
 msgstr "バックアップ"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/exclusions_page.cpp
 msgid "Exclusions"
 msgstr "除外"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/audit_page.cpp
 msgid "Audit"
 msgstr "調査"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/configs_page.cpp
 msgid "Configs"
 msgstr "コンフィグ"
 
 #: ui/app_shell.cpp
+#: ui/tour.cpp
 #: ui/pages/settings_page.cpp
 msgid "Settings"
 msgstr "設定"
@@ -146,6 +151,12 @@ msgstr "GitHubのリポジトリを開く"
 #: ui/pages/settings_page.cpp
 msgid "About"
 msgstr "バージョン情報"
+
+#: ui/app_shell.cpp
+#: ui/tour.cpp
+#: ui/pages/settings_page.cpp
+msgid "Start the tour"
+msgstr "ツアーを開始"
 
 #: ui/app_shell.cpp
 msgid "Use the system theme"
@@ -313,6 +324,7 @@ msgid "Cancel"
 msgstr "キャンセル"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Close"
 msgstr "閉じる"
 
@@ -358,10 +370,12 @@ msgid "Reset"
 msgstr "リセット"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Back"
 msgstr "戻る"
 
 #: ui/language.cpp
+#: ui/tour.cpp
 msgid "Next"
 msgstr "次へ"
 
@@ -601,6 +615,7 @@ msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" u
 msgstr "間違いが含まれることがあります。修正するには、旗のボタンの中の「翻訳を修正」を選択してください。修正したテキストはすぐに反映され、GitHubのプロジェクトに送って全員と共有できます。"
 
 #: ui/language_menu.cpp
+#: ui/tour.cpp
 #: ui/pages/cleanup_summary.cpp
 msgid "Done"
 msgstr "完了"
@@ -622,6 +637,70 @@ msgstr "テーマ"
 #: ui/language_menu.cpp
 msgid "The translations are AI generated and can contain mistakes."
 msgstr "翻訳はAIによるもので、間違いが含まれることがあります。"
+
+#: ui/tour.cpp
+msgid "Choose how much to remove"
+msgstr "削除する範囲を選ぶ"
+
+#: ui/tour.cpp
+msgid "Look first, then clean"
+msgstr "まず確認、それからクリーンアップ"
+
+#: ui/tour.cpp
+msgid "Commands and language"
+msgstr "コマンドと言語"
+
+#: ui/tour.cpp
+msgid "Removes what Steam leaves on this PC, from caches to saved sign-ins. Steam was not found yet: install it or start it once, then re-detect it here."
+msgstr "キャッシュから保存済みのサインイン情報まで、SteamがこのPCに残したものを削除します。Steamはまだ見つかっていません。インストールするか一度起動してから、ここで再検出してください。"
+
+#: ui/tour.cpp
+msgid "Quick Clean removes only what Steam rebuilds by itself. Account Reset also signs accounts out, Full Wipe deletes game saves too, and Game Reset clears the games you pick."
+msgstr "「クイッククリーン」は、Steamが自動で作り直すものだけを削除します。「アカウントリセット」はアカウントのサインアウトも行い、「完全消去」はセーブデータも削除します。「ゲームリセット」は、選択したゲームのデータを消去します。"
+
+#: ui/tour.cpp
+msgid "Here you see how much goes before anything happens. Review items lists every file, and with Back up first on you can undo the cleanup."
+msgstr "実行する前に、どれだけ削除されるかをここで確認できます。「項目を確認」ではすべてのファイルが一覧表示されます。「先にバックアップ」をオンにしておけば、クリーンアップを元に戻せます。"
+
+#: ui/tour.cpp
+msgid "Every cleanup with a backup shows up here. Restore puts its files and settings back where they were."
+msgstr "バックアップ付きのクリーンアップは、すべてここに表示されます。「復元」を選択すると、ファイルと設定が元の場所に戻ります。"
+
+#: ui/tour.cpp
+msgid "What no cleanup may touch: the accounts you want to keep, and any file, folder or registry entry."
+msgstr "クリーンアップで一切触れないものを指定します。保持したいアカウントのほか、任意のファイル、フォルダー、レジストリエントリを指定できます。"
+
+#: ui/tour.cpp
+msgid "Shows what Steam and your browsers keep about your accounts on this PC. It only looks and changes nothing."
+msgstr "Steamとブラウザーが、アカウントについてこのPCに何を保存しているかを表示します。確認するだけで、何も変更しません。"
+
+#: ui/tour.cpp
+msgid "Keep your autoexec files and CS2 video settings in one place and install them into a game with one click."
+msgstr "autoexecファイルとCS2のビデオ設定を1か所にまとめ、ワンクリックでゲームにインストールできます。"
+
+#: ui/tour.cpp
+msgid "The magnifier finds every page and command, also with Ctrl+K. The flag changes the language and the theme."
+msgstr "虫眼鏡から、すべてのページとコマンドを検索できます。Ctrl+Kでも開けます。旗のボタンでは、言語とテーマを変更できます。"
+
+#: ui/tour.cpp
+msgid "Choose how many backups to keep, whether Quick Clean runs when you sign in to Windows, and how the app looks. You can start this tour again here."
+msgstr "保持するバックアップの数、Windowsへのサインイン時に「クイッククリーン」を実行するかどうか、アプリの外観を設定できます。このツアーもここからもう一度開始できます。"
+
+#: ui/tour.cpp
+msgid "Skip tour"
+msgstr "ツアーをスキップ"
+
+#: ui/tour.cpp
+msgid "Welcome to Steam Tracer Cleaner"
+msgstr "Steam Tracer Cleanerへようこそ"
+
+#: ui/tour.cpp
+msgid "A short tour shows you the main parts of the app and what they are for. You can leave it at any time and start it again in Settings, under About."
+msgstr "アプリの主な部分とその役割を、短いツアーで紹介します。いつでも終了でき、「設定」の「バージョン情報」からもう一度開始できます。"
+
+#: ui/tour.cpp
+msgid "{step} of {total}"
+msgstr "{step} / {total}"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2162,6 +2241,14 @@ msgstr "ソースコード"
 #: ui/pages/settings_page.cpp
 msgid "Releases"
 msgstr "リリース"
+
+#: ui/pages/settings_page.cpp
+msgid "Tour of the app"
+msgstr "アプリのツアー"
+
+#: ui/pages/settings_page.cpp
+msgid "Shows the main parts of the app again."
+msgstr "アプリの主な部分をもう一度紹介します。"
 
 #: ui/pages/settings_page.cpp
 msgid "Purple"

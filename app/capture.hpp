@@ -18,9 +18,9 @@
 //       (with the fixture) that the Configs detail column ends on the card content's right edge with
 //       nothing in its bar strip, at the start size and at 760 x 520 where it scrolls, opens and
 //       closes the command palette (Ctrl+K and Escape, and its title bar button), switches the
-//       theme through the palette, opens the language menu and shows the app in every language, and
-//       checks the narrow rail. Only
-//       navigation: nothing that cleans, restores, deletes, installs or registers is pressed.
+//       theme through the palette, opens the language menu, shows the app in every language and
+//       takes the tour in each of them, and checks the narrow rail. Only navigation: nothing that
+//       cleans, restores, deletes, installs or registers is pressed.
 //
 //   --page id        cleanup, backups, exclusions, audit, configs, settings
 //   --no-steam       Steam detection reports no install (the empty states)
@@ -32,7 +32,7 @@
 //                    page documents. The shell reads one: "shell-job" shows a fabricated
 //                    "Cleaning: 92 of 165" in the title bar activity indicator (no job runs).
 //                    Over any page: language-menu, language-intro, corrections,
-//                    update-dialog
+//                    update-dialog, tour-welcome, tour-1, tour-2 and so on (the page comes from the step)
 //                    Backups: loading, error, empty, confirm-restore, confirm-restore-steam,
 //                    confirm-delete, running, result-ok, result-failed, menu
 //   --lang code      the language of the texts: one of translations/, en (the default) or qps, a

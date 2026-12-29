@@ -21,6 +21,7 @@
 #include "ui/common.hpp"
 #include "ui/flags.hpp"
 #include "ui/language.hpp"
+#include "ui/tour.hpp"
 
 namespace stc::ui {
 namespace {
@@ -488,6 +489,7 @@ void draw_language_menu(AppState& state) {
     const ImVec2 min = ImGui::GetItemRectMin();
     const ImVec2 max = ImGui::GetItemRectMax();
     g_menu_button = {min, max};
+    tour::mark(tour::Mark::TitleItems);
     std::string code = i18n::current_language();
     if (i18n::find_language(code) == nullptr) {
         code = "en";

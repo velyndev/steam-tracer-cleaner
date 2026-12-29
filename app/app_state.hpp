@@ -101,6 +101,9 @@ struct AppState {
     std::string language;
     bool update_translations = true;        // fetch corrected texts from the repository
     bool translations_intro_seen = false;   // the one-time introduction was closed
+    // The tour was finished or skipped. It opens by itself on a new installation only: a settings
+    // file from before it existed counts as seen (load_app_settings).
+    bool tour_seen = false;
 
     // Update check result (written by the update job's completion on the UI thread).
     std::optional<stc::core::update_check::Result> update_result;
