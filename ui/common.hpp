@@ -218,7 +218,7 @@ struct ColumnScrollDebug {
     float content_top = 0.0F;    // the scrolled top of the content
     bool overflows = false;
     float facet_inset = 0.0F;    // Facet's padding
-    float facet_gutter = 0.0F;   // area right edge to Facet's own right edge: the gutter while it overflows
+    float facet_gutter = 0.0F;   // area right edge to the right edge Facet gives the content
     float inset = 0.0F;          // the app's formulas
     float gutter = 0.0F;
     float scroll_y = 0.0F;

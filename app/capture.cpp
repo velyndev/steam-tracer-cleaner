@@ -663,10 +663,9 @@ public:
                       where, c.id, static_cast<double>(c.column_left), static_cast<double>(c.column_right),
                       static_cast<double>(c.area_right), static_cast<double>(c.content_max_x),
                       c.overflows ? "overflows" : "fits", static_cast<double>(c.facet_inset), static_cast<double>(c.inset),
-                      static_cast<double>(c.facet_gutter), static_cast<double>(c.overflows ? c.gutter : c.inset));
+                      static_cast<double>(c.facet_gutter), static_cast<double>(c.gutter));
             std::snprintf(what, sizeof(what), "%s, '%s': Facet's padding and bar gutter match the app's formulas", where, c.id);
-            const float edge = c.overflows ? c.gutter : c.inset;
-            ok = check(std::abs(c.facet_inset - c.inset) <= 0.5F && std::abs(c.facet_gutter - edge) <= 0.5F &&
+            ok = check(std::abs(c.facet_inset - c.inset) <= 0.5F && std::abs(c.facet_gutter - c.gutter) <= 0.5F &&
                            std::abs(c.area_right - c.gutter - c.column_right) <= 0.5F,
                        what) && ok;
             if (std::string_view(c.id) == "##detail-scroll") {

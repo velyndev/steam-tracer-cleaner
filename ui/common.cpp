@@ -97,11 +97,11 @@ PageLayoutDebug g_layout_debug;
 
 // --- Column scroll metrics ---------------------------------------------------------------------------
 // A Facet scroll area pads its content on every side by the focus ring outset (a hairline plus the
-// focus ring width), and while its content overflows it keeps a gutter free beside its vertical
-// bar: barInset + barThicknessHover + barGap from the area's right edge, the padding inside it. Both
-// are internal to Facet (FocusRingOutset, ScrollBarGutter); these are the same formulas from public
-// tokens. Every frame the area checks them against what it measures (see ColumnScrollDebug), and
-// the selftest fails when they drift.
+// focus ring width) and, with ScrollGutter::Always, keeps a gutter free beside its vertical bar in
+// every frame: barInset + barThicknessHover + barGap from the area's right edge, the padding inside
+// it. Both sizes are internal to Facet (FocusRingOutset, ScrollBarGutter); these are the same
+// formulas from public tokens. Every frame the area checks them against what it measures (see
+// ColumnScrollDebug), and the selftest fails when they drift.
 float column_inset() {
     return facet::HairlineThickness() + std::max(1.0F, facet::PxSnapped(facet::T().metrics.focusRingWidth));
 }
@@ -394,11 +394,9 @@ bool begin_column_scroll(const char* id, float width, float height) {
     const float inset = column_inset();
     const float gutter = column_scroll_gutter();
     // The area starts one inset up and to the left of the column, so its padded content starts on
-    // the column's top-left corner, and ends one gutter right of the column. While the content
-    // overflows, Facet moves the layout's right edge in by that gutter (padding included), which is
-    // then exactly the column's right edge, and the bar runs in the strip right of the column. While
-    // it fits, the right edge is pinned to the column below, so the content edges never depend on
-    // overflow, and Facet's trial layouts (KeepsBarGutter) see the same width as every other frame.
+    // the column's top-left corner, and ends one gutter right of the column. Facet keeps that gutter
+    // free (padding included) in every frame, whether the content overflows or not, so the content's
+    // right edge is always the column's right edge and the bar runs in the strip beside it.
     ImGui::SetCursorScreenPos(ImVec2(start.x - inset, start.y - inset));
     ColumnFrame& f = g_columns[g_column_depth];
     f = ColumnFrame{};
@@ -408,7 +406,9 @@ bool begin_column_scroll(const char* id, float width, float height) {
     f.parent_max_x = parent->DC.CursorMaxPos.x;
     const float area_w = column_w + inset + gutter;
     const float area_h = column_h + inset;
-    if (!facet::BeginScrollArea(id, {.width = area_w / facet::Scale(), .height = area_h / facet::Scale()})) {
+    if (!facet::BeginScrollArea(id, {.width = area_w / facet::Scale(),
+                                     .height = area_h / facet::Scale(),
+                                     .gutter = facet::ScrollGutter::Always})) {
         parent->DC.CursorMaxPos.x = std::max(f.parent_max_x, std::min(parent->DC.CursorMaxPos.x, f.column_right));
         return false;
     }
@@ -416,7 +416,7 @@ bool begin_column_scroll(const char* id, float width, float height) {
     f.area = area;
     ++g_column_depth;
 
-    // What Facet did, for the selftest: its padding and, while the content overflows, its gutter.
+    // What Facet did, for the selftest: its padding and its gutter.
     const int frame = ImGui::GetFrameCount();
     if (g_column_debug_frame != frame) {
         g_column_debug.clear();
@@ -430,7 +430,7 @@ bool begin_column_scroll(const char* id, float width, float height) {
     d.area_right = area->Pos.x + area->Size.x;
     d.overflows = area->ScrollMax.y > 0.0F;
     d.facet_inset = area->WindowPadding.x;
-    d.facet_gutter = d.area_right - area->WorkRect.Max.x;  // the padding alone while it fits
+    d.facet_gutter = d.area_right - area->WorkRect.Max.x;
     d.inset = inset;
     d.gutter = gutter;
     d.scroll_y = area->Scroll.y;
@@ -440,9 +440,6 @@ bool begin_column_scroll(const char* id, float width, float height) {
     f.debug_index = static_cast<int>(g_column_debug.size());
     g_column_debug.push_back(d);
 
-    area->WorkRect.Max.x = f.column_right;
-    area->ContentRegionRect.Max.x = f.column_right;
-    area->ParentWorkRect.Max.x = f.column_right;
     // Only x is corrected (when Facet's padding differs from the formula); y is the scrolled
     // position.
     const ImVec2 inner = ImGui::GetCursorScreenPos();

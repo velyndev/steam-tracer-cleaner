@@ -7,9 +7,9 @@
 //
 // The window is borderless: WM_NCCALCSIZE gives the whole window to the client area and Facet
 // draws the title bar. It keeps the WS_OVERLAPPEDWINDOW style bits, so Windows still resizes it
-// from the edges, drags and snaps it, and animates minimize and maximize. The non-client hit test
-// is answered from facet::AppFrameHitTest; the maximize button answers HTMAXBUTTON so Windows
-// shows its snap layouts over it.
+// from the edges, drags and snaps it, and animates minimize and maximize. Facet answers the hit
+// test, the presses on the maximize button (HTMAXBUTTON, so Windows shows its snap layouts over
+// it) and the size limits: facet::AppFrameWindowMessage.
 
 #include <windows.h>
 
@@ -30,6 +30,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cwchar>
 #include <functional>
 #include <string>
@@ -115,7 +116,8 @@ public:
 private:
     static LRESULT CALLBACK wnd_proc_thunk(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp);
     LRESULT wnd_proc(UINT msg, WPARAM wp, LPARAM lp);
-    LRESULT hit_test(LPARAM lp) const;
+    // The system resize band, for the hit tests before the first frame.
+    LRESULT resize_band_hit(LPARAM lp) const;
     void remember_restored_rect();
 
     HWND hwnd_ = nullptr;
@@ -405,30 +407,9 @@ LRESULT CALLBACK Window::wnd_proc_thunk(HWND hwnd, UINT msg, WPARAM wp, LPARAM l
     return self->wnd_proc(msg, wp, lp);
 }
 
-LRESULT Window::hit_test(LPARAM lp) const {
+LRESULT Window::resize_band_hit(LPARAM lp) const {
     POINT pt{GET_X_LPARAM(lp), GET_Y_LPARAM(lp)};
     ScreenToClient(hwnd_, &pt);
-    if (imgui_ready_) {
-        // The app frame answers from its last frame. Only the maximize button goes to Windows
-        // (HTMAXBUTTON shows the snap layouts); minimize and close take ordinary clicks.
-        switch (facet::AppFrameHitTest(ImVec2(static_cast<float>(pt.x), static_cast<float>(pt.y)))) {
-            case facet::FrameHit::Left: return HTLEFT;
-            case facet::FrameHit::Right: return HTRIGHT;
-            case facet::FrameHit::Top: return HTTOP;
-            case facet::FrameHit::Bottom: return HTBOTTOM;
-            case facet::FrameHit::TopLeft: return HTTOPLEFT;
-            case facet::FrameHit::TopRight: return HTTOPRIGHT;
-            case facet::FrameHit::BottomLeft: return HTBOTTOMLEFT;
-            case facet::FrameHit::BottomRight: return HTBOTTOMRIGHT;
-            case facet::FrameHit::Caption: return caption_blocked_ ? HTCLIENT : HTCAPTION;
-            case facet::FrameHit::MaximizeButton: return caption_blocked_ ? HTCLIENT : HTMAXBUTTON;
-            case facet::FrameHit::MinimizeButton:
-            case facet::FrameHit::CloseButton:
-            case facet::FrameHit::Client: return HTCLIENT;
-        }
-        return HTCLIENT;
-    }
-    // Before the first frame: the system resize band along the edges.
     RECT client{};
     GetClientRect(hwnd_, &client);
     if (maximized()) {
@@ -454,6 +435,16 @@ LRESULT Window::wnd_proc(UINT msg, WPARAM wp, LPARAM lp) {
     if (imgui_ready_ && ImGui_ImplWin32_WndProcHandler(hwnd_, msg, wp, lp)) {
         return 1;
     }
+    // The messages the app frame takes part in: the hit test, the maximize button and, once a frame
+    // set them, the size limits.
+    std::intptr_t frame_result = 0;
+    if (imgui_ready_ && facet::AppFrameWindowMessage(hwnd_, msg, wp, lp, &frame_result)) {
+        // While a dialog or popup is open the title bar takes clicks, not drags.
+        if (msg == WM_NCHITTEST && caption_blocked_ && (frame_result == HTCAPTION || frame_result == HTMAXBUTTON)) {
+            return HTCLIENT;
+        }
+        return static_cast<LRESULT>(frame_result);
+    }
     switch (msg) {
         case WM_NCCALCSIZE:
             if (wp == TRUE) {
@@ -474,30 +465,14 @@ LRESULT Window::wnd_proc(UINT msg, WPARAM wp, LPARAM lp) {
             break;
 
         case WM_NCHITTEST:
-            return hit_test(lp);
+            return resize_band_hit(lp);
 
-        // Over HTMAXBUTTON Windows sends non-client button messages. The Dear ImGui backend turns
-        // non-client mouse moves into positions but not the buttons: they are passed on here and
-        // kept from DefWindowProc, so the drawn maximize button shows hover and press and reports
-        // its activation.
-        case WM_NCLBUTTONDOWN:
-        case WM_NCLBUTTONDBLCLK:
-        case WM_NCLBUTTONUP:
-            if (wp == HTMAXBUTTON && imgui_ready_) {
-                ImGui::GetIO().AddMouseButtonEvent(ImGuiMouseButton_Left, msg != WM_NCLBUTTONUP);
-                return 0;
-            }
-            break;
-
+        // Before the first frame set a minimum size.
         case WM_GETMINMAXINFO: {
             auto* mmi = reinterpret_cast<MINMAXINFO*>(lp);
-            ImVec2 min_size = imgui_ready_ ? facet::AppFrameMinSize() : ImVec2(0.0F, 0.0F);
-            if (min_size.x <= 0.0F || min_size.y <= 0.0F) {
-                const float scale = static_cast<float>(hwnd_ != nullptr ? GetDpiForWindow(hwnd_) : USER_DEFAULT_SCREEN_DPI) / 96.0F;
-                min_size = ImVec2(kMinWidth * scale, kMinHeight * scale);
-            }
-            mmi->ptMinTrackSize.x = static_cast<LONG>(std::ceil(min_size.x));
-            mmi->ptMinTrackSize.y = static_cast<LONG>(std::ceil(min_size.y));
+            const float scale = static_cast<float>(hwnd_ != nullptr ? GetDpiForWindow(hwnd_) : USER_DEFAULT_SCREEN_DPI) / 96.0F;
+            mmi->ptMinTrackSize.x = static_cast<LONG>(std::ceil(kMinWidth * scale));
+            mmi->ptMinTrackSize.y = static_cast<LONG>(std::ceil(kMinHeight * scale));
             return 0;
         }
 

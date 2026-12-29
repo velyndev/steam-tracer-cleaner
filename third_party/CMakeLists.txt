@@ -2,7 +2,7 @@
 # fetched (below) and fetches Dear ImGui, FreeType and lunasvg itself.
 
 # --- Facet -------------------------------------------------------------------------------------
-# The UI framework, pinned to one commit. To build against a local checkout instead of the
+# The UI framework, pinned to one commit (the release v0.1.0). To build against a local checkout instead of the
 # download, configure with
 #   -DFETCHCONTENT_SOURCE_DIR_FACET=C:/path/to/imgui-design-framework
 # (or put that cache variable in a CMakeUserPresets.json). The local checkout should be at the
@@ -20,7 +20,7 @@ set(FACET_BUILD_CONSUMER_TEST OFF)
 
 FetchContent_Declare(facet
     GIT_REPOSITORY https://github.com/velyndev/imgui-facet.git
-    GIT_TAG        7d29b8d4376b5350dde634a228647843f68432b1
+    GIT_TAG        642ce37346e84cd73959ec34b02764d96dfdec17
 )
 FetchContent_MakeAvailable(facet)
 
