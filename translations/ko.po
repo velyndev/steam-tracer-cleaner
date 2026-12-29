@@ -46,10 +46,6 @@ msgid "Settings"
 msgstr "설정"
 
 #: ui/app_shell.cpp
-msgid "{version} available"
-msgstr "{version} 사용 가능"
-
-#: ui/app_shell.cpp
 msgid "Command palette (Ctrl+K)"
 msgstr "명령 팔레트 (Ctrl+K)"
 
@@ -194,43 +190,6 @@ msgstr "번역 수정"
 #: ui/app_shell.cpp
 msgid "Type a command"
 msgstr "명령 입력"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available"
-msgstr "Steam Tracer Cleaner {version} 사용 가능"
-
-#: ui/app_shell.cpp
-msgid "You have {version}."
-msgstr "현재 버전은 {version}입니다."
-
-#: ui/app_shell.cpp
-msgid "View update"
-msgstr "업데이트 보기"
-
-#: ui/app_shell.cpp
-#: ui/pages/settings_page.cpp
-msgid "Open releases page"
-msgstr "릴리스 페이지 열기"
-
-#: ui/app_shell.cpp
-msgid "Skip this version"
-msgstr "이 버전 건너뛰기"
-
-#: ui/app_shell.cpp
-msgid "Later"
-msgstr "나중에"
-
-#: ui/app_shell.cpp
-msgid "Update available"
-msgstr "업데이트 있음"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available. You have {current}."
-msgstr "Steam Tracer Cleaner {version} 버전을 사용할 수 있습니다. 현재 버전은 {current}입니다."
-
-#: ui/app_shell.cpp
-msgid "The releases page lists the changes and the download."
-msgstr "릴리스 페이지에 변경 내용과 다운로드가 있습니다."
 
 #: ui/app_shell.cpp
 msgid "A running job"
@@ -701,6 +660,110 @@ msgstr "짧은 둘러보기로 앱의 주요 부분과 용도를 알려 드립�
 #: ui/tour.cpp
 msgid "{step} of {total}"
 msgstr "{step} / {total}"
+
+#: ui/update_flow.cpp
+msgid "Updated to version {version}."
+msgstr "{version} 버전으로 업데이트했습니다."
+
+#: ui/update_flow.cpp
+msgid "{version} is downloaded. It is installed when you close the app."
+msgstr "{version} 다운로드가 끝났습니다. 앱을 닫으면 설치됩니다."
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Restart now"
+msgstr "지금 다시 시작"
+
+#: ui/update_flow.cpp
+msgid "Keep updating by hand"
+msgstr "계속 직접 업데이트"
+
+#: ui/update_flow.cpp
+msgid "Turn on"
+msgstr "켜기"
+
+#: ui/update_flow.cpp
+msgid "Install updates automatically?"
+msgstr "업데이트를 자동으로 설치할까요?"
+
+#: ui/update_flow.cpp
+msgid "New versions are then downloaded in the background and replace this one when you close the app. Your backups and settings stay as they are."
+msgstr "켜면 새 버전을 백그라운드에서 다운로드하고, 앱을 닫을 때 현재 버전과 교체합니다. 백업과 설정은 그대로 유지됩니다."
+
+#: ui/update_flow.cpp
+msgid "Until now, this app never downloaded programs"
+msgstr "지금까지 이 앱은 프로그램을 다운로드한 적이 없습니다"
+
+#: ui/update_flow.cpp
+msgid "With this on, it downloads its new exe from GitHub and runs it as administrator without asking you each time. The file is checked against the checksum on GitHub, but it is not signed: whoever can publish a release of this project can then run a program on your PC."
+msgstr "켜면 앱이 GitHub에서 새 exe를 다운로드하고, 매번 묻지 않고 관리자 권한으로 실행합니다. 파일은 GitHub의 체크섬과 대조하지만 서명되어 있지 않습니다. 따라서 이 프로젝트의 릴리스를 게시할 수 있는 사람은 누구나 이 PC에서 프로그램을 실행할 수 있게 됩니다."
+
+#: ui/update_flow.cpp
+msgid "With this off, you are only told about a new version. You can change this at any time in Settings, under Updates."
+msgstr "끄면 새 버전이 있다는 알림만 표시됩니다. “설정”의 “업데이트”에서 언제든지 바꿀 수 있습니다."
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} was not installed"
+msgstr "{version} 설치되지 않음"
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Steam Tracer Cleaner {version} 사용 가능"
+
+#: ui/update_flow.cpp
+msgid "You have {version}."
+msgstr "현재 버전은 {version}입니다."
+
+#: ui/update_flow.cpp
+msgid "View update"
+msgstr "업데이트 보기"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "릴리스 페이지 열기"
+
+#: ui/update_flow.cpp
+msgid "Skip this version"
+msgstr "이 버전 건너뛰기"
+
+#: ui/update_flow.cpp
+msgid "Later"
+msgstr "나중에"
+
+#: ui/update_flow.cpp
+msgid "Update available"
+msgstr "업데이트 있음"
+
+#: ui/update_flow.cpp
+msgid "{version} is being downloaded. It is installed when you close the app."
+msgstr "{version} 다운로드 중입니다. 앱을 닫으면 설치됩니다."
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Steam Tracer Cleaner {version} 버전을 사용할 수 있습니다. 현재 버전은 {current}입니다."
+
+#: ui/update_flow.cpp
+msgid "Read what changes"
+msgstr "변경 내용 보기"
+
+#: ui/update_flow.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "릴리스 페이지에 변경 내용과 다운로드가 있습니다."
+
+#: ui/update_flow.cpp
+msgid "The automatic update did not work"
+msgstr "자동 업데이트에 실패했습니다"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} is ready"
+msgstr "{version} 준비 완료"
+
+#: ui/update_flow.cpp
+msgid "{version} available"
+msgstr "{version} 사용 가능"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2167,6 +2230,14 @@ msgid "Tells you when a newer version is out. Sends one request to GitHub when t
 msgstr "새 버전이 나오면 알려 줍니다. 앱을 시작할 때 GitHub에 요청 한 번만 보내며, 그 외에는 아무것도 보내지 않습니다."
 
 #: ui/pages/settings_page.cpp
+msgid "Install updates automatically"
+msgstr "업데이트 자동 설치"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloads a new version from GitHub and replaces the app's exe when you close the app. Off: you are only told about it."
+msgstr "GitHub에서 새 버전을 다운로드하고 앱을 닫을 때 앱의 exe를 교체합니다. 끄면 알림만 표시됩니다."
+
+#: ui/pages/settings_page.cpp
 msgid "Installed version"
 msgstr "설치된 버전"
 
@@ -2340,6 +2411,14 @@ msgid "Checking for updates"
 msgstr "업데이트 확인 중"
 
 #: ui/pages/settings_page.cpp
+msgid "Paused while the check at startup is off"
+msgstr "시작할 때 확인이 꺼져 있어 일시 중지됨"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloading {version}"
+msgstr "{version} 다운로드 중"
+
+#: ui/pages/settings_page.cpp
 msgid "This is the latest release."
 msgstr "최신 릴리스입니다."
 
@@ -2437,6 +2516,26 @@ msgstr "일치하는 설정 없음"
 #: ui/pages/settings_widgets.cpp
 msgid "This folder does not exist yet"
 msgstr "아직 없는 폴더입니다"
+
+#: app/auto_update.cpp
+msgid "The folder this app is in cannot be written to. Move the app to a folder of your own, or update by hand."
+msgstr "이 앱이 있는 폴더에 쓸 수 없습니다. 앱을 본인 폴더로 옮기거나 직접 업데이트하세요."
+
+#: app/auto_update.cpp
+msgid "The new version could not be downloaded from GitHub."
+msgstr "GitHub에서 새 버전을 다운로드하지 못했습니다."
+
+#: app/auto_update.cpp
+msgid "The downloaded file is not the one GitHub lists for this release, so it was not used."
+msgstr "다운로드한 파일이 GitHub에 표시된 이 릴리스의 파일과 달라 사용하지 않았습니다."
+
+#: app/auto_update.cpp
+msgid "Windows did not let the app replace its exe. A virus scanner can be the reason."
+msgstr "Windows가 앱의 exe 교체를 허용하지 않았습니다. 백신 프로그램이 원인일 수 있습니다."
+
+#: app/auto_update.cpp
+msgid "Downloading the update"
+msgstr "업데이트 다운로드 중"
 
 #: app/translations.cpp
 msgid "Updating the translations"

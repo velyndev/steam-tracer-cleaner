@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "app/app_state.hpp"
+#include "app/auto_update.hpp"
 #include "core/i18n/i18n.hpp"
 #include "core/scheduled_clean.hpp"
 #include "core/update_check.hpp"
@@ -27,6 +28,7 @@
 #include "ui/language_menu.hpp"
 #include "ui/pages/settings_widgets.hpp"
 #include "ui/tour.hpp"
+#include "ui/update_flow.hpp"
 
 namespace stc::ui::pages {
 namespace {
@@ -134,13 +136,18 @@ constexpr RowSpec kStartupCheckRow{.label = N_("Check for updates at startup"),
                                    .description = N_("Tells you when a newer version is out. Sends one request to "
                                                      "GitHub when the app starts, nothing else."),
                                    .keywords = "network release version api.github.com"};
+constexpr RowSpec kAutoUpdateRow{
+    .label = N_("Install updates automatically"),
+    .description = N_("Downloads a new version from GitHub and replaces the app's exe when you close the app. Off: "
+                      "you are only told about it."),
+    .keywords = "auto update automatic download install replace exe"};
 constexpr RowSpec kVersionRow{.label = N_("Installed version"),
                               .description = N_("Compared with the latest release on GitHub."),
                               .keywords = "update check now release"};
 constexpr RowSpec kSkipRow{.label = N_("Skipped version"),
                            .description = N_("The update notice stays hidden for this release."),
                            .keywords = "update ignore notice"};
-constexpr RowSpec kUpdateRows[] = {kStartupCheckRow, kVersionRow, kSkipRow};
+constexpr RowSpec kUpdateRows[] = {kStartupCheckRow, kAutoUpdateRow, kVersionRow, kSkipRow};
 
 // Steam. The status row comes first: without the status bar this card is the one place that
 // says whether Steam was found, and its Re-detect button is what to press when it was not.
@@ -288,6 +295,8 @@ DevView dev_view(const AppState& state) {
         v.scroll_to = kUpdates;
     } else if (s == "update-failed") {
         v.update = UpdateCheck{UpdateOutcome::Failed, {}};
+        v.scroll_to = kUpdates;
+    } else if (s.starts_with("auto-update-")) {  // capture.cpp sets the updater's status
         v.scroll_to = kUpdates;
     } else if (s == "update-skipping") {
         v.skip = "v9.9.9";
@@ -633,11 +642,66 @@ void check_for_updates(AppState& state) {
         [](const std::string&) { g_ui.update = {UpdateOutcome::Failed, {}}; });
 }
 
+// How far the automatic update is, under its switch.
+void auto_update_status(AppState& state) {
+    namespace updater = stc::app::auto_update;
+    const updater::Status& u = updater::status();
+    settings_widgets::InlineLine line;
+    const auto pill = [&line](const std::string& text, facet::Tone tone, const char* icon) {
+        line.next_pill();
+        facet::StatusPill((text + "###update-state").c_str(),
+                          {.tone = tone, .icon = facet::Icon(icon), .size = facet::ControlSize::Small});
+    };
+    if (!state.check_updates_on_launch) {
+        pill(tr("Paused while the check at startup is off"), facet::Tone::Warning, "warning");
+        return;
+    }
+    switch (u.phase) {
+        case updater::Phase::Idle: break;
+        case updater::Phase::Downloading:
+            pill(trf("Downloading {version}", u.version), facet::Tone::Accent, "download");
+            break;
+        case updater::Phase::Ready:
+            pill(trf("{version} is ready", u.version), facet::Tone::Success, "success");
+            line.next_button(trl("Restart now"));
+            if (facet::Button(trl("Restart now"))) {
+                restart_for_update(state);
+            }
+            break;
+        case updater::Phase::Failed:
+            pill(trf("{version} was not installed", u.version), facet::Tone::Destructive, "error");
+            line.next_button(trl("Try again"));
+            if (facet::Button(trl("Try again"))) {
+                updater::try_again();
+            }
+            facet::StyledText(tr(updater::problem_text(u.problem)),
+                              {.style = facet::TextStyle::Footnote, .secondary = true, .wrap = true,
+                               .width = settings_widgets::slot_width() / facet::Scale()});
+            break;
+    }
+}
+
 void updates_section(AppState& state, bool scroll_here, const DevView& dev) {
     SectionCard card(kUpdates, scroll_here);
     if (card.begin(kStartupCheckRow)) {
         if (facet::Toggle("##value", &state.check_updates_on_launch)) {
             state.save_app_settings();
+        }
+        card.end();
+    }
+
+    if (card.begin(kAutoUpdateRow)) {
+        bool on = state.auto_update;
+        if (facet::Toggle("##value", &on)) {
+            if (on) {
+                ask_auto_update();
+            } else {
+                state.auto_update = false;
+                state.save_app_settings();
+            }
+        }
+        if (state.auto_update) {
+            auto_update_status(state);
         }
         card.end();
     }

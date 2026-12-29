@@ -3,6 +3,8 @@ add_executable(steam-tracer-cleaner WIN32
     app_state.cpp
     task_runner.cpp
     translations.cpp
+    auto_update.cpp
+    update_probe.cpp
     capture.cpp
     capture_texts.cpp
     fixture.cpp

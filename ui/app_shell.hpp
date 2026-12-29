@@ -86,9 +86,6 @@ struct ShellDebug {
 };
 const ShellDebug& shell_debug();
 
-// Opens the dialog of a newer release, as the title bar's notice does; nothing without one.
-void open_update_dialog();
-
 // Registers the shell's shortcuts (Ctrl+K). Idempotent; draw_app calls it.
 void register_shell_shortcuts();
 

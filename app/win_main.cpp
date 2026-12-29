@@ -36,6 +36,7 @@
 #include <string>
 
 #include "app/app_state.hpp"
+#include "app/auto_update.hpp"
 #include "app/capture.hpp"
 #include "app/resource.h"
 #include "app/translations.hpp"
@@ -534,6 +535,13 @@ LRESULT Window::wnd_proc(UINT msg, WPARAM wp, LPARAM lp) {
             close_requested_ = true;
             return 0;
 
+        case WM_ENDSESSION:
+            // Windows shuts down: the process may end as soon as this returns, without the main loop.
+            if (wp == TRUE) {
+                stc::app::auto_update::install_on_close();
+            }
+            return 0;
+
         default:
             break;
     }
@@ -609,6 +617,7 @@ int run_window(HINSTANCE instance) {
     // The placement is read before the first frame so the window shows at its saved place.
     ImGui::LoadIniSettingsFromDisk(io.IniFilename);
     window.show(state);
+    stc::app::auto_update::finish_start(state);
 
     bool device_ok = true;
     auto frame = [&]() -> bool {
@@ -651,6 +660,7 @@ int run_window(HINSTANCE instance) {
         if (window.consume_placement_dirty()) {
             window.save_placement();
         }
+        stc::app::auto_update::tick(state);
         if (!frame()) {
             // Minimized or occluded: wait for a message (or poll the window again shortly, so a
             // pending close still happens when the job ends).
@@ -683,6 +693,10 @@ int run_window(HINSTANCE instance) {
     ImGui_ImplWin32_Shutdown();
     ImGui::DestroyContext();  // writes ui.ini, with Facet's sections and the placement
     window.destroy();
+    stc::app::auto_update::install_on_close();
+    if (state.restart_requested) {
+        stc::app::auto_update::start_again();
+    }
     if (SUCCEEDED(co)) {
         CoUninitialize();
     }

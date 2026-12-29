@@ -8,6 +8,7 @@ add_library(stc_ui STATIC
     language.cpp
     language_menu.cpp
     tour.cpp
+    update_flow.cpp
     pages/cleanup_page.cpp
     pages/cleanup_jobs.cpp
     pages/cleanup_dev_states.cpp

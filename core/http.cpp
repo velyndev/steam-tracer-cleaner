@@ -5,6 +5,8 @@
 #include <winhttp.h>
 
 #include <array>
+#include <atomic>
+#include <stop_token>
 #include <string_view>
 
 #include "core/version.hpp"
@@ -13,11 +15,13 @@ namespace stc::core::http {
 namespace {
 
 struct Handle {
-    HINTERNET h = nullptr;
+    std::atomic<HINTERNET> h = nullptr;
     explicit Handle(HINTERNET v) : h(v) {}
-    ~Handle() {
-        if (h != nullptr) {
-            WinHttpCloseHandle(h);
+    ~Handle() { close(); }
+    // Also from another thread: a call that waits on the handle returns with an error.
+    void close() {
+        if (const HINTERNET old = h.exchange(nullptr); old != nullptr) {
+            WinHttpCloseHandle(old);
         }
     }
     Handle(const Handle&) = delete;
@@ -91,12 +95,13 @@ Response get(const Request& request) {
         out.error = failed("WinHttpConnect");
         return out;
     }
-    const Handle call{WinHttpOpenRequest(connection.h, L"GET", path.c_str(), nullptr, WINHTTP_NO_REFERER,
+    Handle call{WinHttpOpenRequest(connection.h, L"GET", path.c_str(), nullptr, WINHTTP_NO_REFERER,
                                          WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE)};
     if (!call) {
         out.error = failed("WinHttpOpenRequest");
         return out;
     }
+    const std::stop_callback on_stop(request.stop, [&call] { call.close(); });
     for (const auto& [name, value] : request.headers) {
         const std::wstring line = widen(name + ": " + value);
         WinHttpAddRequestHeaders(call.h, line.c_str(), static_cast<DWORD>(-1),

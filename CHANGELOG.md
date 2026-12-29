@@ -14,6 +14,10 @@ described on the [Releases](https://github.com/velyndev/steam-tracer-cleaner/rel
 - **A tour for new users.** After the first start, bubbles with arrows show the main parts of the
   app. It comes once and only for new installations; "Start the tour" in Settings, under About,
   shows it to everyone else.
+- **Automatic updates, if you want them.** The app can download a new release and replace its own
+  exe when you close it. This is off by default and changes what the app did until now, which was
+  to download no programs: [SECURITY.md](SECURITY.md#automatic-updates) says how it works and what
+  it does not protect against. If you update from an older version, the app asks once.
 - Facet, the UI framework, is updated to 0.1.0.
 
 ## 2.0.0 (2026-11-23)

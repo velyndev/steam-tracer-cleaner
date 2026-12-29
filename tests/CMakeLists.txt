@@ -7,6 +7,7 @@ add_executable(stc_tests
     test_avatar_resolver.cpp
     test_update_check.cpp
     test_i18n.cpp
+    test_update_install.cpp
 )
 
 target_link_libraries(stc_tests PRIVATE

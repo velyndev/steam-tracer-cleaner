@@ -46,10 +46,6 @@ msgid "Settings"
 msgstr "Ustawienia"
 
 #: ui/app_shell.cpp
-msgid "{version} available"
-msgstr "Dostępna {version}"
-
-#: ui/app_shell.cpp
 msgid "Command palette (Ctrl+K)"
 msgstr "Paleta poleceń (Ctrl+K)"
 
@@ -194,43 +190,6 @@ msgstr "Popraw tłumaczenie"
 #: ui/app_shell.cpp
 msgid "Type a command"
 msgstr "Wpisz polecenie"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available"
-msgstr "Dostępny jest Steam Tracer Cleaner {version}"
-
-#: ui/app_shell.cpp
-msgid "You have {version}."
-msgstr "Masz wersję {version}."
-
-#: ui/app_shell.cpp
-msgid "View update"
-msgstr "Pokaż aktualizację"
-
-#: ui/app_shell.cpp
-#: ui/pages/settings_page.cpp
-msgid "Open releases page"
-msgstr "Otwórz stronę wydań"
-
-#: ui/app_shell.cpp
-msgid "Skip this version"
-msgstr "Pomiń tę wersję"
-
-#: ui/app_shell.cpp
-msgid "Later"
-msgstr "Później"
-
-#: ui/app_shell.cpp
-msgid "Update available"
-msgstr "Dostępna aktualizacja"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available. You have {current}."
-msgstr "Dostępny jest Steam Tracer Cleaner {version}. Masz wersję {current}."
-
-#: ui/app_shell.cpp
-msgid "The releases page lists the changes and the download."
-msgstr "Strona wydań zawiera listę zmian i plik do pobrania."
 
 #: ui/app_shell.cpp
 msgid "A running job"
@@ -715,6 +674,110 @@ msgstr "Krótki przewodnik pokazuje główne części aplikacji i do czego słu�
 #: ui/tour.cpp
 msgid "{step} of {total}"
 msgstr "{step} z {total}"
+
+#: ui/update_flow.cpp
+msgid "Updated to version {version}."
+msgstr "Zaktualizowano do wersji {version}."
+
+#: ui/update_flow.cpp
+msgid "{version} is downloaded. It is installed when you close the app."
+msgstr "{version} jest pobrana. Zainstaluje się, gdy zamkniesz aplikację."
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Restart now"
+msgstr "Uruchom ponownie"
+
+#: ui/update_flow.cpp
+msgid "Keep updating by hand"
+msgstr "Aktualizuj dalej ręcznie"
+
+#: ui/update_flow.cpp
+msgid "Turn on"
+msgstr "Włącz"
+
+#: ui/update_flow.cpp
+msgid "Install updates automatically?"
+msgstr "Instalować aktualizacje automatycznie?"
+
+#: ui/update_flow.cpp
+msgid "New versions are then downloaded in the background and replace this one when you close the app. Your backups and settings stay as they are."
+msgstr "Nowe wersje są wtedy pobierane w tle i zastępują obecną, gdy zamkniesz aplikację. Twoje kopie zapasowe i ustawienia pozostają bez zmian."
+
+#: ui/update_flow.cpp
+msgid "Until now, this app never downloaded programs"
+msgstr "Do tej pory ta aplikacja nigdy nie pobierała programów"
+
+#: ui/update_flow.cpp
+msgid "With this on, it downloads its new exe from GitHub and runs it as administrator without asking you each time. The file is checked against the checksum on GitHub, but it is not signed: whoever can publish a release of this project can then run a program on your PC."
+msgstr "Gdy to włączysz, aplikacja pobiera swój nowy plik exe z GitHuba i uruchamia go jako administrator, nie pytając Cię za każdym razem. Plik jest porównywany z sumą kontrolną na GitHubie, ale nie jest podpisany: każdy, kto może opublikować wydanie tego projektu, może wtedy uruchomić program na Twoim komputerze."
+
+#: ui/update_flow.cpp
+msgid "With this off, you are only told about a new version. You can change this at any time in Settings, under Updates."
+msgstr "Gdy to wyłączysz, dostaniesz tylko informację o nowej wersji. Możesz to zmienić w każdej chwili w Ustawieniach, w sekcji „Aktualizacje”."
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} was not installed"
+msgstr "{version} nie została zainstalowana"
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Dostępny jest Steam Tracer Cleaner {version}"
+
+#: ui/update_flow.cpp
+msgid "You have {version}."
+msgstr "Masz wersję {version}."
+
+#: ui/update_flow.cpp
+msgid "View update"
+msgstr "Pokaż aktualizację"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "Otwórz stronę wydań"
+
+#: ui/update_flow.cpp
+msgid "Skip this version"
+msgstr "Pomiń tę wersję"
+
+#: ui/update_flow.cpp
+msgid "Later"
+msgstr "Później"
+
+#: ui/update_flow.cpp
+msgid "Update available"
+msgstr "Dostępna aktualizacja"
+
+#: ui/update_flow.cpp
+msgid "{version} is being downloaded. It is installed when you close the app."
+msgstr "{version} jest pobierana. Zainstaluje się, gdy zamkniesz aplikację."
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Dostępny jest Steam Tracer Cleaner {version}. Masz wersję {current}."
+
+#: ui/update_flow.cpp
+msgid "Read what changes"
+msgstr "Przeczytaj, co się zmienia"
+
+#: ui/update_flow.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "Strona wydań zawiera listę zmian i plik do pobrania."
+
+#: ui/update_flow.cpp
+msgid "The automatic update did not work"
+msgstr "Automatyczna aktualizacja się nie powiodła"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} is ready"
+msgstr "{version} jest gotowa"
+
+#: ui/update_flow.cpp
+msgid "{version} available"
+msgstr "Dostępna {version}"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2235,6 +2298,14 @@ msgid "Tells you when a newer version is out. Sends one request to GitHub when t
 msgstr "Informuje, gdy pojawi się nowsza wersja. Przy starcie aplikacji wysyła jedno zapytanie do GitHuba i nic więcej."
 
 #: ui/pages/settings_page.cpp
+msgid "Install updates automatically"
+msgstr "Instaluj aktualizacje automatycznie"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloads a new version from GitHub and replaces the app's exe when you close the app. Off: you are only told about it."
+msgstr "Pobiera nową wersję z GitHuba i podmienia plik exe aplikacji, gdy ją zamykasz. Wyłączone: dostajesz tylko powiadomienie."
+
+#: ui/pages/settings_page.cpp
 msgid "Installed version"
 msgstr "Zainstalowana wersja"
 
@@ -2408,6 +2479,14 @@ msgid "Checking for updates"
 msgstr "Sprawdzanie aktualizacji"
 
 #: ui/pages/settings_page.cpp
+msgid "Paused while the check at startup is off"
+msgstr "Wstrzymane, bo sprawdzanie przy starcie jest wyłączone"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloading {version}"
+msgstr "Pobieranie {version}"
+
+#: ui/pages/settings_page.cpp
 msgid "This is the latest release."
 msgstr "To jest najnowsze wydanie."
 
@@ -2511,6 +2590,26 @@ msgstr "Brak pasujących ustawień"
 #: ui/pages/settings_widgets.cpp
 msgid "This folder does not exist yet"
 msgstr "Ten folder jeszcze nie istnieje"
+
+#: app/auto_update.cpp
+msgid "The folder this app is in cannot be written to. Move the app to a folder of your own, or update by hand."
+msgstr "W folderze tej aplikacji nie można zapisywać plików. Przenieś aplikację do własnego folderu lub zaktualizuj ją ręcznie."
+
+#: app/auto_update.cpp
+msgid "The new version could not be downloaded from GitHub."
+msgstr "Nie udało się pobrać nowej wersji z GitHuba."
+
+#: app/auto_update.cpp
+msgid "The downloaded file is not the one GitHub lists for this release, so it was not used."
+msgstr "Pobrany plik nie jest tym, który GitHub podaje dla tego wydania, dlatego nie został użyty."
+
+#: app/auto_update.cpp
+msgid "Windows did not let the app replace its exe. A virus scanner can be the reason."
+msgstr "Windows nie pozwolił aplikacji podmienić pliku exe. Przyczyną może być program antywirusowy."
+
+#: app/auto_update.cpp
+msgid "Downloading the update"
+msgstr "Pobieranie aktualizacji"
 
 #: app/translations.cpp
 msgid "Updating the translations"

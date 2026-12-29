@@ -46,10 +46,6 @@ msgid "Settings"
 msgstr "Ayarlar"
 
 #: ui/app_shell.cpp
-msgid "{version} available"
-msgstr "{version} çıktı"
-
-#: ui/app_shell.cpp
 msgid "Command palette (Ctrl+K)"
 msgstr "Komut paleti (Ctrl+K)"
 
@@ -194,43 +190,6 @@ msgstr "Çeviriyi düzelt"
 #: ui/app_shell.cpp
 msgid "Type a command"
 msgstr "Bir komut yazın"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available"
-msgstr "Steam Tracer Cleaner {version} çıktı"
-
-#: ui/app_shell.cpp
-msgid "You have {version}."
-msgstr "Sizdeki sürüm: {version}."
-
-#: ui/app_shell.cpp
-msgid "View update"
-msgstr "Güncellemeyi göster"
-
-#: ui/app_shell.cpp
-#: ui/pages/settings_page.cpp
-msgid "Open releases page"
-msgstr "Sürümler sayfasını aç"
-
-#: ui/app_shell.cpp
-msgid "Skip this version"
-msgstr "Bu sürümü atla"
-
-#: ui/app_shell.cpp
-msgid "Later"
-msgstr "Daha sonra"
-
-#: ui/app_shell.cpp
-msgid "Update available"
-msgstr "Güncelleme var"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available. You have {current}."
-msgstr "Steam Tracer Cleaner {version} çıktı. Sizdeki sürüm: {current}."
-
-#: ui/app_shell.cpp
-msgid "The releases page lists the changes and the download."
-msgstr "Değişiklikler ve indirme bağlantısı sürümler sayfasında."
 
 #: ui/app_shell.cpp
 msgid "A running job"
@@ -708,6 +667,110 @@ msgstr "Kısa bir tur, uygulamanın ana bölümlerini ve ne işe yaradıkların�
 #: ui/tour.cpp
 msgid "{step} of {total}"
 msgstr "{step} / {total}"
+
+#: ui/update_flow.cpp
+msgid "Updated to version {version}."
+msgstr "{version} sürümüne güncellendi."
+
+#: ui/update_flow.cpp
+msgid "{version} is downloaded. It is installed when you close the app."
+msgstr "{version} indirildi. Uygulamayı kapattığınızda yüklenir."
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Restart now"
+msgstr "Şimdi yeniden başlat"
+
+#: ui/update_flow.cpp
+msgid "Keep updating by hand"
+msgstr "Elle güncellemeye devam et"
+
+#: ui/update_flow.cpp
+msgid "Turn on"
+msgstr "Aç"
+
+#: ui/update_flow.cpp
+msgid "Install updates automatically?"
+msgstr "Güncellemeler otomatik yüklensin mi?"
+
+#: ui/update_flow.cpp
+msgid "New versions are then downloaded in the background and replace this one when you close the app. Your backups and settings stay as they are."
+msgstr "Böylece yeni sürümler arka planda indirilir ve uygulamayı kapattığınızda bu sürümün yerini alır. Yedekleriniz ve ayarlarınız olduğu gibi kalır."
+
+#: ui/update_flow.cpp
+msgid "Until now, this app never downloaded programs"
+msgstr "Bu uygulama şimdiye kadar hiç program indirmedi"
+
+#: ui/update_flow.cpp
+msgid "With this on, it downloads its new exe from GitHub and runs it as administrator without asking you each time. The file is checked against the checksum on GitHub, but it is not signed: whoever can publish a release of this project can then run a program on your PC."
+msgstr "Bunu açarsanız uygulama yeni exe dosyasını GitHub'dan indirir ve her seferinde sormadan yönetici olarak çalıştırır. Dosya, GitHub'daki sağlama toplamıyla karşılaştırılır ama imzalı değildir: Bu projenin sürümünü yayımlayabilen biri bilgisayarınızda program çalıştırabilir."
+
+#: ui/update_flow.cpp
+msgid "With this off, you are only told about a new version. You can change this at any time in Settings, under Updates."
+msgstr "Bu kapalıyken yalnızca yeni sürüm olduğu size bildirilir. Bunu istediğiniz zaman Ayarlar sayfasındaki Güncellemeler bölümünden değiştirebilirsiniz."
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} was not installed"
+msgstr "{version} yüklenmedi"
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Steam Tracer Cleaner {version} çıktı"
+
+#: ui/update_flow.cpp
+msgid "You have {version}."
+msgstr "Sizdeki sürüm: {version}."
+
+#: ui/update_flow.cpp
+msgid "View update"
+msgstr "Güncellemeyi göster"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "Sürümler sayfasını aç"
+
+#: ui/update_flow.cpp
+msgid "Skip this version"
+msgstr "Bu sürümü atla"
+
+#: ui/update_flow.cpp
+msgid "Later"
+msgstr "Daha sonra"
+
+#: ui/update_flow.cpp
+msgid "Update available"
+msgstr "Güncelleme var"
+
+#: ui/update_flow.cpp
+msgid "{version} is being downloaded. It is installed when you close the app."
+msgstr "{version} indiriliyor. Uygulamayı kapattığınızda yüklenir."
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Steam Tracer Cleaner {version} çıktı. Sizdeki sürüm: {current}."
+
+#: ui/update_flow.cpp
+msgid "Read what changes"
+msgstr "Değişiklikleri oku"
+
+#: ui/update_flow.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "Değişiklikler ve indirme bağlantısı sürümler sayfasında."
+
+#: ui/update_flow.cpp
+msgid "The automatic update did not work"
+msgstr "Otomatik güncelleme başarısız oldu"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} is ready"
+msgstr "{version} hazır"
+
+#: ui/update_flow.cpp
+msgid "{version} available"
+msgstr "{version} çıktı"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2201,6 +2264,14 @@ msgid "Tells you when a newer version is out. Sends one request to GitHub when t
 msgstr "Daha yeni bir sürüm çıktığında bildirir. Uygulama açılırken GitHub'a tek bir istek gönderir, başka bir şey göndermez."
 
 #: ui/pages/settings_page.cpp
+msgid "Install updates automatically"
+msgstr "Güncellemeleri otomatik yükle"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloads a new version from GitHub and replaces the app's exe when you close the app. Off: you are only told about it."
+msgstr "Yeni sürümü GitHub'dan indirir ve uygulamayı kapattığınızda exe dosyasını değiştirir. Kapalı: Yalnızca bilgi verilir."
+
+#: ui/pages/settings_page.cpp
 msgid "Installed version"
 msgstr "Yüklü sürüm"
 
@@ -2374,6 +2445,14 @@ msgid "Checking for updates"
 msgstr "Güncellemeler denetleniyor"
 
 #: ui/pages/settings_page.cpp
+msgid "Paused while the check at startup is off"
+msgstr "Açılıştaki denetim kapalıyken duraklatılır"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloading {version}"
+msgstr "{version} indiriliyor"
+
+#: ui/pages/settings_page.cpp
 msgid "This is the latest release."
 msgstr "Bu en son sürüm."
 
@@ -2474,6 +2553,26 @@ msgstr "Eşleşen ayar yok"
 #: ui/pages/settings_widgets.cpp
 msgid "This folder does not exist yet"
 msgstr "Bu klasör henüz yok"
+
+#: app/auto_update.cpp
+msgid "The folder this app is in cannot be written to. Move the app to a folder of your own, or update by hand."
+msgstr "Uygulamanın bulunduğu klasöre yazılamıyor. Uygulamayı kendi klasörlerinizden birine taşıyın veya elle güncelleyin."
+
+#: app/auto_update.cpp
+msgid "The new version could not be downloaded from GitHub."
+msgstr "Yeni sürüm GitHub'dan indirilemedi."
+
+#: app/auto_update.cpp
+msgid "The downloaded file is not the one GitHub lists for this release, so it was not used."
+msgstr "İndirilen dosya, GitHub'ın bu sürüm için belirttiği dosya değil, bu yüzden kullanılmadı."
+
+#: app/auto_update.cpp
+msgid "Windows did not let the app replace its exe. A virus scanner can be the reason."
+msgstr "Windows, uygulamanın exe dosyasını değiştirmesine izin vermedi. Nedeni bir virüs tarayıcısı olabilir."
+
+#: app/auto_update.cpp
+msgid "Downloading the update"
+msgstr "Güncelleme indiriliyor"
 
 #: app/translations.cpp
 msgid "Updating the translations"

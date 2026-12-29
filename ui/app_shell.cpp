@@ -15,7 +15,6 @@
 
 #include "app/app_state.hpp"
 #include "core/i18n/i18n.hpp"
-#include "core/version.hpp"
 #include "ui/appearance.hpp"
 #include "ui/assets.hpp"
 #include "ui/common.hpp"
@@ -27,6 +26,7 @@
 #include "ui/pages/exclusions_page.hpp"
 #include "ui/pages/settings_page.hpp"
 #include "ui/tour.hpp"
+#include "ui/update_flow.hpp"
 
 namespace stc::ui {
 namespace {
@@ -71,13 +71,8 @@ constexpr std::array<PageEntry, stc::app::kPageCount> kPages{{
 constexpr double kActivityDelay = 0.4;
 constexpr float kActivityWidth = 210.0F;
 
-constexpr float kUpdateDialogWidth = 440.0F;
-
 struct ShellState {
     bool palette_open = false;
-    bool update_dialog_open = false;
-    bool update_toast_shown = false;
-    facet::ToastId update_toast;
     bool close_toast_shown = false;
     bool toast_corner_set = false;
     // The job the indicator follows and when the shell first saw it running (ImGui time).
@@ -89,11 +84,6 @@ ShellState g_shell;
 ShellDebug g_debug;
 
 ShellRect last_item_rect() { return {ImGui::GetItemRectMin(), ImGui::GetItemRectMax()}; }
-
-bool update_available(const AppState& state) {
-    return state.update_result && state.update_result->newer_than_current &&
-           state.update_result->latest_tag != state.version_check_skip_until;
-}
 
 void draw_page(AppState& state) {
     switch (state.current_page) {
@@ -129,11 +119,7 @@ void draw_title_bar(AppState& state, HostWindow& host) {
         draw_activity(activity);
         ImGui::SameLine(0.0F, facet::Px(facet::T().spacing.md));
     }
-    if (update_available(state)) {
-        const std::string label = trf("{version} available", state.update_result->latest_tag) + "###update-indicator";
-        if (facet::Button(label.c_str(), {.variant = facet::ButtonVariant::Plain, .icon = facet::Icon("download")})) {
-            g_shell.update_dialog_open = true;
-        }
+    if (draw_update_notice(state)) {
         ImGui::SameLine();
     }
     if (facet::IconButton(trl("Command palette (Ctrl+K)###palette-button"), facet::Icon("search"))) {
@@ -167,7 +153,7 @@ void draw_title_bar(AppState& state, HostWindow& host) {
     const bool popup_open = ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel);
     const bool covered = ImGui::IsMouseHoveringRect(bar_min, bar_max, false) &&
                          !ImGui::IsWindowHovered(ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
-    host.set_caption_blocked(popup_open || covered || g_shell.palette_open || g_shell.update_dialog_open || language_menu_open() ||
+    host.set_caption_blocked(popup_open || covered || g_shell.palette_open || update_flow_dialog_open() || language_menu_open() ||
                              translation_dialog_open());
 
     facet::HairlineH(ImGui::GetWindowDrawList(), bar_min.x, bar_max.x, bar_max.y - facet::HairlineThickness(),
@@ -394,70 +380,7 @@ void draw_command_palette(AppState& state) {
     g_debug.palette_open = g_shell.palette_open;
 }
 
-// --- Update flow -----------------------------------------------------------------------------------
-
-void draw_update_flow(AppState& state) {
-    if (!update_available(state)) {
-        return;
-    }
-    const std::string& tag = state.update_result->latest_tag;
-    // Not behind a dialog that opened by itself: the toast would be gone before it is seen.
-    if (!g_shell.update_toast_shown && !state.update_modal_dismissed_this_session && !translations_intro_pending(state) &&
-        !tour::pending(state)) {
-        const std::string text = trf("Steam Tracer Cleaner {version} is available", tag);
-        const std::string description = trf("You have {version}.", stc::core::kAppVersionTag);
-        g_shell.update_toast = facet::ShowToast(text.c_str(), {.tone = facet::Tone::Accent,
-                                                               .icon = facet::Icon("download"),
-                                                               .description = description.c_str(),
-                                                               .actionLabel = trl("View update")});
-        g_shell.update_toast_shown = true;
-    }
-    if (g_shell.update_toast.IsValid() && facet::ToastActionPressed(g_shell.update_toast)) {
-        g_shell.update_dialog_open = true;
-    }
-
-    const bool was_open = g_shell.update_dialog_open;
-    // As wide as its three buttons need in the shown language.
-    const facet::Theme& t = facet::T();
-    const float buttons = button_width(trl("Open releases page")) + button_width(trl("Skip this version")) +
-                          button_width(trl("Later")) + 2.0F * t.spacing.sm;
-    if (facet::BeginModal(trl("Update available###update-dialog"), &g_shell.update_dialog_open,
-                          {.width = std::max(kUpdateDialogWidth, buttons + 2.0F * t.spacing.xl)})) {
-        const std::string text =
-            trf("Steam Tracer Cleaner {version} is available. You have {current}.", tag, stc::core::kAppVersionTag);
-        facet::StyledText(text.c_str(), {.wrap = true});
-        facet::StyledText(tr("The releases page lists the changes and the download."),
-                          {.secondary = true, .wrap = true});
-        ImGui::Dummy(ImVec2(0.0F, facet::Px(t.spacing.md)));
-        bool done = false;
-        if (facet::Button(trl("Open releases page"), {.variant = facet::ButtonVariant::Primary})) {
-            open_url(kReleasesUrl);
-            done = true;
-        }
-        ImGui::SameLine(0.0F, facet::Px(t.spacing.sm));
-        if (facet::Button(trl("Skip this version"))) {
-            state.version_check_skip_until = tag;
-            state.save_app_settings();
-            done = true;
-        }
-        ImGui::SameLine(0.0F, facet::Px(t.spacing.sm));
-        if (facet::Button(trl("Later"), {.variant = facet::ButtonVariant::Plain})) {
-            done = true;
-        }
-        if (done) {
-            g_shell.update_dialog_open = false;
-        }
-        facet::EndModal();
-    }
-    // Any way of closing the dialog (a button, Escape, the close button) ends the prompt for this
-    // session; Skip also hides the indicator for this version.
-    if (was_open && !g_shell.update_dialog_open) {
-        state.update_modal_dismissed_this_session = true;
-        if (g_shell.update_toast.IsValid()) {
-            facet::DismissToast(g_shell.update_toast);
-        }
-    }
-}
+// --- Closing ---------------------------------------------------------------------------------------
 
 void draw_close_notice(AppState& state) {
     if (!state.close_pending || g_shell.close_toast_shown) {
@@ -490,8 +413,6 @@ void register_shell_shortcuts() {
 }
 
 const ShellDebug& shell_debug() { return g_debug; }
-
-void open_update_dialog() { g_shell.update_dialog_open = true; }
 
 bool draw_app(AppState& state, HostWindow& host) {
     state.tasks.poll();
@@ -546,7 +467,7 @@ bool draw_app(AppState& state, HostWindow& host) {
 
     draw_command_palette(state);
     draw_translation_dialogs(state);
-    draw_update_flow(state);
+    draw_update_flow(state, host);
     draw_close_notice(state);
     tour::draw(state, origin.y);
     return true;

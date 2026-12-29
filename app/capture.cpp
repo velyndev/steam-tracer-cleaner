@@ -32,8 +32,10 @@
 #include <vector>
 
 #include "app/app_state.hpp"
+#include "app/auto_update.hpp"
 #include "app/capture_texts.hpp"
 #include "app/fixture.hpp"
+#include "app/update_probe.hpp"
 #include "core/dry_run.hpp"
 #include "core/i18n/i18n.hpp"
 #include "core/targets.hpp"
@@ -46,6 +48,7 @@
 #include "ui/language.hpp"
 #include "ui/language_menu.hpp"
 #include "ui/tour.hpp"
+#include "ui/update_flow.hpp"
 
 namespace stc::app {
 namespace {
@@ -153,6 +156,8 @@ struct Options {
     bool scale_given = false;
     bool no_steam = false;
     std::string dev_state;          // --state
+    bool probe = false;             // --update-probe
+    UpdateProbe probe_part = UpdateProbe::All;
     std::string language = "en";    // --lang
     bool cuts = false;              // --cuts
     std::filesystem::path fixture;  // --fixture, absolute
@@ -178,6 +183,23 @@ bool parse_options(int argc, wchar_t** argv, Options& o, std::string& error) {
             o.directory = v;
         } else if (arg == L"--selftest") {
             o.selftest = true;
+        } else if (arg == L"--update-probe") {
+            const wchar_t* v = value();
+            if (v == nullptr) return false;
+            std::error_code ec;
+            o.probe = true;
+            o.directory = std::filesystem::absolute(v, ec).lexically_normal();
+        } else if (arg == L"--part") {
+            const wchar_t* v = value();
+            if (v == nullptr) return false;
+            const std::wstring part = v;
+            if (part == L"old") o.probe_part = UpdateProbe::OldVersion;
+            else if (part == L"new") o.probe_part = UpdateProbe::NewVersion;
+            else if (part == L"online") o.probe_part = UpdateProbe::Online;
+            else {
+                error = "--part expects online (old and new are for the probe itself)";
+                return false;
+            }
         } else if (arg == L"--page") {
             const wchar_t* v = value();
             if (v == nullptr) return false;
@@ -520,6 +542,7 @@ bool init_state(AppState& state, const Options& o, DevLog& log) {
     state.language = o.language;
     state.translations_intro_seen = true;  // nothing opens by itself in a dev run
     state.tour_seen = true;
+    state.auto_update_asked = true;
     log.line("steam: %s", state.install ? "found" : "not found");
     if (!o.fixture.empty() && state.install) {
         // What the fixture gives the planner: every target, with the fixture's ignore list.
@@ -550,16 +573,33 @@ bool init_state(AppState& state, const Options& o, DevLog& log) {
 void open_dev_state(AppState& state) {
     ui::reset_language_menu();
     ui::tour::reset();
+    ui::reset_update_flow();
     if (state.dev_state == "language-menu") {
         ui::open_language_menu();
     } else if (state.dev_state == "language-intro") {
         state.translations_intro_seen = false;
     } else if (state.dev_state == "corrections") {
         ui::capture_open_corrections(state, "steam");
-    } else if (state.dev_state == "update-dialog") {
-        state.update_result = stc::core::update_check::Result{"v9.9.9", true};
+    } else if (state.dev_state == "update-question") {
+        state.auto_update_asked = false;
+    } else if (state.dev_state.starts_with("update-dialog") || state.dev_state.starts_with("auto-update-")) {
+        using stc::app::auto_update::Phase;
+        using stc::app::auto_update::Problem;
+        const std::string how = state.dev_state.substr(state.dev_state.rfind('-') + 1);
+        const Phase phase = how == "downloading" ? Phase::Downloading
+                            : how == "ready"     ? Phase::Ready
+                            : how == "failed"    ? Phase::Failed
+                                                 : Phase::Idle;
+        const bool dialog = state.dev_state.starts_with("update-dialog");
+        state.auto_update = state.dev_state != "update-dialog";
+        state.check_updates_on_launch = how != "paused";
+        stc::app::auto_update::set_status(
+            {.phase = phase, .problem = phase == Phase::Failed ? Problem::Install : Problem::None, .version = "v9.9.9"});
+        state.update_result = stc::core::update_check::Result{"v9.9.9", true, {}, {}, 0};
         state.update_modal_dismissed_this_session = true;  // no toast next to it
-        ui::open_update_dialog();
+        if (dialog) {
+            ui::open_update_dialog();
+        }
     } else if (state.dev_state == "tour-welcome") {
         ui::tour::show_step(state, -1);
     } else if (state.dev_state.starts_with("tour-")) {
@@ -728,6 +768,32 @@ public:
         if (!check(!ui::tour::active(), "Escape leaves the welcome")) return false;
         state_.current_page = from;
         screen_.frames(state_, 6);
+        return true;
+    }
+    // The one-time question about automatic updates: nothing changes before it is answered.
+    bool update_question_ok() {
+        enum class How { Escape, Beside, TurnOn };
+        for (const How how : {How::Escape, How::Beside, How::TurnOn}) {
+            state_.auto_update = false;
+            state_.auto_update_asked = false;
+            state_.check_updates_on_launch = false;
+            screen_.frames(state_, 30);
+            if (!check(ui::update_flow_dialog_open() && !state_.auto_update && !state_.auto_update_asked,
+                       "the question about automatic updates opens by itself")) return false;
+            if (how == How::Escape) {
+                key(ImGuiKey_Escape);
+            } else {
+                click(how == How::Beside ? ui::shell_debug().palette_button.center() : ui::turn_on_button().center());
+            }
+            const bool on = how == How::TurnOn;
+            if (!check(state_.auto_update_asked && state_.auto_update == on && state_.check_updates_on_launch == on,
+                       on ? "Turn on turns them on, with the check they need"
+                          : "closing the question leaves them off")) return false;
+            screen_.frames(state_, 30);
+            if (!check(!ui::update_flow_dialog_open(), "it does not come again")) return false;
+        }
+        state_.auto_update = false;
+        state_.check_updates_on_launch = true;
         return true;
     }
     bool edges_ok(const char* page) {
@@ -961,6 +1027,7 @@ public:
         state_.language = "en";
         screen_.frames(state_, 6);
         if (!tour_ok("the start size")) return 1;
+        if (!update_question_ok()) return 1;
         if (!errors_ok("changing the language reports no Dear ImGui or Facet error")) return 1;
 
         // The sidebar turns into the icon rail at the minimum window size.
@@ -1068,7 +1135,8 @@ int run_selftest(const Options& o) {
 
 bool run_dev_mode(const wchar_t* command_line, int* exit_code) {
     if (command_line == nullptr ||
-        (std::wcsstr(command_line, L"--capture") == nullptr && std::wcsstr(command_line, L"--selftest") == nullptr)) {
+        (std::wcsstr(command_line, L"--capture") == nullptr && std::wcsstr(command_line, L"--selftest") == nullptr &&
+         std::wcsstr(command_line, L"--update-probe") == nullptr)) {
         return false;
     }
     connect_stdout();
@@ -1086,12 +1154,15 @@ bool run_dev_mode(const wchar_t* command_line, int* exit_code) {
                      "                       [--scale f] [--no-steam | --fixture dir] [--state name]\n"
                      "                       [--lang code] [--cuts] [--warp]\n"
                      "  steam-tracer-cleaner --selftest [--size WxH] [--scale f] [--no-steam | --fixture dir] [--warp]\n"
-                     "                       [--log file]\n");
+                     "                       [--log file]\n"
+                     "  steam-tracer-cleaner --update-probe <dir> [--part online]\n");
         *exit_code = 2;
         return true;
     }
     const HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
-    *exit_code = options.capture ? run_capture(options) : run_selftest(options);
+    *exit_code = options.probe     ? run_update_probe(options.probe_part, options.directory)
+                 : options.capture ? run_capture(options)
+                                   : run_selftest(options);
     if (SUCCEEDED(co)) {
         CoUninitialize();
     }

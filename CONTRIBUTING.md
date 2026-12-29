@@ -80,6 +80,7 @@ $exe = "build\release\bin\steam-tracer-cleaner.exe"
 |---|---|
 | `--capture <dir>` | Writes one PNG per page and theme into `<dir>`, plus `capture.log`. |
 | `--selftest` | Clicks every sidebar item, checks the layout rules, opens and closes the command palette, switches the theme and the language, walks through the tour. Exit code 0 means it passed. |
+| `--update-probe <dir>` | The automatic update for real, on a copy of the exe in `<dir>`: a server inside the run offers a new version, and the copy meets a missing file, a broken download, a wrong checksum or version, a folder it cannot write to, locked files and an exe that does not start, then replaces itself and starts the result. With `--part online` it downloads the latest release from GitHub and checks it instead. One line per check. |
 | `--page <id>` | Only one page: `cleanup`, `backups`, `exclusions`, `audit`, `configs`, `settings`. |
 | `--theme light\|dark\|both` | Which theme to capture. |
 | `--size WxH`, `--scale f` | Window size and interface scale. |
@@ -99,11 +100,12 @@ The screenshots in `assets/` are made this way, with `--fixture`.
 
 ```
 app/          WinMain, D3D11 window and message loop, AppState, the background task runner,
-              the capture and selftest modes, the sample fixture
+              where the translations come from, the optional automatic update, the capture and
+              selftest modes, the sample fixture
 core/         cleaning logic: the 34 cleanup items (targets.cpp), profiles (profile.cpp),
               plan building, the cleaner, backups, exclusions (ignore_list), audit, configs,
-              VDF parsing, browser cookies, the sign-in task, the update check, the HTTPS client,
-              the version
+              VDF parsing, browser cookies, the sign-in task, the update check, replacing the exe
+              (update_install), the HTTPS client, the version
 core/i18n/    the translation calls, plural rules and the .po reader
 platform/     thin Win32 wrappers: registry, filesystem, processes, known folders
 ui/           the Facet app shell (title bar, sidebar, command palette, update dialog),
@@ -286,7 +288,9 @@ then publishes a GitHub release with `steam-tracer-cleaner.exe`, a
 
 The update check in the app asks GitHub for the latest release of the repository named by
 `kRepoSlug` in `core/version.hpp`, so a published release is what installed copies are told
-about.
+about. Copies with automatic updates download `steam-tracer-cleaner.exe` from it and install it
+only when the version inside the exe (`app.rc`) is the one of the tag. Keep the file name, and
+publish a release only when its exe is final: replacing the file later stops running downloads.
 
 ## Libraries
 

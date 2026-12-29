@@ -19,7 +19,9 @@ add_library(stc_core STATIC
     browser_cookies.cpp
     crash_dumps.cpp
     scheduled_clean.cpp
+    sha256.cpp
     update_check.cpp
+    update_install.cpp
 )
 
 target_include_directories(stc_core PUBLIC ${CMAKE_SOURCE_DIR})
@@ -28,6 +30,8 @@ target_link_libraries(stc_core PUBLIC
     stc_spdlog
     stc_json
     stc_sqlite
+    Bcrypt
+    Version
     Winhttp
 )
 

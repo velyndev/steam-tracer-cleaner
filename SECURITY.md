@@ -71,17 +71,39 @@ only removes caches, logs and crash reports.
   databases of Chrome, Edge, Brave, Vivaldi and Firefox and deletes only the rows for
   `steamcommunity.com` and `steampowered.com` hosts. It does not read cookie values. The Audit
   page lists browser profiles (it also looks for Opera) without opening their cookie files.
-- **No telemetry.** The app contacts GitHub for two things and nothing else:
+- **No telemetry.** The app contacts GitHub for these things and nothing else:
   - the update check, a request to `api.github.com` for the latest release of this repository. It
     runs at startup unless you turn it off in Settings, and when you press **Check now**;
   - the translation file of the language you use, from `raw.githubusercontent.com`, so corrected
     texts arrive without a new release. It is fetched at startup and when you change the
     language, unless you turn off **Update translations** in Settings. English fetches none. The
     file only replaces texts: it cannot run anything, and a text whose placeholders do not match
-    is ignored.
+    is ignored;
+  - the new exe, only if you turned on [automatic updates](#automatic-updates).
 
-  Neither request contains anything about you or your PC beyond the app's name and version and,
+  No request contains anything about you or your PC beyond the app's name and version and,
   as with any download, your IP address.
+
+## Automatic updates
+
+Off unless you turn them on (Settings > Updates, or the question that an update from an older
+version asks once). Without them the app downloads no program: it tells you about a new release
+and you get it yourself. With them:
+
+- The update check at startup finds a newer release. Its `steam-tracer-cleaner.exe` is downloaded
+  from this repository's releases over HTTPS and kept, hidden, next to the running exe as
+  `<exe>.update`.
+- It is used only if its SHA-256 is the one GitHub lists for that file and its version is the one
+  of the release. The checksum is checked again right before the file is put in place.
+- When you close the app, press **Restart now** or shut Windows down, the running exe is renamed
+  to `<exe>.previous` and the new one takes its name. The new version deletes the old file once it
+  runs. If a step fails, the old exe stays or comes back and the app tells you at the next start.
+
+**What this does not protect against:** the exe is not signed. The checksum proves that you got
+the file GitHub has, not who put it there. Someone who takes over this project's GitHub account
+could publish a release that every app with automatic updates installs and then runs as
+administrator, like the app itself. If that risk is too high for you, leave the option off and
+check each release yourself.
 
 ## Scope
 

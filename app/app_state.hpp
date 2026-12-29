@@ -91,6 +91,12 @@ struct AppState {
     int backup_keep_count = 10;       // auto-prune older backups; 0 means keep all
     bool check_updates_on_launch = true;
     std::string version_check_skip_until;
+    // Download a newer release and replace the exe with it (app/auto_update.hpp). Only the user turns
+    // it on, after reading what it changes.
+    bool auto_update = false;
+    // The one-time question about auto_update was answered. A new installation is not asked; one
+    // that existed before the option is (load_app_settings).
+    bool auto_update_asked = true;
     ThemeChoice theme_mode = ThemeChoice::System;
     std::uint32_t accent_rgb = kDefaultAccentRgb;
     float ui_scale = 1.0F;
@@ -108,6 +114,8 @@ struct AppState {
     // Update check result (written by the update job's completion on the UI thread).
     std::optional<stc::core::update_check::Result> update_result;
     bool update_modal_dismissed_this_session = false;
+    // "Restart now": the window closes, and the exe starts again after an update was installed.
+    bool restart_requested = false;
 
     // Set by the host when the window was asked to close while a must-finish job runs; the app
     // exits once that job is done.

@@ -202,6 +202,8 @@ void AppState::load_app_settings() {
         update_translations = j.value("update_translations", update_translations);
         translations_intro_seen = j.value("translations_intro_seen", translations_intro_seen);
         tour_seen = j.value("tour_seen", true);
+        auto_update = j.value("auto_update", auto_update);
+        auto_update_asked = j.value("auto_update_asked", false);
     } catch (const std::exception& e) {
         spdlog::warn("settings.json parse failed: {}", e.what());
     }
@@ -229,6 +231,8 @@ void AppState::save_app_settings() {
     j["update_translations"] = update_translations;
     j["translations_intro_seen"] = translations_intro_seen;
     j["tour_seen"] = tour_seen;
+    j["auto_update"] = auto_update;
+    j["auto_update_asked"] = auto_update_asked;
 
     std::error_code ec;
     std::filesystem::create_directories(config_dir, ec);

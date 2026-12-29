@@ -22,6 +22,10 @@
 //       takes the tour in each of them, and checks the narrow rail. Only navigation: nothing that
 //       cleans, restores, deletes, installs or registers is pressed.
 //
+//   --update-probe <dir> [--part online]
+//       The automatic update on a copy of the exe in <dir>, or its download from GitHub
+//       (update_probe.hpp). One line per check.
+//
 //   --page id        cleanup, backups, exclusions, audit, configs, settings
 //   --no-steam       Steam detection reports no install (the empty states)
 //   --fixture dir    creates or reuses the synthetic install and app data under dir (see
@@ -32,7 +36,10 @@
 //                    page documents. The shell reads one: "shell-job" shows a fabricated
 //                    "Cleaning: 92 of 165" in the title bar activity indicator (no job runs).
 //                    Over any page: language-menu, language-intro, corrections,
-//                    update-dialog, tour-welcome, tour-1, tour-2 and so on (the page comes from the step)
+//                    update-question, update-dialog, update-dialog-downloading, update-dialog-ready,
+//                    update-dialog-failed, tour-welcome, tour-1, tour-2 and so on (the page comes from the step)
+//                    Settings: auto-update-downloading, auto-update-ready, auto-update-failed,
+//                    auto-update-paused
 //                    Backups: loading, error, empty, confirm-restore, confirm-restore-steam,
 //                    confirm-delete, running, result-ok, result-failed, menu
 //   --lang code      the language of the texts: one of translations/, en (the default) or qps, a

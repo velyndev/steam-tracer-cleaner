@@ -46,10 +46,6 @@ msgid "Settings"
 msgstr "Налаштування"
 
 #: ui/app_shell.cpp
-msgid "{version} available"
-msgstr "Доступна {version}"
-
-#: ui/app_shell.cpp
 msgid "Command palette (Ctrl+K)"
 msgstr "Палітра команд (Ctrl+K)"
 
@@ -194,43 +190,6 @@ msgstr "Виправити переклад"
 #: ui/app_shell.cpp
 msgid "Type a command"
 msgstr "Введіть команду"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available"
-msgstr "Доступний Steam Tracer Cleaner {version}"
-
-#: ui/app_shell.cpp
-msgid "You have {version}."
-msgstr "У вас {version}."
-
-#: ui/app_shell.cpp
-msgid "View update"
-msgstr "Показати оновлення"
-
-#: ui/app_shell.cpp
-#: ui/pages/settings_page.cpp
-msgid "Open releases page"
-msgstr "Відкрити сторінку випусків"
-
-#: ui/app_shell.cpp
-msgid "Skip this version"
-msgstr "Пропустити цю версію"
-
-#: ui/app_shell.cpp
-msgid "Later"
-msgstr "Пізніше"
-
-#: ui/app_shell.cpp
-msgid "Update available"
-msgstr "Доступне оновлення"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available. You have {current}."
-msgstr "Доступний Steam Tracer Cleaner {version}. У вас {current}."
-
-#: ui/app_shell.cpp
-msgid "The releases page lists the changes and the download."
-msgstr "На сторінці випусків є список змін і файл для завантаження."
 
 #: ui/app_shell.cpp
 msgid "A running job"
@@ -715,6 +674,110 @@ msgstr "Короткий огляд покаже основні частини �
 #: ui/tour.cpp
 msgid "{step} of {total}"
 msgstr "{step} з {total}"
+
+#: ui/update_flow.cpp
+msgid "Updated to version {version}."
+msgstr "Оновлено до версії {version}."
+
+#: ui/update_flow.cpp
+msgid "{version} is downloaded. It is installed when you close the app."
+msgstr "{version} завантажено. Її буде встановлено, коли ви закриєте застосунок."
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Restart now"
+msgstr "Перезапустити зараз"
+
+#: ui/update_flow.cpp
+msgid "Keep updating by hand"
+msgstr "Оновлювати вручну"
+
+#: ui/update_flow.cpp
+msgid "Turn on"
+msgstr "Увімкнути"
+
+#: ui/update_flow.cpp
+msgid "Install updates automatically?"
+msgstr "Встановлювати оновлення автоматично?"
+
+#: ui/update_flow.cpp
+msgid "New versions are then downloaded in the background and replace this one when you close the app. Your backups and settings stay as they are."
+msgstr "Тоді нові версії завантажуються у фоні й замінюють поточну, коли ви закриваєте застосунок. Резервні копії та налаштування залишаються без змін."
+
+#: ui/update_flow.cpp
+msgid "Until now, this app never downloaded programs"
+msgstr "Досі цей застосунок ніколи не завантажував програми"
+
+#: ui/update_flow.cpp
+msgid "With this on, it downloads its new exe from GitHub and runs it as administrator without asking you each time. The file is checked against the checksum on GitHub, but it is not signed: whoever can publish a release of this project can then run a program on your PC."
+msgstr "Якщо це ввімкнено, застосунок завантажує свій новий exe з GitHub і запускає його від імені адміністратора, не питаючи вас щоразу. Файл звіряється з контрольною сумою на GitHub, але не підписаний: будь-хто, хто може опублікувати випуск цього проєкту, зможе запустити програму на вашому ПК."
+
+#: ui/update_flow.cpp
+msgid "With this off, you are only told about a new version. You can change this at any time in Settings, under Updates."
+msgstr "Якщо це вимкнено, ви лише дізнаєтеся про нову версію. Змінити це можна будь-коли в налаштуваннях, у розділі «Оновлення»."
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} was not installed"
+msgstr "{version} не встановлено"
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Доступний Steam Tracer Cleaner {version}"
+
+#: ui/update_flow.cpp
+msgid "You have {version}."
+msgstr "У вас {version}."
+
+#: ui/update_flow.cpp
+msgid "View update"
+msgstr "Показати оновлення"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "Відкрити сторінку випусків"
+
+#: ui/update_flow.cpp
+msgid "Skip this version"
+msgstr "Пропустити цю версію"
+
+#: ui/update_flow.cpp
+msgid "Later"
+msgstr "Пізніше"
+
+#: ui/update_flow.cpp
+msgid "Update available"
+msgstr "Доступне оновлення"
+
+#: ui/update_flow.cpp
+msgid "{version} is being downloaded. It is installed when you close the app."
+msgstr "{version} завантажується. Її буде встановлено, коли ви закриєте застосунок."
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Доступний Steam Tracer Cleaner {version}. У вас {current}."
+
+#: ui/update_flow.cpp
+msgid "Read what changes"
+msgstr "Дізнайтеся, що зміниться"
+
+#: ui/update_flow.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "На сторінці випусків є список змін і файл для завантаження."
+
+#: ui/update_flow.cpp
+msgid "The automatic update did not work"
+msgstr "Автоматичне оновлення не вдалося"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} is ready"
+msgstr "{version} готова"
+
+#: ui/update_flow.cpp
+msgid "{version} available"
+msgstr "Доступна {version}"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2235,6 +2298,14 @@ msgid "Tells you when a newer version is out. Sends one request to GitHub when t
 msgstr "Повідомляє про вихід новішої версії. Під час запуску застосунку надсилає один запит до GitHub і більше нічого."
 
 #: ui/pages/settings_page.cpp
+msgid "Install updates automatically"
+msgstr "Встановлювати оновлення автоматично"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloads a new version from GitHub and replaces the app's exe when you close the app. Off: you are only told about it."
+msgstr "Завантажує нову версію з GitHub і замінює exe застосунку, коли ви його закриваєте. Вимкнено: ви лише отримуєте сповіщення."
+
+#: ui/pages/settings_page.cpp
 msgid "Installed version"
 msgstr "Встановлена версія"
 
@@ -2408,6 +2479,14 @@ msgid "Checking for updates"
 msgstr "Перевірка оновлень"
 
 #: ui/pages/settings_page.cpp
+msgid "Paused while the check at startup is off"
+msgstr "Призупинено: перевірку під час запуску вимкнено"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloading {version}"
+msgstr "Завантажується {version}"
+
+#: ui/pages/settings_page.cpp
 msgid "This is the latest release."
 msgstr "Це останній випуск."
 
@@ -2511,6 +2590,26 @@ msgstr "Немає відповідних налаштувань"
 #: ui/pages/settings_widgets.cpp
 msgid "This folder does not exist yet"
 msgstr "Цієї папки ще немає"
+
+#: app/auto_update.cpp
+msgid "The folder this app is in cannot be written to. Move the app to a folder of your own, or update by hand."
+msgstr "У папку цього застосунку не можна записувати файли. Перемістіть застосунок у власну папку або оновіть його вручну."
+
+#: app/auto_update.cpp
+msgid "The new version could not be downloaded from GitHub."
+msgstr "Не вдалося завантажити нову версію з GitHub."
+
+#: app/auto_update.cpp
+msgid "The downloaded file is not the one GitHub lists for this release, so it was not used."
+msgstr "Завантажений файл не збігається з тим, що GitHub вказує для цього випуску, тому його не використано."
+
+#: app/auto_update.cpp
+msgid "Windows did not let the app replace its exe. A virus scanner can be the reason."
+msgstr "Windows не дозволила застосунку замінити свій exe. Причиною може бути антивірус."
+
+#: app/auto_update.cpp
+msgid "Downloading the update"
+msgstr "Завантаження оновлення"
 
 #: app/translations.cpp
 msgid "Updating the translations"

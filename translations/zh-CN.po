@@ -46,10 +46,6 @@ msgid "Settings"
 msgstr "设置"
 
 #: ui/app_shell.cpp
-msgid "{version} available"
-msgstr "{version} 可用"
-
-#: ui/app_shell.cpp
 msgid "Command palette (Ctrl+K)"
 msgstr "命令面板 (Ctrl+K)"
 
@@ -194,43 +190,6 @@ msgstr "更正翻译"
 #: ui/app_shell.cpp
 msgid "Type a command"
 msgstr "输入命令"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available"
-msgstr "Steam Tracer Cleaner {version} 已发布"
-
-#: ui/app_shell.cpp
-msgid "You have {version}."
-msgstr "您当前的版本是 {version}。"
-
-#: ui/app_shell.cpp
-msgid "View update"
-msgstr "查看更新"
-
-#: ui/app_shell.cpp
-#: ui/pages/settings_page.cpp
-msgid "Open releases page"
-msgstr "打开发布页面"
-
-#: ui/app_shell.cpp
-msgid "Skip this version"
-msgstr "跳过此版本"
-
-#: ui/app_shell.cpp
-msgid "Later"
-msgstr "稍后"
-
-#: ui/app_shell.cpp
-msgid "Update available"
-msgstr "有可用更新"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available. You have {current}."
-msgstr "Steam Tracer Cleaner {version} 已发布。您当前的版本是 {current}。"
-
-#: ui/app_shell.cpp
-msgid "The releases page lists the changes and the download."
-msgstr "发布页面列出了更改内容并提供下载。"
 
 #: ui/app_shell.cpp
 msgid "A running job"
@@ -701,6 +660,110 @@ msgstr "简短的导览会介绍应用的主要部分及其用途。您可以随
 #: ui/tour.cpp
 msgid "{step} of {total}"
 msgstr "第 {step} 步，共 {total} 步"
+
+#: ui/update_flow.cpp
+msgid "Updated to version {version}."
+msgstr "已更新到版本 {version}。"
+
+#: ui/update_flow.cpp
+msgid "{version} is downloaded. It is installed when you close the app."
+msgstr "{version} 已下载，将在您关闭应用时安装。"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Restart now"
+msgstr "立即重新启动"
+
+#: ui/update_flow.cpp
+msgid "Keep updating by hand"
+msgstr "继续手动更新"
+
+#: ui/update_flow.cpp
+msgid "Turn on"
+msgstr "开启"
+
+#: ui/update_flow.cpp
+msgid "Install updates automatically?"
+msgstr "自动安装更新？"
+
+#: ui/update_flow.cpp
+msgid "New versions are then downloaded in the background and replace this one when you close the app. Your backups and settings stay as they are."
+msgstr "开启后，新版本会在后台下载，并在您关闭应用时替换当前版本。您的备份和设置保持不变。"
+
+#: ui/update_flow.cpp
+msgid "Until now, this app never downloaded programs"
+msgstr "在此之前，本应用从未下载过程序"
+
+#: ui/update_flow.cpp
+msgid "With this on, it downloads its new exe from GitHub and runs it as administrator without asking you each time. The file is checked against the checksum on GitHub, but it is not signed: whoever can publish a release of this project can then run a program on your PC."
+msgstr "开启后，应用会从 GitHub 下载新的 exe，并以管理员身份运行，不会每次都询问您。下载的文件会与 GitHub 上的校验和进行核对，但没有数字签名：任何能够为此项目发布版本的人，都能因此在您的电脑上运行程序。"
+
+#: ui/update_flow.cpp
+msgid "With this off, you are only told about a new version. You can change this at any time in Settings, under Updates."
+msgstr "关闭后，您只会收到新版本的通知。您可以随时在“设置”的“更新”中更改此项。"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} was not installed"
+msgstr "{version} 未安装"
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Steam Tracer Cleaner {version} 已发布"
+
+#: ui/update_flow.cpp
+msgid "You have {version}."
+msgstr "您当前的版本是 {version}。"
+
+#: ui/update_flow.cpp
+msgid "View update"
+msgstr "查看更新"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "打开发布页面"
+
+#: ui/update_flow.cpp
+msgid "Skip this version"
+msgstr "跳过此版本"
+
+#: ui/update_flow.cpp
+msgid "Later"
+msgstr "稍后"
+
+#: ui/update_flow.cpp
+msgid "Update available"
+msgstr "有可用更新"
+
+#: ui/update_flow.cpp
+msgid "{version} is being downloaded. It is installed when you close the app."
+msgstr "正在下载 {version}，将在您关闭应用时安装。"
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Steam Tracer Cleaner {version} 已发布。您当前的版本是 {current}。"
+
+#: ui/update_flow.cpp
+msgid "Read what changes"
+msgstr "查看更改内容"
+
+#: ui/update_flow.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "发布页面列出了更改内容并提供下载。"
+
+#: ui/update_flow.cpp
+msgid "The automatic update did not work"
+msgstr "自动更新未成功"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} is ready"
+msgstr "{version} 已就绪"
+
+#: ui/update_flow.cpp
+msgid "{version} available"
+msgstr "{version} 可用"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2167,6 +2230,14 @@ msgid "Tells you when a newer version is out. Sends one request to GitHub when t
 msgstr "有新版本时通知您。应用启动时只向 GitHub 发送一个请求，除此之外不发送任何内容。"
 
 #: ui/pages/settings_page.cpp
+msgid "Install updates automatically"
+msgstr "自动安装更新"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloads a new version from GitHub and replaces the app's exe when you close the app. Off: you are only told about it."
+msgstr "从 GitHub 下载新版本，并在您关闭应用时替换应用的 exe。关闭时：仅向您发出通知。"
+
+#: ui/pages/settings_page.cpp
 msgid "Installed version"
 msgstr "已安装的版本"
 
@@ -2340,6 +2411,14 @@ msgid "Checking for updates"
 msgstr "正在检查更新"
 
 #: ui/pages/settings_page.cpp
+msgid "Paused while the check at startup is off"
+msgstr "启动时检查已关闭，暂停检查"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloading {version}"
+msgstr "正在下载 {version}"
+
+#: ui/pages/settings_page.cpp
 msgid "This is the latest release."
 msgstr "这是最新版本。"
 
@@ -2437,6 +2516,26 @@ msgstr "没有匹配的设置"
 #: ui/pages/settings_widgets.cpp
 msgid "This folder does not exist yet"
 msgstr "此文件夹尚不存在"
+
+#: app/auto_update.cpp
+msgid "The folder this app is in cannot be written to. Move the app to a folder of your own, or update by hand."
+msgstr "无法写入本应用所在的文件夹。请将应用移到您自己的文件夹，或手动更新。"
+
+#: app/auto_update.cpp
+msgid "The new version could not be downloaded from GitHub."
+msgstr "无法从 GitHub 下载新版本。"
+
+#: app/auto_update.cpp
+msgid "The downloaded file is not the one GitHub lists for this release, so it was not used."
+msgstr "下载的文件与 GitHub 为此版本列出的文件不一致，因此未使用。"
+
+#: app/auto_update.cpp
+msgid "Windows did not let the app replace its exe. A virus scanner can be the reason."
+msgstr "Windows 不允许应用替换其 exe。可能是杀毒软件所致。"
+
+#: app/auto_update.cpp
+msgid "Downloading the update"
+msgstr "正在下载更新"
 
 #: app/translations.cpp
 msgid "Updating the translations"

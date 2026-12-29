@@ -56,6 +56,7 @@ enum class JobKind {
     AuditReport,    // the read-only audit
     ConfigInstall,  // installs config files (must finish)
     UpdateCheck,    // the release check on launch
+    UpdateDownload, // the exe of a newer release (auto_update.hpp)
     Translations,   // the newest translation file of the shown language
     Other,
 };

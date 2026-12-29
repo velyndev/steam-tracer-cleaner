@@ -46,10 +46,6 @@ msgid "Settings"
 msgstr "設定"
 
 #: ui/app_shell.cpp
-msgid "{version} available"
-msgstr "{version}を利用できます"
-
-#: ui/app_shell.cpp
 msgid "Command palette (Ctrl+K)"
 msgstr "コマンドパレット（Ctrl+K）"
 
@@ -194,43 +190,6 @@ msgstr "翻訳を修正"
 #: ui/app_shell.cpp
 msgid "Type a command"
 msgstr "コマンドを入力"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available"
-msgstr "Steam Tracer Cleaner {version}を利用できます"
-
-#: ui/app_shell.cpp
-msgid "You have {version}."
-msgstr "現在のバージョンは{version}です。"
-
-#: ui/app_shell.cpp
-msgid "View update"
-msgstr "アップデートを表示"
-
-#: ui/app_shell.cpp
-#: ui/pages/settings_page.cpp
-msgid "Open releases page"
-msgstr "リリースページを開く"
-
-#: ui/app_shell.cpp
-msgid "Skip this version"
-msgstr "このバージョンをスキップ"
-
-#: ui/app_shell.cpp
-msgid "Later"
-msgstr "後で"
-
-#: ui/app_shell.cpp
-msgid "Update available"
-msgstr "アップデートがあります"
-
-#: ui/app_shell.cpp
-msgid "Steam Tracer Cleaner {version} is available. You have {current}."
-msgstr "Steam Tracer Cleaner {version}を利用できます。現在のバージョンは{current}です。"
-
-#: ui/app_shell.cpp
-msgid "The releases page lists the changes and the download."
-msgstr "リリースページで、変更点の確認とダウンロードができます。"
 
 #: ui/app_shell.cpp
 msgid "A running job"
@@ -701,6 +660,110 @@ msgstr "アプリの主な部分とその役割を、短いツアーで紹介し
 #: ui/tour.cpp
 msgid "{step} of {total}"
 msgstr "{step} / {total}"
+
+#: ui/update_flow.cpp
+msgid "Updated to version {version}."
+msgstr "バージョン{version}に更新しました。"
+
+#: ui/update_flow.cpp
+msgid "{version} is downloaded. It is installed when you close the app."
+msgstr "{version}をダウンロードしました。アプリを閉じるとインストールされます。"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Restart now"
+msgstr "今すぐ再起動"
+
+#: ui/update_flow.cpp
+msgid "Keep updating by hand"
+msgstr "手動で更新を続ける"
+
+#: ui/update_flow.cpp
+msgid "Turn on"
+msgstr "オンにする"
+
+#: ui/update_flow.cpp
+msgid "Install updates automatically?"
+msgstr "アップデートを自動でインストールしますか？"
+
+#: ui/update_flow.cpp
+msgid "New versions are then downloaded in the background and replace this one when you close the app. Your backups and settings stay as they are."
+msgstr "オンにすると、新しいバージョンがバックグラウンドでダウンロードされ、アプリを閉じるときに現在のバージョンと置き換わります。バックアップと設定はそのまま残ります。"
+
+#: ui/update_flow.cpp
+msgid "Until now, this app never downloaded programs"
+msgstr "これまで、このアプリがプログラムをダウンロードすることはありませんでした"
+
+#: ui/update_flow.cpp
+msgid "With this on, it downloads its new exe from GitHub and runs it as administrator without asking you each time. The file is checked against the checksum on GitHub, but it is not signed: whoever can publish a release of this project can then run a program on your PC."
+msgstr "オンにすると、アプリは新しいexeをGitHubからダウンロードし、毎回確認することなく管理者として実行します。ファイルはGitHubにあるチェックサムと照合されますが、署名はされていません。つまり、このプロジェクトのリリースを公開できる人なら誰でも、あなたのPCでプログラムを実行できることになります。"
+
+#: ui/update_flow.cpp
+msgid "With this off, you are only told about a new version. You can change this at any time in Settings, under Updates."
+msgstr "オフの場合は、新しいバージョンがあることを通知するだけです。この設定は「設定」の「アップデート」でいつでも変更できます。"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} was not installed"
+msgstr "{version}はインストールされませんでした"
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Steam Tracer Cleaner {version}を利用できます"
+
+#: ui/update_flow.cpp
+msgid "You have {version}."
+msgstr "現在のバージョンは{version}です。"
+
+#: ui/update_flow.cpp
+msgid "View update"
+msgstr "アップデートを表示"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "リリースページを開く"
+
+#: ui/update_flow.cpp
+msgid "Skip this version"
+msgstr "このバージョンをスキップ"
+
+#: ui/update_flow.cpp
+msgid "Later"
+msgstr "後で"
+
+#: ui/update_flow.cpp
+msgid "Update available"
+msgstr "アップデートがあります"
+
+#: ui/update_flow.cpp
+msgid "{version} is being downloaded. It is installed when you close the app."
+msgstr "{version}をダウンロードしています。アプリを閉じるとインストールされます。"
+
+#: ui/update_flow.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Steam Tracer Cleaner {version}を利用できます。現在のバージョンは{current}です。"
+
+#: ui/update_flow.cpp
+msgid "Read what changes"
+msgstr "変更点を見る"
+
+#: ui/update_flow.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "リリースページで、変更点の確認とダウンロードができます。"
+
+#: ui/update_flow.cpp
+msgid "The automatic update did not work"
+msgstr "自動アップデートに失敗しました"
+
+#: ui/update_flow.cpp
+#: ui/pages/settings_page.cpp
+msgid "{version} is ready"
+msgstr "{version}の準備ができました"
+
+#: ui/update_flow.cpp
+msgid "{version} available"
+msgstr "{version}を利用できます"
 
 #: ui/pages/audit_page.cpp
 msgid "Building the audit report"
@@ -2167,6 +2230,14 @@ msgid "Tells you when a newer version is out. Sends one request to GitHub when t
 msgstr "新しいバージョンが出たら通知します。アプリの起動時にGitHubへリクエストを1回送信するだけで、それ以外は何も送信しません。"
 
 #: ui/pages/settings_page.cpp
+msgid "Install updates automatically"
+msgstr "アップデートを自動でインストール"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloads a new version from GitHub and replaces the app's exe when you close the app. Off: you are only told about it."
+msgstr "新しいバージョンをGitHubからダウンロードし、アプリを閉じるときにexeを置き換えます。オフの場合は通知のみです。"
+
+#: ui/pages/settings_page.cpp
 msgid "Installed version"
 msgstr "現在のバージョン"
 
@@ -2340,6 +2411,14 @@ msgid "Checking for updates"
 msgstr "アップデートを確認中"
 
 #: ui/pages/settings_page.cpp
+msgid "Paused while the check at startup is off"
+msgstr "起動時の確認がオフのため停止中"
+
+#: ui/pages/settings_page.cpp
+msgid "Downloading {version}"
+msgstr "{version}をダウンロード中"
+
+#: ui/pages/settings_page.cpp
 msgid "This is the latest release."
 msgstr "これは最新のリリースです。"
 
@@ -2437,6 +2516,26 @@ msgstr "一致する設定はありません"
 #: ui/pages/settings_widgets.cpp
 msgid "This folder does not exist yet"
 msgstr "このフォルダーはまだありません"
+
+#: app/auto_update.cpp
+msgid "The folder this app is in cannot be written to. Move the app to a folder of your own, or update by hand."
+msgstr "このアプリのフォルダーに書き込めません。アプリを自分のフォルダーに移動するか、手動で更新してください。"
+
+#: app/auto_update.cpp
+msgid "The new version could not be downloaded from GitHub."
+msgstr "新しいバージョンをGitHubからダウンロードできませんでした。"
+
+#: app/auto_update.cpp
+msgid "The downloaded file is not the one GitHub lists for this release, so it was not used."
+msgstr "ダウンロードしたファイルは、GitHubがこのリリースに示しているものと一致しないため、使用しませんでした。"
+
+#: app/auto_update.cpp
+msgid "Windows did not let the app replace its exe. A virus scanner can be the reason."
+msgstr "Windowsがアプリのexeの置き換えを許可しませんでした。ウイルス対策ソフトが原因の可能性があります。"
+
+#: app/auto_update.cpp
+msgid "Downloading the update"
+msgstr "アップデートをダウンロード中"
 
 #: app/translations.cpp
 msgid "Updating the translations"

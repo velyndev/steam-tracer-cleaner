@@ -129,12 +129,16 @@ and restored. No installer and no telemetry, and nothing about you leaves your m
   to the **Backups to keep** number.
 - Optional update check at startup, against the GitHub releases page. A newer release shows
   as a notice in the title bar and offers Open releases page, Skip this version, or Later.
+- Optional automatic updates, off by default (Settings > Updates): a newer release is downloaded
+  from GitHub, checked against its SHA-256 and put in place when you close the app or press
+  **Restart now**. Read [what that changes](SECURITY.md#automatic-updates) before you turn it on.
 - **Re-detect Steam** in Settings > Steam, or in the command palette, finds Steam again after
   it was installed or moved.
 
 ### Privacy and security
 - Everything stays on your machine. The app contacts GitHub for two things, and you can turn
-  both off: the update check and the corrected translations of the language you use.
+  both off: the update check and the corrected translations of the language you use. Only with
+  automatic updates turned on does it also download its new exe from there.
 - A log records each cleanup step with the item, the path and whether it succeeded.
 - Portable mode: a `portable.flag` file next to the exe keeps settings, backups, saved configs
   and logs in a `data` folder beside it. Without it they live in
@@ -152,6 +156,9 @@ It is statically linked, so no Visual C++ redistributable is required.
   your PC". Click **More info**, then **Run anyway**.
 - **Checksums:** each file on the release page has a `.sha256` file next to it. Compare it
   with `Get-FileHash .\steam-tracer-cleaner.exe -Algorithm SHA256` in PowerShell.
+- **Updating:** close the app, replace the exe and start it. Settings, exclusions and backups
+  carry over. Or let the app do it: turn on **Install updates automatically** in Settings >
+  Updates.
 - What changed in each release is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Build from source
