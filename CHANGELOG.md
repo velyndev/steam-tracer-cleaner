@@ -3,22 +3,23 @@
 What changed in each release of Steam Tracer Cleaner, newest first. Releases before 1.1.1 are
 described on the [Releases](https://github.com/velyndev/steam-tracer-cleaner/releases) page.
 
-## Unreleased
+## 2.1.0 (2026-12-29)
 
-- **13 languages.** English, German, Spanish, French, Italian, Polish, Brazilian Portuguese,
-  Turkish, Russian, Ukrainian, Simplified Chinese, Japanese and Korean. A new install follows the
-  Windows language. The flag at the top right switches the language and the theme.
-- **Corrections welcome.** The translations are AI generated and can contain mistakes. "Correct a
-  translation" fixes a text on your PC and can send it to the project. Merged corrections arrive
-  without a new release ("Update translations" in Settings turns that off).
-- **A tour for new users.** After the first start, bubbles with arrows show the main parts of the
-  app. It comes once and only for new installations; "Start the tour" in Settings, under About,
-  shows it to everyone else.
-- **Automatic updates, if you want them.** The app can download a new release and replace its own
-  exe when you close it. This is off by default and changes what the app did until now, which was
-  to download no programs: [SECURITY.md](SECURITY.md#automatic-updates) says how it works and what
-  it does not protect against. If you update from an older version, the app asks once.
-- Facet, the UI framework, is updated to 0.1.0.
+**The app now speaks 13 languages, shows new users around and can update itself.**
+
+### New
+
+- **13 languages**: choose yours with the flag button at the top right, next to light, dark and system theme. A new install follows Windows.
+- **Correct a translation** (flag button): the translations are AI generated and can contain mistakes. Your text shows at once, and you can send it in for everyone.
+- **Tour** for new users: a short walk through the main parts of the app. Start it any time in Settings > About.
+- **Automatic updates** (Settings > Updates): downloads a new version and installs it when you close the app. Off by default; you are asked once after this update. [What that means for your security](https://github.com/velyndev/steam-tracer-cleaner/blob/main/SECURITY.md#automatic-updates).
+
+### Changed
+
+- **Error messages** after a cleanup name the file or registry value in plain words.
+- **Tooltips** that only repeated what you could already see are gone.
+
+**Upgrading:** close the app, replace the exe and start it. Settings, exclusions and backups carry over.
 
 ## 2.0.0 (2026-11-23)
 
