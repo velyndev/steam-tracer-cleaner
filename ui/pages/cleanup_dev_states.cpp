@@ -32,6 +32,8 @@
 
 #include "app/app_state.hpp"
 #include "core/dry_run.hpp"
+#include "core/i18n/i18n.hpp"
+#include "ui/common.hpp"
 #include "ui/pages/cleanup_state.hpp"
 
 namespace stc::ui::pages::cleanup {
@@ -61,7 +63,8 @@ stc::core::CleanResult fabricated_result(const stc::core::Plan& plan, int failur
         if (fail) {
             --failures;
             ++result.failed;
-            result.failure_messages.push_back(L"DeleteFile failed: " + step.op.target);
+            result.failure_messages.push_back(
+                en("Could not delete the file {path}", stc::ui::to_utf8(step.op.target)));
         } else {
             ++result.succeeded;
             result.bytes_freed += step.op.size_bytes;
@@ -105,7 +108,7 @@ void apply_dev_state(AppState& state, PageState& ps, PlanStatus status) {
         select_profile_where(state, [](const stc::core::Profile& p) { return p.requires_confirmation; });
         ps.dev.applied = true;
     } else if (s == "game-reset" || s == "game-reset-games") {
-        select_profile_where(state, [](const stc::core::Profile& p) { return p.name == L"Game Reset"; });
+        select_profile_where(state, [](const stc::core::Profile& p) { return p.name == "Game Reset"; });
         state.selected_appids.clear();
         if (s == "game-reset-games") {
             state.selected_appids = {730, 440};

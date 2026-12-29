@@ -7,6 +7,18 @@ on:
     branches: [main]
 
 jobs:
+  translations:
+    name: Translations
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # The files are in step with the texts in the source, and no translation lost a placeholder.
+      - name: Check the translation files
+        run: python3 scripts/translations.py check
+
   build:
     name: Build and test
     # Windows Server 2025 with Visual Studio 2026 (generator "Visual Studio 18 2026"), the image

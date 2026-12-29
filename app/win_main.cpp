@@ -37,8 +37,11 @@
 
 #include "app/app_state.hpp"
 #include "app/capture.hpp"
+#include "app/resource.h"
+#include "app/translations.hpp"
 #include "core/cleaner.hpp"
 #include "core/dry_run.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/log.hpp"
 #include "core/profile.hpp"
 #include "core/version.hpp"
@@ -47,6 +50,8 @@
 #include "ui/appearance.hpp"
 #include "ui/assets.hpp"
 #include "ui/common.hpp"
+#include "ui/fonts.hpp"
+#include "ui/language.hpp"
 
 // imgui_impl_win32.h keeps this declaration inside `#if 0` so its header doesn't drag in
 // <windows.h>. Must stay in the global namespace; an anonymous-namespace forward decl gets
@@ -64,7 +69,6 @@ constexpr int kInitialHeight = 820;
 constexpr int kMinWidth = 760;        // units; used until the first frame reports AppFrameMinSize
 constexpr int kMinHeight = 520;
 constexpr const char* kPlacementId = "main-window";
-constexpr int kAppIconResource = 101;  // IDI_APP_ICON in app.rc
 
 int resize_border(UINT dpi) {
     return GetSystemMetricsForDpi(SM_CXFRAME, dpi) + GetSystemMetricsForDpi(SM_CXPADDEDBORDER, dpi);
@@ -152,7 +156,7 @@ bool Window::create(HINSTANCE instance, const stc::app::AppState& state) {
     wc.style = CS_HREDRAW | CS_VREDRAW;
     wc.lpfnWndProc = &Window::wnd_proc_thunk;
     wc.hInstance = instance;
-    wc.hIcon = LoadIconW(instance, MAKEINTRESOURCEW(kAppIconResource));
+    wc.hIcon = LoadIconW(instance, MAKEINTRESOURCEW(IDI_APP_ICON));
     wc.hIconSm = wc.hIcon;
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
     wc.lpszClassName = kWindowClass;
@@ -558,6 +562,7 @@ bool start_facet(Window& window) {
         return false;
     }
     stc::ui::assets::load();
+    stc::ui::fonts::attach_fallbacks();
     return true;
 }
 
@@ -598,6 +603,8 @@ int run_window(HINSTANCE instance) {
         return 1;
     }
     window.set_imgui_ready(true);
+    stc::ui::language::apply(state);
+    stc::app::translations::fetch(state, stc::i18n::current_language());
 
     // The placement is read before the first frame so the window shows at its saved place.
     ImGui::LoadIniSettingsFromDisk(io.IniFilename);
@@ -611,6 +618,7 @@ int run_window(HINSTANCE instance) {
         if (facet::DpiScale() != window.dpi_scale()) {
             facet::SetDpiScale(window.dpi_scale());
         }
+        stc::ui::language::before_frame(state);
         ImGui_ImplDX11_NewFrame();
         ImGui_ImplWin32_NewFrame();
         ImGui::NewFrame();

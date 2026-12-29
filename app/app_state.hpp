@@ -95,6 +95,12 @@ struct AppState {
     std::uint32_t accent_rgb = kDefaultAccentRgb;
     float ui_scale = 1.0F;
     bool increase_contrast = false;   // Facet's increased contrast variant (SetIncreasedContrast)
+    // The code of the shown language ("de", core/i18n/i18n.hpp), or empty to follow Windows, which
+    // is what a new install does. Someone who used the app before it was translated keeps English
+    // (load_app_settings) and chooses in the introduction.
+    std::string language;
+    bool update_translations = true;        // fetch corrected texts from the repository
+    bool translations_intro_seen = false;   // the one-time introduction was closed
 
     // Update check result (written by the update job's completion on the UI thread).
     std::optional<stc::core::update_check::Result> update_result;

@@ -1,14 +1,26 @@
 #include <winres.h>
 
-#define IDI_APP_ICON 101
-#define IDR_APP_ICON_SVG 102
-#define IDR_APP_ICON_SMALL_SVG 103
+#include "app/resource.h"
 
 // The window and shell icon (frames rendered from the SVGs by tools/make_icon.py).
 IDI_APP_ICON ICON "assets/icon.ico"
 // The same drawings as SVG text, rasterized by Facet for the title bar (ui/assets.cpp).
 IDR_APP_ICON_SVG RCDATA "assets/icon.svg"
 IDR_APP_ICON_SMALL_SVG RCDATA "assets/icon-small.svg"
+
+// The translations, numbered IDR_TRANSLATION_BASE + the place in i18n::languages().
+401 RCDATA "translations/de.po"
+402 RCDATA "translations/es.po"
+403 RCDATA "translations/fr.po"
+404 RCDATA "translations/it.po"
+405 RCDATA "translations/pl.po"
+406 RCDATA "translations/pt-BR.po"
+407 RCDATA "translations/tr.po"
+408 RCDATA "translations/ru.po"
+409 RCDATA "translations/uk.po"
+410 RCDATA "translations/zh-CN.po"
+411 RCDATA "translations/ja.po"
+412 RCDATA "translations/ko.po"
 
 // app.manifest is a source of the CMake target (app/CMakeLists.txt): the linker merges it into
 // the manifest it embeds, so it must not also be embedded as a resource here.

@@ -32,14 +32,19 @@
 #include <vector>
 
 #include "app/app_state.hpp"
+#include "app/capture_texts.hpp"
 #include "app/fixture.hpp"
 #include "core/dry_run.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/targets.hpp"
 #include "core/log.hpp"
 #include "ui/app_shell.hpp"
 #include "ui/appearance.hpp"
 #include "ui/assets.hpp"
 #include "ui/common.hpp"
+#include "ui/fonts.hpp"
+#include "ui/language.hpp"
+#include "ui/language_menu.hpp"
 
 namespace stc::app {
 namespace {
@@ -147,6 +152,8 @@ struct Options {
     bool scale_given = false;
     bool no_steam = false;
     std::string dev_state;          // --state
+    std::string language = "en";    // --lang
+    bool cuts = false;              // --cuts
     std::filesystem::path fixture;  // --fixture, absolute
     bool warp = false;
 };
@@ -228,6 +235,16 @@ bool parse_options(int argc, wchar_t** argv, Options& o, std::string& error) {
                 error = "--state expects a name of lowercase letters, digits and '-', for example running";
                 return false;
             }
+        } else if (arg == L"--lang") {
+            const wchar_t* v = value();
+            if (v == nullptr) return false;
+            o.language = narrow(v);
+            if (i18n::find_language(o.language) == nullptr && o.language != i18n::kPseudoLanguage) {
+                error = "--lang expects a language of translations/ (de, pt-BR, ...), en or qps";
+                return false;
+            }
+        } else if (arg == L"--cuts") {
+            o.cuts = true;
         } else if (arg == L"--fixture") {
             const wchar_t* v = value();
             if (v == nullptr) return false;
@@ -371,6 +388,7 @@ public:
             return false;
         }
         ui::assets::load();
+        ui::fonts::attach_fallbacks();
         ui::reset_appearance();
         return true;
     }
@@ -382,6 +400,7 @@ public:
     void frame(AppState& state) {
         ImGuiIO& io = ImGui::GetIO();
         io.DeltaTime = kFrameTime;
+        ui::language::before_frame(state);
         ImGui_ImplDX11_NewFrame();
         ImGui::NewFrame();
         facet::NewFrame();
@@ -497,6 +516,8 @@ bool init_state(AppState& state, const Options& o, DevLog& log) {
         return false;
     }
     state.ui_scale = o.scale;
+    state.language = o.language;
+    state.translations_intro_seen = true;  // nothing opens by itself in a dev run
     log.line("steam: %s", state.install ? "found" : "not found");
     if (!o.fixture.empty() && state.install) {
         // What the fixture gives the planner: every target, with the fixture's ignore list.
@@ -522,6 +543,22 @@ bool init_state(AppState& state, const Options& o, DevLog& log) {
 }
 
 // --- Capture ---------------------------------------------------------------------------------------
+
+// The states of --state that belong to the shell; the pages read theirs from state.dev_state.
+void open_dev_state(AppState& state) {
+    ui::reset_language_menu();
+    if (state.dev_state == "language-menu") {
+        ui::open_language_menu();
+    } else if (state.dev_state == "language-intro") {
+        state.translations_intro_seen = false;
+    } else if (state.dev_state == "corrections") {
+        ui::capture_open_corrections(state, "steam");
+    } else if (state.dev_state == "update-dialog") {
+        state.update_result = stc::core::update_check::Result{"v9.9.9", true};
+        state.update_modal_dismissed_this_session = true;  // no toast next to it
+        ui::open_update_dialog();
+    }
+}
 
 int run_capture(const Options& o) {
     std::error_code ec;
@@ -552,6 +589,7 @@ int run_capture(const Options& o) {
     if (o.no_steam) suffix += "-nosteam";
     if (!o.fixture.empty()) suffix += "-fx";
     if (!o.dev_state.empty()) suffix += "-state-" + o.dev_state;
+    if (o.language != "en") suffix += "-" + o.language;
 
     std::vector<bool> themes;
     if (o.theme != ThemePick::Light) themes.push_back(true);
@@ -572,6 +610,7 @@ int run_capture(const Options& o) {
             }
             state.current_page = static_cast<Page>(p);
             state.theme_mode = dark ? ThemeChoice::Dark : ThemeChoice::Light;
+            open_dev_state(state);
             screen.frames(state, kWarmupFrames);
             if (!screen.settle_jobs(state)) {
                 log.line("warning %s: background jobs still running after %.0f s", name.c_str(), kJobTimeoutSeconds);
@@ -584,6 +623,11 @@ int run_capture(const Options& o) {
                 log.line("FAIL %s: readback or PNG write failed", name.c_str());
                 ++failures;
             }
+            if (o.cuts) {
+                for (const std::string& problem : find_text_problems()) {
+                    log.line("%s: %s", name.c_str(), problem.c_str());
+                }
+            }
             for (const std::string& message : screen.errors()) {
                 log.line("FAIL %s: Dear ImGui / Facet error: %s", name.c_str(), message.c_str());
             }
@@ -592,6 +636,11 @@ int run_capture(const Options& o) {
             }
             screen.end();
         }
+    }
+    // Texts a page asked for that the language file lacks: a call scripts/translations.py does not
+    // see, or a file that is out of step.
+    for (const std::string& text : i18n::take_missing()) {
+        log.line("no %s text: %s", o.language.c_str(), text.c_str());
     }
     state.tasks.shutdown();
     log.line("capture: %s", failures == 0 ? "ok" : "FAILED");
@@ -789,7 +838,7 @@ public:
         {
             const ui::ShellDebug& d = ui::shell_debug();
             log_.line("  activity: '%s'", d.activity_label.c_str());
-            if (!check(d.activity.valid() && d.activity_label == "Selftest job 1 of 3",
+            if (!check(d.activity.valid() && d.activity_label == "Selftest job: 1 of 3",
                        "the title bar shows the running job with its progress")) return 1;
             if (!check(d.activity.max.x <= d.palette_button.min.x,
                        "the activity indicator sits before the command palette button")) return 1;
@@ -826,6 +875,31 @@ public:
         if (!check(state_.theme_mode == ThemeChoice::Light && !facet::T().dark,
                    "the palette command 'Use the light theme' switches to light")) return 1;
         if (!check(!ui::shell_debug().palette_open, "the palette closes after a pick")) return 1;
+
+        // The language menu, and a language change while a page is open. The ids of the widgets stay
+        // the English ones, so the page and the sidebar go on as before.
+        const ui::ShellRect flag = ui::shell_debug().language_button;
+        if (!check(flag.valid() && flag.min.x >= button.max.x, "the title bar has the language button after the palette's")) return 1;
+        click(flag.center());
+        if (!check(ui::language_menu_open(), "the language button opens its menu")) return 1;
+        key(ImGuiKey_Escape);
+        if (!check(!ui::language_menu_open(), "Escape closes the language menu")) return 1;
+        for (const i18n::Language& language : i18n::languages()) {
+            state_.language = language.code;
+            screen_.frames(state_, 6);
+            char what[96];
+            std::snprintf(what, sizeof(what), "the app switches to %s", language.english_name);
+            if (!check(i18n::current_language() == language.code, what)) return 1;
+            click(ui::shell_debug().sidebar_items[static_cast<int>(Page::Backups)].center());
+            std::snprintf(what, sizeof(what), "the sidebar works in %s", language.english_name);
+            if (!check(state_.current_page == Page::Backups, what)) return 1;
+            if (!check(screen_.settle_jobs(state_), "the jobs of the page finish")) return 1;
+            click(ui::shell_debug().sidebar_items[static_cast<int>(Page::Cleanup)].center());
+            if (!check(screen_.settle_jobs(state_), "the jobs of the page finish")) return 1;
+        }
+        state_.language = "en";
+        screen_.frames(state_, 6);
+        if (!errors_ok("changing the language reports no Dear ImGui or Facet error")) return 1;
 
         // The sidebar turns into the icon rail at the minimum window size.
         const int w = screen_.width();
@@ -946,7 +1020,8 @@ bool run_dev_mode(const wchar_t* command_line, int* exit_code) {
         std::fprintf(stderr,
                      "usage:\n"
                      "  steam-tracer-cleaner --capture <dir> [--page id] [--theme light|dark|both] [--size WxH]\n"
-                     "                       [--scale f] [--no-steam | --fixture dir] [--state name] [--warp]\n"
+                     "                       [--scale f] [--no-steam | --fixture dir] [--state name]\n"
+                     "                       [--lang code] [--cuts] [--warp]\n"
                      "  steam-tracer-cleaner --selftest [--size WxH] [--scale f] [--no-steam | --fixture dir] [--warp]\n"
                      "                       [--log file]\n");
         *exit_code = 2;

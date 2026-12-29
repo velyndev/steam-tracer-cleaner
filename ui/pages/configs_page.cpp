@@ -26,6 +26,7 @@
 #include "core/appid_map.hpp"
 #include "core/autoexec.hpp"
 #include "core/config_library.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/steam_lifecycle.hpp"
 #include "ui/common.hpp"
 #include "ui/pages/settings_widgets.hpp"
@@ -57,10 +58,11 @@ constexpr std::size_t kSearchableAccountsFrom = 7;
 struct KindSpec {
     ConfigKind kind;
     int tab;
-    const char* id;              // id prefix
-    const wchar_t* filter_name;  // open dialog filter
+    const char* id;           // id prefix
+    // Marked with N_ and translated where they are drawn.
+    const char* filter_name;  // open dialog filter
     const wchar_t* filter_pattern;
-    const wchar_t* dialog_title;
+    const char* dialog_title;
     const char* empty_title;
     const char* empty_message;
 };
@@ -69,24 +71,24 @@ constexpr KindSpec kAutoexecSpec{
     ConfigKind::Autoexec,
     0,
     "autoexec",
-    L"Config files (*.cfg)",
+    N_("Config files (*.cfg)"),
     L"*.cfg",
-    L"Import a config file",
-    "No autoexec configs yet",
-    "Import a .cfg file to keep it here. You can then install it into any supported Source game, "
-    "for example as the autoexec.cfg that runs at every launch.",
+    N_("Import a config file"),
+    N_("No autoexec configs yet"),
+    N_("Import a .cfg file to keep it here. You can then install it into any supported Source game, "
+       "for example as the autoexec.cfg that runs at every launch."),
 };
 
 constexpr KindSpec kVideoSpec{
     ConfigKind::Video,
     1,
     "video",
-    L"Video settings (*.txt)",
+    N_("Video settings (*.txt)"),
     L"*.txt",
-    L"Import a CS2 video settings file",
-    "No video settings files yet",
-    "Import a cs2_video.txt to keep it here. You can then install it into the CS2 settings of "
-    "one or more Steam accounts on this PC.",
+    N_("Import a CS2 video settings file"),
+    N_("No video settings files yet"),
+    N_("Import a cs2_video.txt to keep it here. You can then install it into the CS2 settings of "
+       "one or more Steam accounts on this PC."),
 };
 
 std::vector<LibraryEntry>& library_of(AppState& state, const KindSpec& spec) {
@@ -167,7 +169,7 @@ const std::vector<AccountInfo>& dev_many_accounts() {
             a.account_id = 900000U + i;
             a.steamid64 = stc::core::steam::account_id_to_steamid64(a.account_id);
             wchar_t name[32];
-            std::swprintf(name, 32, L"Test account %02u", i);
+            std::swprintf(name, 32, L"Test account %02u", i);  // i18n: not shown
             a.persona_name = name;
             std::swprintf(name, 32, L"test_login_%02u", i);
             a.account_name = name;
@@ -227,7 +229,7 @@ struct Preview {
     std::uintmax_t cap = 0;
     bool loaded = false;
     std::string text;
-    std::string error;  // empty when the text was read
+    std::string error;  // in English, shown with tr_msg(); empty when the text was read
     std::uint64_t size = 0;
     bool truncated = false;
 };
@@ -246,7 +248,7 @@ void load_preview(Preview& p, const fs::path& path, std::uintmax_t cap) {
     p.size = static_cast<std::uint64_t>(size);
     std::ifstream f(path, std::ios::binary);
     if (!f) {
-        p.error = "The file could not be opened.";
+        p.error = N_("The file could not be opened.");
         return;
     }
     const std::uintmax_t want = std::min<std::uintmax_t>(size, cap);
@@ -294,7 +296,7 @@ struct LibraryCache {
 struct AccountResult {
     std::string name;   // persona (login)
     bool ok = false;
-    std::string detail; // the error, or the target path
+    std::string detail; // the target path, or the error in English, shown with tr_msg()
     fs::path target;
 };
 
@@ -311,7 +313,7 @@ struct TabState {
 
     // The last install of this tab and the library file it was for.
     fs::path result_for;
-    std::string install_error;  // autoexec failure, or a failed job (both tabs)
+    std::string install_error;  // autoexec failure, or a failed job (both tabs); English, for tr_msg()
     bool install_error_open = false;
     std::vector<AccountResult> video_results;
     bool video_results_open = false;
@@ -333,26 +335,45 @@ struct PageState {
 
 PageState g_page;
 
-// The autoexec success toast. Its "Show in Explorer" action goes through the shell's toast router,
-// so it still works when the user has moved to another page.
-void show_installed_toast(const std::string& text, const std::string& description, const fs::path& target) {
+// The autoexec success toast. `backup` is empty when there was no file to keep. Its "Show in
+// Explorer" action goes through the shell's toast router, so it still works when the user has moved
+// to another page.
+void show_autoexec_toast(const std::string& file, const std::string& game, bool closed_game, const fs::path& backup,
+                         const fs::path& target) {
+    std::string description;
+    if (closed_game) {
+        description = trf("{game} was closed first.", game);
+    }
+    if (!backup.empty()) {
+        if (!description.empty()) {
+            description += " ";
+        }
+        description += trf("The previous file was kept as {file}.", stc::ui::path_to_utf8(backup.filename()));
+    }
     facet::ToastOptions options;
     options.tone = facet::Tone::Success;
     options.description = description.empty() ? nullptr : description.c_str();
-    options.actionLabel = "Show in Explorer";
-    stc::ui::show_action_toast(text.c_str(), options, [target] {
+    options.actionLabel = tr("Show in Explorer");
+    stc::ui::show_action_toast(trf("Installed {file} to {game}", file, game).c_str(), options, [target] {
         if (!stc::ui::open_in_explorer(target)) {
-            facet::ShowToast("The installed file is gone",
-                             {.tone = facet::Tone::Warning, .description = "It was moved or deleted after the install."});
+            facet::ShowToast(tr("The installed file is gone"),
+                             {.tone = facet::Tone::Warning,
+                              .description = tr("It was moved or deleted after the install.")});
         }
     });
+}
+
+void show_video_toast(std::size_t accounts) {
+    const std::string text = trn("Installed cs2_video.txt to {n} account", "Installed cs2_video.txt to {n} accounts",
+                                 static_cast<std::int64_t>(accounts));
+    facet::ShowToast(text.c_str(), {.tone = facet::Tone::Success});
 }
 
 // --- Games ---------------------------------------------------------------------------------------
 
 std::string game_name(std::uint32_t appid) {
     const auto* g = stc::core::appid::find_by_appid(appid);
-    return g != nullptr ? stc::ui::to_utf8(g->display_name) : std::string("the game");
+    return g != nullptr ? stc::ui::to_utf8(g->display_name) : std::string();
 }
 
 // Which known games have an install folder in one of the libraries, as install_autoexec looks
@@ -383,16 +404,12 @@ void sync_installed_games(const AppState& state) {
 
 const char* filename_error(const std::string& name) {
     if (name.find_first_not_of(" \t") == std::string::npos) {
-        return "Enter a file name.";
+        return tr("Enter a file name.");
     }
     if (name.find_first_of("/\\<>:\"|?*") != std::string::npos) {
-        return "A file name cannot contain / \\ < > : \" | ? *";
+        return tr("A file name cannot contain / \\ < > : \" | ? *");
     }
     return nullptr;
-}
-
-std::string libraries_phrase(std::size_t n) {
-    return n == 1 ? std::string("your Steam library") : "your " + std::to_string(n) + " Steam libraries";
 }
 
 std::string account_label(const AccountInfo& a) {
@@ -433,24 +450,24 @@ void select_entry(AppState& state, const KindSpec& spec, std::span<const Library
 }
 
 void import_file(AppState& state, const KindSpec& spec) {
-    const stc::ui::FileFilter filters[] = {{spec.filter_name, spec.filter_pattern}, {L"All files", L"*.*"}};
-    const auto picked = stc::ui::open_file_dialog(spec.dialog_title, filters);
+    const stc::ui::FileFilter filters[] = {{tr(spec.filter_name), spec.filter_pattern}, {tr("All files"), L"*.*"}};
+    const auto picked = stc::ui::open_file_dialog(tr(spec.dialog_title), filters);
     if (!picked) {
         return;
     }
     const std::string picked_name = stc::ui::path_to_utf8(picked->filename());
     if (state.read_only) {
-        facet::ShowToast("Nothing was imported", {.tone = facet::Tone::Warning,
-                                                  .description = "The app runs in read-only mode."});
+        facet::ShowToast(tr("Nothing was imported"), {.tone = facet::Tone::Warning,
+                                                      .description = tr("The app runs in read-only mode.")});
         return;
     }
     const fs::path stored = stc::core::config_library::import_config(state.configs_dir, spec.kind, *picked);
     state.refresh_config_library();
     g_page.tabs[static_cast<std::size_t>(spec.tab)].cache.invalidate();
     if (stored.empty()) {
-        facet::ShowToast(("Could not import " + picked_name).c_str(),
+        facet::ShowToast(trf("Could not import {file}", picked_name).c_str(),
                          {.tone = facet::Tone::Destructive,
-                          .description = "The file could not be copied into the library. The log has the reason."});
+                          .description = tr("The file could not be copied into the library. The log has the reason.")});
         return;
     }
     auto& entries = library_of(state, spec);
@@ -462,10 +479,10 @@ void import_file(AppState& state, const KindSpec& spec) {
     }
     const std::string stored_name = stc::ui::path_to_utf8(stored.filename());
     if (stored_name == picked_name) {
-        facet::ShowToast(("Imported " + stored_name).c_str(), {.tone = facet::Tone::Success});
+        facet::ShowToast(trf("Imported {file}", stored_name).c_str(), {.tone = facet::Tone::Success});
     } else {
-        const std::string description = "The library already had a " + picked_name + ".";
-        facet::ShowToast(("Imported as " + stored_name).c_str(),
+        const std::string description = trf("The library already had a file named {file}.", picked_name);
+        facet::ShowToast(trf("Imported as {file}", stored_name).c_str(),
                          {.tone = facet::Tone::Success, .description = description.c_str()});
     }
 }
@@ -473,8 +490,8 @@ void import_file(AppState& state, const KindSpec& spec) {
 void delete_entry(AppState& state, const KindSpec& spec) {
     TabState& tab = g_page.tabs[static_cast<std::size_t>(spec.tab)];
     if (state.read_only) {
-        facet::ShowToast("Nothing was deleted", {.tone = facet::Tone::Warning,
-                                                 .description = "The app runs in read-only mode."});
+        facet::ShowToast(tr("Nothing was deleted"), {.tone = facet::Tone::Warning,
+                                                     .description = tr("The app runs in read-only mode.")});
         return;
     }
     const int old_selected = selected_of(state, spec);
@@ -482,8 +499,8 @@ void delete_entry(AppState& state, const KindSpec& spec) {
     state.refresh_config_library();
     tab.cache.invalidate();
     if (!removed) {
-        facet::ShowToast(("Could not delete " + tab.delete_name).c_str(),
-                         {.tone = facet::Tone::Destructive, .description = "The file is in use or already gone."});
+        facet::ShowToast(trf("Could not delete {file}", tab.delete_name).c_str(),
+                         {.tone = facet::Tone::Destructive, .description = tr("The file is in use or already gone.")});
         return;
     }
     // Keep the selection on the same file, or on the neighbour of a deleted selection.
@@ -498,7 +515,7 @@ void delete_entry(AppState& state, const KindSpec& spec) {
         next = std::min(old_selected, static_cast<int>(entries.size()) - 1);
     }
     select_entry(state, spec, entries, next);
-    facet::ShowToast(("Deleted " + tab.delete_name).c_str(), {.tone = facet::Tone::Success});
+    facet::ShowToast(trf("Deleted {file}", tab.delete_name).c_str(), {.tone = facet::Tone::Success});
 }
 
 struct AutoexecOutcome {
@@ -512,8 +529,8 @@ void start_autoexec_install(AppState& state, const fs::path& source) {
     tab.install_error.clear();
     tab.install_error_open = false;
     if (state.read_only) {
-        facet::ShowToast("Nothing was installed", {.tone = facet::Tone::Warning,
-                                                   .description = "The app runs in read-only mode."});
+        facet::ShowToast(tr("Nothing was installed"), {.tone = facet::Tone::Warning,
+                                                       .description = tr("The app runs in read-only mode.")});
         return;
     }
     const auto libraries = state.libraries;
@@ -521,47 +538,28 @@ void start_autoexec_install(AppState& state, const fs::path& source) {
     const std::wstring dest = stc::ui::from_utf8(state.autoexec_dest_filename);
     const std::string dest_name = state.autoexec_dest_filename;
     const std::string game = game_name(appid);
-    const std::size_t library_count = libraries.size();
     state.tasks.submit<AutoexecOutcome>(
-        JobKind::ConfigInstall, "Installing " + dest_name + " to " + game,
+        JobKind::ConfigInstall, en("Installing {file} to {game}", dest_name, game),
         [libraries, appid, source, dest](stc::app::JobContext&) {
             AutoexecOutcome out;
             out.closed = stc::core::steam_lifecycle::close_games_for_appid(appid);
             out.result = stc::core::autoexec::install_autoexec(libraries, appid, source, dest);
             return out;
         },
-        [dest_name, game, library_count](AutoexecOutcome out) {
+        [dest_name, game](AutoexecOutcome out) {
             TabState& t = g_page.tabs[0];
             spdlog::info("Autoexec install: ok={} target={}", out.result.ok, stc::ui::path_to_utf8(out.result.target_path));
             if (out.result.ok) {
-                std::string description;
-                if (out.closed > 0) {
-                    description = game + " was closed first.";
-                }
-                if (!out.result.backup_path.empty()) {
-                    if (!description.empty()) {
-                        description += " ";
-                    }
-                    description += "The previous file was kept as " +
-                                   stc::ui::path_to_utf8(out.result.backup_path.filename()) + ".";
-                }
-                show_installed_toast("Installed " + dest_name + " to " + game, description, out.result.target_path);
+                show_autoexec_toast(dest_name, game, out.closed > 0, out.result.backup_path, out.result.target_path);
                 return;
             }
-            const std::string reason = stc::ui::to_utf8(out.result.error);
-            if (out.result.error == L"Game install folder not found in any Steam library") {
-                t.install_error = "No installed copy of " + game + " was found in " + libraries_phrase(library_count) + ".";
-            } else if (reason.empty()) {
-                t.install_error = "The file could not be copied.";
-            } else {
-                t.install_error = reason + ".";
-            }
+            t.install_error = out.result.error;
             t.install_error_open = true;
             t.scroll_to_result = true;
         },
         [](const std::string& error) {
             TabState& t = g_page.tabs[0];
-            t.install_error = "The install stopped: " + error;
+            t.install_error = en("The install stopped: {error}", error);
             t.install_error_open = true;
             t.scroll_to_result = true;
         },
@@ -581,8 +579,8 @@ void start_video_install(AppState& state, const fs::path& source, std::span<cons
     tab.video_results.clear();
     tab.video_results_open = false;
     if (state.read_only || !state.install) {
-        facet::ShowToast("Nothing was installed", {.tone = facet::Tone::Warning,
-                                                   .description = "The app runs in read-only mode."});
+        facet::ShowToast(tr("Nothing was installed"), {.tone = facet::Tone::Warning,
+                                                       .description = tr("The app runs in read-only mode.")});
         return;
     }
     std::vector<VideoTarget> targets;
@@ -595,7 +593,9 @@ void start_video_install(AppState& state, const fs::path& source, std::span<cons
     const auto all_accounts = state.accounts;
     const std::size_t count = targets.size();
     state.tasks.submit<std::vector<AccountResult>>(
-        JobKind::ConfigInstall, "Installing video settings to " + std::to_string(count) + (count == 1 ? " account" : " accounts"),
+        JobKind::ConfigInstall,
+        en_n("Installing video settings to {n} account", "Installing video settings to {n} accounts",
+             static_cast<std::int64_t>(count)),
         [install, all_accounts, targets, source](stc::app::JobContext&) {
             std::vector<AccountResult> rows;
             stc::core::steam_lifecycle::close_games_for_appid(kCs2AppId);
@@ -607,13 +607,13 @@ void start_video_install(AppState& state, const fs::path& source, std::span<cons
                 row.name = t.name;
                 auto r = stc::core::autoexec::install_video_config(install, all_accounts, {t.account_id}, kCs2AppId, source);
                 if (r.per_account.empty()) {
-                    row.detail = source_exists ? "The account is no longer in Steam's userdata."
-                                               : "The library file is missing.";
+                    row.detail = source_exists ? N_("The account is no longer in Steam's userdata.")
+                                               : N_("The library file is missing.");
                 } else {
                     const auto& one = r.per_account.front();
                     row.ok = one.ok;
                     row.target = one.target_path;
-                    row.detail = one.ok ? stc::ui::path_to_utf8(one.target_path) : stc::ui::to_utf8(one.error);
+                    row.detail = one.ok ? stc::ui::path_to_utf8(one.target_path) : one.error;
                 }
                 rows.push_back(std::move(row));
             }
@@ -627,14 +627,12 @@ void start_video_install(AppState& state, const fs::path& source, std::span<cons
             t.video_results_open = true;
             t.scroll_to_result = true;
             if (ok == count && count > 0) {
-                const std::string text =
-                    "Installed cs2_video.txt to " + std::to_string(count) + (count == 1 ? " account" : " accounts");
-                facet::ShowToast(text.c_str(), {.tone = facet::Tone::Success});
+                show_video_toast(count);
             }
         },
         [](const std::string& error) {
             TabState& t = g_page.tabs[1];
-            t.install_error = "The install stopped: " + error;
+            t.install_error = en("The install stopped: {error}", error);
             t.install_error_open = true;
             t.scroll_to_result = true;
         },
@@ -645,11 +643,23 @@ void start_video_install(AppState& state, const fs::path& source, std::span<cons
 
 float units(float px) { return px / facet::Scale(); }
 
+float line_height(facet::TextStyle style) { return facet::MeasureText(style, "Ag").y; }  // i18n: not shown
+
 void gap(float u) { ImGui::Dummy(ImVec2(0.0F, facet::Px(u))); }
 
 // After SetCursorScreenPos onto a line that a taller item started (a list row centers its text),
 // text would keep that line's baseline offset and sit lower than placed.
 void reset_line_baseline() { ImGui::GetCurrentWindow()->DC.CurrLineTextBaseOffset = 0.0F; }
+
+// A notice inside the detail: icon, title and message on one line, or stacked with wrapped texts
+// where the line is too short for them.
+void draw_notice(const char* label, const char* message, facet::Icon icon, facet::Tone tone) {
+    const float gap_w = facet::Px(facet::T().spacing.sm);
+    const float needed = line_height(facet::TextStyle::Body) + gap_w +
+                         facet::MeasureText(facet::TextStyle::Body, label, ImGui::FindRenderedTextEnd(label)).x + gap_w +
+                         facet::MeasureText(facet::TextStyle::Body, message).x;
+    facet::EmptyState(label, {.message = message, .icon = icon, .tone = tone, .compact = std::ceil(needed) <= ImGui::GetContentRegionAvail().x});
+}
 
 // The list pane: header row, then one two-line row per entry with a delete button.
 void draw_list_pane(AppState& state, const KindSpec& spec, std::span<const LibraryEntry> entries, bool busy,
@@ -658,37 +668,44 @@ void draw_list_pane(AppState& state, const KindSpec& spec, std::span<const Libra
     TabState& tab = g_page.tabs[static_cast<std::size_t>(spec.tab)];
     int& selected = selected_of(state, spec);
 
-    // Header: "Saved configs" with the count, and the import button at the end.
+    // Header: "Saved configs" with the count, and the import button at the end of the line, or on its
+    // own line under the title when the two do not fit side by side.
     {
-        char count[16];
-        std::snprintf(count, sizeof(count), "%d", static_cast<int>(entries.size()));
-        const float button_w = facet::MeasureText(facet::TextStyle::Body, "Import file").x +
-                               facet::Px(t.spacing.lg * 2.0F + 16.0F + t.spacing.xs);
+        const std::string count = i18n::format_number(static_cast<std::int64_t>(entries.size()));
+        const char* title = tr("Saved configs");
+        const char* import_label = trl("Import file###import");
+        const facet::ButtonOptions import_options{.icon = facet::Icon("plus")};
+        const float button_w = facet::MeasureButton(import_label, import_options).x;
         const ImVec2 start = ImGui::GetCursorScreenPos();
         const float width = ImGui::GetContentRegionAvail().x;
         const float control_h = facet::ControlHeight(facet::ControlSize::Inherit);
-        const float text_h = facet::MeasureText(facet::TextStyle::Headline, "Ag").y;
-        const float title_room = std::max(1.0F, width - button_w - facet::Px(t.spacing.sm));
-        const float title_w = facet::MeasureText(facet::TextStyle::Headline, "Saved configs").x;
-        const float count_w = facet::MeasureText(facet::TextStyle::Body, count).x;
-        ImGui::SetCursorScreenPos(ImVec2(start.x, start.y + (control_h - text_h) * 0.5F));
+        const float text_h = line_height(facet::TextStyle::Headline);
+        const float title_w = facet::MeasureText(facet::TextStyle::Headline, title).x;
+        const float count_w = facet::MeasureText(facet::TextStyle::Body, count.c_str()).x;
+        const bool one_line = title_w + facet::Px(t.spacing.sm) + button_w <= width;
+        const float title_room = one_line ? width - button_w - facet::Px(t.spacing.sm) : width;
+        const float line_h = one_line ? control_h : text_h;
+        ImGui::SetCursorScreenPos(ImVec2(start.x, start.y + (line_h - text_h) * 0.5F));
         reset_line_baseline();
-        facet::TruncatedText("Saved configs", {.style = facet::TextStyle::Headline, .width = units(title_room)});
+        facet::StyledText(title, {.style = facet::TextStyle::Headline, .wrap = !one_line});
+        const float title_bottom = std::max(start.y + line_h, ImGui::GetItemRectMax().y);
         // The count follows the title when both fit.
         if (title_w + facet::Px(t.spacing.sm) + count_w <= title_room) {
-            const float body_h = facet::MeasureText(facet::TextStyle::Body, "Ag").y;
+            const float body_h = line_height(facet::TextStyle::Body);
             ImGui::SetCursorScreenPos(ImVec2(start.x + title_w + facet::Px(t.spacing.sm),
-                                             start.y + (control_h - body_h) * 0.5F));
+                                             start.y + (line_h - body_h) * 0.5F));
             reset_line_baseline();
-            facet::StyledText(count, {.secondary = true});
+            facet::StyledText(count.c_str(), {.secondary = true});
         }
-        ImGui::SetCursorScreenPos(ImVec2(start.x + width - button_w, start.y));
+        const ImVec2 button_at = one_line ? ImVec2(start.x + width - button_w, start.y)
+                                          : ImVec2(start.x, title_bottom + facet::Px(t.spacing.sm));
+        ImGui::SetCursorScreenPos(button_at);
         ImGui::BeginDisabled(busy);
-        if (facet::Button("Import file", {.icon = facet::Icon("plus"), .width = units(button_w)})) {
+        if (facet::Button(import_label, import_options)) {
             import_file(state, spec);
         }
         ImGui::EndDisabled();
-        ImGui::SetCursorScreenPos(ImVec2(start.x, start.y + control_h));
+        ImGui::SetCursorScreenPos(ImVec2(start.x, button_at.y + control_h));
         gap(t.spacing.sm);
     }
 
@@ -700,8 +717,8 @@ void draw_list_pane(AppState& state, const KindSpec& spec, std::span<const Libra
     }
     const ImGuiSelectionBasicStorage before = tab.selection;
 
-    const float row_h = std::round(t.spacing.sm * 2.0F + units(facet::MeasureText(facet::TextStyle::Body, "Ag").y) +
-                                   units(facet::MeasureText(facet::TextStyle::Footnote, "Ag").y) + 2.0F);
+    const float row_h = std::round(t.spacing.sm * 2.0F + units(line_height(facet::TextStyle::Body)) +
+                                   units(line_height(facet::TextStyle::Footnote)) + 2.0F);
     int ask_delete = -1;
     int clicked = -1;
     int activated = -1;
@@ -738,8 +755,8 @@ void draw_list_pane(AppState& state, const KindSpec& spec, std::span<const Libra
                 const float pad = content_x - rmin.x;
                 const float button = facet::ControlHeight(facet::ControlSize::Small);
                 const float text_w = std::max(1.0F, rmax.x - content_x - pad - button - facet::Px(t.spacing.xs));
-                const float l1 = facet::MeasureText(facet::TextStyle::Body, "Ag").y;
-                const float l2 = facet::MeasureText(facet::TextStyle::Footnote, "Ag").y;
+                const float l1 = line_height(facet::TextStyle::Body);
+                const float l2 = line_height(facet::TextStyle::Footnote);
                 const float top = rmin.y + std::round((rmax.y - rmin.y - l1 - l2 - facet::Px(2.0F)) * 0.5F);
 
                 ImGui::SetCursorScreenPos(ImVec2(content_x, top));
@@ -747,15 +764,14 @@ void draw_list_pane(AppState& state, const KindSpec& spec, std::span<const Libra
                 facet::TruncatedText(entry.filename.c_str(), {.mode = facet::TruncateMode::Middle, .width = units(text_w)});
                 ImGui::SetCursorScreenPos(ImVec2(content_x, top + l1 + facet::Px(2.0F)));
                 reset_line_baseline();
-                const char* line = meta != nullptr && meta->ok ? meta->line.c_str() : "Cannot read the file";
+                const char* line = meta != nullptr && meta->ok ? meta->line.c_str() : tr("Cannot read this file");
                 facet::TruncatedText(line, {.style = facet::TextStyle::Footnote, .secondary = true, .width = units(text_w)});
 
                 ImGui::SetCursorScreenPos(ImVec2(rmax.x - pad - button + facet::Px(t.spacing.xs),
                                                  rmin.y + std::round((rmax.y - rmin.y - button) * 0.5F)));
-                char del[300];
-                std::snprintf(del, sizeof(del), "Delete %s###delete", entry.filename.c_str());
+                const std::string del = trf("Delete {file}", entry.filename) + "###delete";
                 ImGui::BeginDisabled(busy);
-                if (facet::IconButton(del, facet::Icon("trash"), {.size = facet::ControlSize::Small})) {
+                if (facet::IconButton(del.c_str(), facet::Icon("trash"), {.size = facet::ControlSize::Small})) {
                     ask_delete = i;
                 }
                 ImGui::EndDisabled();
@@ -815,13 +831,13 @@ void draw_preview(const LibraryEntry& entry, const FileMeta* meta, TabState& tab
         load_preview(tab.preview, entry.path, cap);
     }
     const Preview& p = tab.preview;
-    const std::string error = dev.preview_error ? std::string("Access is denied.") : p.error;
+    const std::string error = dev.preview_error ? std::string("Access is denied.") : p.error;  // i18n: not shown
 
     // Title row: file name and a button that shows the library file in Explorer.
     const ImVec2 start = ImGui::GetCursorScreenPos();
     const float width = ImGui::GetContentRegionAvail().x;
     const float button = facet::ControlHeight(facet::ControlSize::Inherit);
-    const float title_h = facet::MeasureText(facet::TextStyle::Title3, "Ag").y;
+    const float title_h = line_height(facet::TextStyle::Title3);
     const float row_h = std::max(button, title_h);
     ImGui::SetCursorScreenPos(ImVec2(start.x, start.y + (row_h - title_h) * 0.5F));
     facet::TruncatedText(entry.filename.c_str(), {.mode = facet::TruncateMode::Middle,
@@ -829,9 +845,9 @@ void draw_preview(const LibraryEntry& entry, const FileMeta* meta, TabState& tab
                                                   .focusable = true,
                                                   .width = units(std::max(1.0F, width - button - facet::Px(t.spacing.sm)))});
     ImGui::SetCursorScreenPos(ImVec2(start.x + width - button, start.y + (row_h - button) * 0.5F));
-    if (facet::IconButton("Show the library file in Explorer###reveal", facet::Icon("folder"))) {
+    if (facet::IconButton(trl("Show in Explorer###reveal"), facet::Icon("folder"))) {
         if (!stc::ui::open_in_explorer(entry.path)) {
-            facet::ShowToast("The library file is gone", {.tone = facet::Tone::Warning});
+            facet::ShowToast(tr("The library file is gone"), {.tone = facet::Tone::Warning});
         }
     }
     ImGui::SetCursorScreenPos(ImVec2(start.x, start.y + row_h));
@@ -842,35 +858,31 @@ void draw_preview(const LibraryEntry& entry, const FileMeta* meta, TabState& tab
     gap(fold ? t.spacing.xs : t.spacing.md);
 
     if (!error.empty()) {
-        const std::string message = "The preview needs the file's text. " + error;
-        facet::EmptyState("Cannot read this file###preview-error",
-                          {.message = message.c_str(), .icon = facet::Icon("error"), .tone = facet::Tone::Destructive,
-                           .compact = true});
+        const std::string message = tr("The preview needs the file's text.") + (" " + tr_msg(error));
+        draw_notice(trl("Cannot read this file###preview-error"), message.c_str(), facet::Icon("error"),
+                    facet::Tone::Destructive);
         return;
     }
     if (p.text.empty()) {
-        facet::EmptyState("This file is empty###preview-empty", {.icon = facet::Icon("file"), .compact = true});
+        facet::EmptyState(trl("This file is empty###preview-empty"), {.icon = facet::Icon("file"), .compact = true});
         return;
     }
     const auto line_count = std::count(p.text.begin(), p.text.end(), '\n') + (p.text.back() == '\n' ? 0 : 1);
-    std::string summary = std::to_string(line_count) + (line_count == 1 ? " line" : " lines");
-    if (meta != nullptr && meta->ok) {
-        summary += ", " + stc::ui::format_bytes(meta->size);
-    }
-    if (fold && !facet::BeginDisclosure("Preview###preview-fold", &tab.preview_open, {.summary = summary.c_str()})) {
+    const std::string summary = trn("{n} line, {size}", "{n} lines, {size}", static_cast<std::int64_t>(line_count),
+                                    stc::ui::format_bytes(p.size));
+    if (fold && !facet::BeginDisclosure(trl("Preview###preview-fold"), &tab.preview_open, {.summary = summary.c_str()})) {
         return;
     }
     // A third of the pane at most, so the install fields stay in view below it.
     const float max_h = std::clamp(units(pane_h) * 0.36F, 96.0F, 280.0F);
-    const float fit_h = static_cast<float>(line_count) * units(facet::MeasureText(facet::TextStyle::Footnote, "Ag").y) +
+    const float fit_h = static_cast<float>(line_count) * units(line_height(facet::TextStyle::Footnote)) +
                         t.spacing.lg * 2.0F;
     facet::CodeView("##preview", p.text, {.language = facet::CodeLanguage::Cpp, .height = std::min(max_h, fit_h)});
     if (p.truncated) {
         gap(t.spacing.xs);
-        char note[128];
-        std::snprintf(note, sizeof(note), "Showing the first %s of %s. Install copies the whole file.",
-                      stc::ui::format_bytes(p.cap).c_str(), stc::ui::format_bytes(p.size).c_str());
-        facet::StyledText(note, {.style = facet::TextStyle::Footnote, .secondary = true, .wrap = true});
+        const std::string note = trf("Showing the first {shown} of {total}. Install copies the whole file.",
+                                     stc::ui::format_bytes(p.cap), stc::ui::format_bytes(p.size));
+        facet::StyledText(note.c_str(), {.style = facet::TextStyle::Footnote, .secondary = true, .wrap = true});
     }
     if (fold) {
         facet::EndDisclosure();
@@ -882,7 +894,8 @@ void draw_install_error(TabState& tab) {
         return;
     }
     gap(facet::T().spacing.md);
-    if (facet::InlineAlert("Install failed###install-error", &tab.install_error_open, tab.install_error.c_str(),
+    const std::string message = tr_msg(tab.install_error);
+    if (facet::InlineAlert(trl("Install failed###install-error"), &tab.install_error_open, message.c_str(),
                            {.tone = facet::Tone::Destructive}) == facet::InlineAlertAction::Dismissed) {
         tab.install_error.clear();
     }
@@ -895,6 +908,17 @@ struct InstallAction {
     std::string info;  // the line under the button: what happens, or why it cannot run
 };
 
+// The label column of the install fields (units, with its gap): the widest label of both tabs, so
+// their controls start at the same x and no label is cut.
+float label_column() {
+    const facet::Theme& t = facet::T();
+    float widest = 0.0F;
+    for (const char* label : {tr("Game"), tr("File name"), tr("Accounts")}) {
+        widest = std::max(widest, facet::MeasureText(facet::TextStyle::Body, label).x);
+    }
+    return std::max(t.layout.labelColumn, std::ceil(units(widest)) + t.spacing.sm);
+}
+
 // The autoexec install fields.
 InstallAction draw_autoexec_fields(AppState& state, bool busy, bool can_read) {
     sync_installed_games(state);
@@ -905,49 +929,50 @@ InstallAction draw_autoexec_fields(AppState& state, bool busy, bool can_read) {
     int index = -1;
     for (std::size_t i = 0; i < games.size(); ++i) {
         items.push_back({.label = g_page.game_labels[i].c_str(),
-                         .detail = g_page.game_installed[i] ? nullptr : "Not installed"});
+                         .detail = g_page.game_installed[i] ? nullptr : tr("Not installed")});
         if (games[i].appid == state.autoexec_target_appid) {
             index = static_cast<int>(i);
         }
     }
     const bool game_found = index >= 0 && g_page.game_installed[static_cast<std::size_t>(index)];
     const std::string game = game_name(state.autoexec_target_appid);
-    const std::string not_found = "Not found in " + libraries_phrase(state.libraries.size()) + ".";
 
     ImGui::BeginDisabled(busy);
-    facet::BeginSettingsRow("Game");
+    const float label_width = label_column();
+    facet::BeginSettingsRow(trl("Game###game"), {.labelWidth = label_width});
     if (facet::Dropdown("##value", &index, items,
-                        {.searchable = items.size() > 8, .error = game_found ? nullptr : not_found.c_str()})) {
+                        {.searchable = items.size() > 8, .error = game_found ? nullptr : tr("Not found in any Steam library.")})) {
         state.autoexec_target_appid = games[static_cast<std::size_t>(index)].appid;
     }
     facet::EndSettingsRow();
 
     const char* name_error = filename_error(state.autoexec_dest_filename);
-    facet::BeginSettingsRow("File name", {.description = "In the game's cfg folder"});
+    facet::BeginSettingsRow(trl("File name###file-name"),
+                            {.description = tr("In the game's cfg folder"), .labelWidth = label_width});
     facet::TextField("##value", &state.autoexec_dest_filename,
                      {.placeholder = "autoexec.cfg",
                       .maxLength = 120,
                       .error = name_error,
-                      .helpText = "Use autoexec.cfg to run it at every launch, or another name and exec it from the console."});
+                      .helpText = tr("Use autoexec.cfg to run it at every launch, or another name and exec it from the "
+                                     "console.")});
     facet::EndSettingsRow();
     ImGui::EndDisabled();
 
     InstallAction action;
     action.enabled = can_read && game_found && name_error == nullptr && !state.libraries.empty();
-    action.label = "Install to " + game + "###install";
+    action.label = trf("Install to {game}", game) + "###install";
     if (busy) {
-        action.info = "Installing. " + game + " is closed first if it is running, which can take a few seconds.";
+        action.info = trf("Installing. {game} is closed first if it is running, which can take a few seconds.", game);
     } else if (!can_read) {
-        action.info = "The file cannot be read, so it cannot be installed.";
+        action.info = tr("The file cannot be read, so it cannot be installed.");
     } else if (!game_found) {
-        action.info = "Install " + game + " with Steam first, or pick another game.";
+        action.info = trf("Install {game} with Steam first, or pick another game.", game);
     } else if (name_error != nullptr) {
-        action.info = "Fix the file name to install.";
+        action.info = tr("Fix the file name to install.");
     } else {
         // The effect in plain words; the backup's exact name is in the toast after the install.
-        const std::string& name = state.autoexec_dest_filename;
-        action.info = game + " is closed first if it is running. An existing " + name +
-                      " is kept as a backup copy next to it.";
+        action.info = trf("{game} is closed first if it is running.", game) + " " +
+                      trf("An existing {file} is kept as a backup copy next to it.", state.autoexec_dest_filename);
     }
     return action;
 }
@@ -958,12 +983,11 @@ void draw_accounts(AppState& state, std::span<const AccountInfo> accounts) {
     const facet::Theme& t = facet::T();
     auto& targets = state.video_config_targets;
     // The same label column as the autoexec form, so both tabs line up.
-    facet::SettingsRowScope row("Accounts");
+    facet::SettingsRowScope row(trl("Accounts###accounts"), {.labelWidth = label_column()});
     if (accounts.empty()) {
-        facet::EmptyState("No accounts found in Steam's userdata###no-accounts",
-                          {.message = "Sign in to Steam once with the account, then re-detect Steam in Settings.",
-                           .icon = facet::Icon("user"),
-                           .compact = true});
+        draw_notice(trl("No accounts found in Steam's userdata###no-accounts"),
+                    tr("Sign in to Steam once with the account, then re-detect Steam in Settings."), facet::Icon("user"),
+                    facet::Tone::Neutral);
         return;
     }
     const std::size_t n = accounts.size();
@@ -988,12 +1012,12 @@ void draw_accounts(AppState& state, std::span<const AccountInfo> accounts) {
             items.push_back({.label = labels[i].c_str(), .detail = details[i].c_str()});
         }
         changed = facet::SearchableChecklist("##value", std::span<bool>(checked.get(), n), items,
-                                             {.placeholder = "Filter accounts", .visibleRows = 6});
+                                             {.placeholder = tr("Filter accounts"), .visibleRows = 6});
     } else {
         ImGui::BeginGroup();
         facet::CheckState all = count == 0 ? facet::CheckState::Off
                                            : (count == n ? facet::CheckState::On : facet::CheckState::Mixed);
-        if (facet::Checkbox("Select all###select-all", &all)) {
+        if (facet::Checkbox(trl("Select all###select-all"), &all)) {
             const bool value = all == facet::CheckState::On;
             for (std::size_t i = 0; i < n; ++i) {
                 checked[i] = value;
@@ -1044,25 +1068,24 @@ void draw_video_results(TabState& tab) {
     const auto total = tab.video_results.size();
     const auto ok = static_cast<std::size_t>(
         std::count_if(tab.video_results.begin(), tab.video_results.end(), [](const auto& r) { return r.ok; }));
-    char title[96];
+    std::string title;
     facet::Tone tone = facet::Tone::Success;
-    const char* message = "Each account starts CS2 with these video settings.";
+    const char* message = tr("Each account starts CS2 with these video settings.");
     if (ok == total) {
-        std::snprintf(title, sizeof(title), "Installed to %d %s###video-result", static_cast<int>(total),
-                      total == 1 ? "account" : "accounts");
+        title = trn("Installed to {n} account", "Installed to {n} accounts", static_cast<std::int64_t>(total));
     } else if (ok == 0) {
-        std::snprintf(title, sizeof(title), "Install failed for %s###video-result",
-                      total == 1 ? "the account" : "every account");
+        title = total == 1 ? tr("Install failed for the account") : tr("Install failed for every account");
         tone = facet::Tone::Destructive;
-        message = "Nothing was changed. The reason is listed per account below.";
+        message = tr("Nothing was changed. The reason is listed per account below.");
     } else {
-        std::snprintf(title, sizeof(title), "Installed to %d of %d accounts###video-result", static_cast<int>(ok),
-                      static_cast<int>(total));
+        title = trn("Installed to {done} of {n} account", "Installed to {done} of {n} accounts",
+                    static_cast<std::int64_t>(total), i18n::format_number(static_cast<std::int64_t>(ok)));
         tone = facet::Tone::Warning;
-        message = "The failed accounts keep their old settings. The reason is listed below.";
+        message = tr("The failed accounts keep their old settings. The reason is listed below.");
     }
+    title += "###video-result";
     gap(t.spacing.md);
-    if (facet::InlineAlert(title, &tab.video_results_open, message, {.tone = tone}) ==
+    if (facet::InlineAlert(title.c_str(), &tab.video_results_open, message, {.tone = tone}) ==
         facet::InlineAlertAction::Dismissed) {
         tab.video_results.clear();
         return;
@@ -1071,12 +1094,18 @@ void draw_video_results(TabState& tab) {
     for (std::size_t i = 0; i < total; ++i) {
         const AccountResult& r = tab.video_results[i];
         ImGui::PushID(static_cast<int>(i));
-        const std::string label = r.name + (r.ok ? ": installed" : ": failed") + "###status";
+        const std::string label =
+            (r.ok ? trf("{account}: installed", r.name) : trf("{account}: failed", r.name)) + "###status";
         facet::StatusDot(label.c_str(), {.tone = r.ok ? facet::Tone::Success : facet::Tone::Destructive});
         ImGui::Indent(facet::Px(t.spacing.lg));
-        facet::TruncatedText(r.detail.c_str(), {.mode = r.ok ? facet::TruncateMode::Middle : facet::TruncateMode::End,
-                                                .style = facet::TextStyle::Footnote,
-                                                .secondary = true});
+        if (r.ok) {
+            facet::TruncatedText(r.detail.c_str(), {.mode = facet::TruncateMode::Middle,
+                                                    .style = facet::TextStyle::Footnote,
+                                                    .secondary = true});
+        } else {
+            facet::StyledText(tr_msg(r.detail).c_str(),
+                              {.style = facet::TextStyle::Footnote, .secondary = true, .wrap = true});
+        }
         ImGui::Unindent(facet::Px(t.spacing.lg));
         gap(t.spacing.xs);
         ImGui::PopID();
@@ -1095,19 +1124,22 @@ InstallAction draw_video_fields(AppState& state, bool busy, bool can_read, std::
     }
     InstallAction action;
     action.enabled = can_read && count > 0 && state.install.has_value();
-    action.label = count == 0 ? std::string("Install###install")
-                              : "Install to " + std::to_string(count) + (count == 1 ? " account" : " accounts") +
-                                    "###install";
-    action.info = "Counter-Strike 2 is closed first if it is running. Each account's current video settings are "
-                  "kept as a backup copy.";
+    action.label = (count == 0 ? std::string(tr("Install"))
+                               : trn("Install to {n} account", "Install to {n} accounts",
+                                     static_cast<std::int64_t>(count))) +
+                   "###install";
+    const std::string game = game_name(kCs2AppId);
     if (busy) {
-        action.info = "Installing. Counter-Strike 2 is closed first if it is running, which can take a few seconds.";
+        action.info = trf("Installing. {game} is closed first if it is running, which can take a few seconds.", game);
     } else if (!can_read) {
-        action.info = "The file cannot be read, so it cannot be installed.";
+        action.info = tr("The file cannot be read, so it cannot be installed.");
     } else if (accounts.empty()) {
-        action.info = "There is no account to install to.";
+        action.info = tr("There is no account to install to.");
     } else if (count == 0) {
-        action.info = "Tick at least one account to install to.";
+        action.info = tr("Tick at least one account to install to.");
+    } else {
+        action.info = trf("{game} is closed first if it is running.", game) + " " +
+                      tr("Each account's current video settings are kept as a backup copy.");
     }
     return action;
 }
@@ -1121,15 +1153,12 @@ void apply_dev_results(const KindSpec& spec, TabState& tab, const LibraryEntry& 
     tab.result_for = entry.path;
     if (spec.kind == ConfigKind::Autoexec) {
         if (dev.result_failed) {
-            tab.install_error = "No installed copy of Counter-Strike 2 was found in your Steam library.";
+            tab.install_error = "No installed copy of Counter-Strike 2 was found in any Steam library.";  // i18n: not shown
             tab.install_error_open = true;
             tab.scroll_to_result = true;
         } else if (!g_page.dev_toast_shown) {
             g_page.dev_toast_shown = true;
-            facet::ShowToast("Installed autoexec.cfg to Counter-Strike 2",
-                             {.tone = facet::Tone::Success,
-                              .description = "The previous file was kept as autoexec.cfg.bak.20261122T101500Z.",
-                              .actionLabel = "Show in Explorer"});
+            show_autoexec_toast("autoexec.cfg", game_name(kCs2AppId), false, "autoexec.cfg.bak.20261122T101500Z", {});
         }
         return;
     }
@@ -1138,16 +1167,15 @@ void apply_dev_results(const KindSpec& spec, TabState& tab, const LibraryEntry& 
             AccountResult r;
             r.name = account_label(accounts[i]);
             r.ok = !(dev.result_failed && i == 1);
-            r.detail = r.ok ? "C:\\Steam\\userdata\\" + std::to_string(accounts[i].account_id) + "\\730\\local\\cfg\\cs2_video.txt"
-                            : std::string("copy_file failed: Access is denied.");
+            r.detail = r.ok ? "C:\\Steam\\userdata\\" + std::to_string(accounts[i].account_id) + "\\730\\local\\cfg\\cs2_video.txt"  // i18n: not shown
+                            : std::string("The file could not be copied: Access is denied.");  // i18n: not shown
             tab.video_results.push_back(std::move(r));
         }
         tab.video_results_open = true;
         tab.scroll_to_result = true;
         if (dev.result_ok && !g_page.dev_toast_shown) {
             g_page.dev_toast_shown = true;
-            const std::string text = "Installed cs2_video.txt to " + std::to_string(tab.video_results.size()) + " accounts";
-            facet::ShowToast(text.c_str(), {.tone = facet::Tone::Success});
+            show_video_toast(tab.video_results.size());
         }
     }
 }
@@ -1209,11 +1237,11 @@ void draw_tab(AppState& state, const KindSpec& spec, const DevView& dev) {
     if (entries.empty()) {
         const float h = units(ImGui::GetContentRegionAvail().y);
         ImGui::BeginDisabled(busy);
-        const std::string title = std::string(spec.empty_title) + "###empty";
+        const std::string title = std::string(tr(spec.empty_title)) + "###empty";
         if (facet::EmptyState(title.c_str(),
-                              {.message = spec.empty_message,
+                              {.message = tr(spec.empty_message),
                                .icon = facet::Icon("file"),
-                               .actionLabel = "Import file",
+                               .actionLabel = trl("Import file###import"),
                                .height = std::max(0.0F, h)})) {
             import_file(state, spec);
         }
@@ -1253,8 +1281,8 @@ void draw_tab(AppState& state, const KindSpec& spec, const DevView& dev) {
     {
         const float pane_h = panes_px;
         if (selected < 0 || selected >= static_cast<int>(entries.size())) {
-            facet::EmptyState("Select a config to preview and install it###none",
-                              {.message = "The list on the left holds your saved files.",
+            facet::EmptyState(trl("Select a config to preview and install it###none"),
+                              {.message = tr("The list on the left holds your saved files."),
                                .icon = facet::Icon("list"),
                                .height = std::max(0.0F, units(pane_h))});
         } else {
@@ -1289,7 +1317,7 @@ void draw_tab(AppState& state, const KindSpec& spec, const DevView& dev) {
                     gap(t.spacing.md);
                     facet::Separator();
                     gap(t.spacing.sm);
-                    facet::StyledText("Install", {.style = facet::TextStyle::Headline});
+                    facet::StyledText(tr("Install"), {.style = facet::TextStyle::Headline});
                     gap(t.spacing.xs);
                 }
                 action = spec.kind == ConfigKind::Autoexec ? draw_autoexec_fields(state, busy, can_read)
@@ -1316,9 +1344,13 @@ void draw_tab(AppState& state, const KindSpec& spec, const DevView& dev) {
             facet::Separator();
             gap(t.spacing.sm);
             ImGui::BeginDisabled(!action.enabled || busy);
-            const bool pressed = facet::Button(action.label.c_str(), {.variant = facet::ButtonVariant::Primary,
-                                                                      .icon = facet::Icon("download"),
-                                                                      .loading = busy});
+            const facet::ButtonOptions install_options{.variant = facet::ButtonVariant::Primary,
+                                                       .icon = facet::Icon("download"),
+                                                       .loading = busy};
+            // In a narrow pane the short label: the game or the accounts stand in the fields above.
+            const bool label_fits = facet::MeasureButton(action.label.c_str(), install_options).x <= content_w;
+            const bool pressed =
+                facet::Button(label_fits ? action.label.c_str() : trl("Install###install"), install_options);
             ImGui::EndDisabled();
             if (pressed && action.enabled && !busy && !dev.active) {
                 if (spec.kind == ConfigKind::Autoexec) {
@@ -1353,14 +1385,13 @@ void draw_tab(AppState& state, const KindSpec& spec, const DevView& dev) {
         tab.confirm_open = true;
     }
     if (tab.confirm_open) {
-        const std::string title = "Delete " + tab.delete_name + "?###confirm-delete";
-        std::string message = "Removes " + tab.delete_name;
-        if (!tab.delete_size.empty()) {
-            message += " (" + tab.delete_size + ")";
-        }
-        message += " from the library. Copies you already installed into games or accounts stay where they are.";
+        const std::string title = trf("Delete {file}?", tab.delete_name) + "###confirm-delete";
+        const std::string message =
+            (tab.delete_size.empty() ? trf("Removes {file} from the library.", tab.delete_name)
+                                     : trf("Removes {file} ({size}) from the library.", tab.delete_name, tab.delete_size)) +
+            " " + tr("Copies you already installed into games or accounts stay where they are.");
         const facet::DialogResult result = facet::ConfirmDialog(
-            title.c_str(), &tab.confirm_open, message.c_str(), {.confirmLabel = "Delete", .destructive = true});
+            title.c_str(), &tab.confirm_open, message.c_str(), {.confirmLabel = trl("Delete###delete"), .destructive = true});
         if (result == facet::DialogResult::Confirmed && !dev.active) {
             delete_entry(state, spec);
         }
@@ -1370,7 +1401,8 @@ void draw_tab(AppState& state, const KindSpec& spec, const DevView& dev) {
 }  // namespace
 
 void draw_configs_page(stc::app::AppState& state) {
-    stc::ui::page_header("Configs", "Save your config files here, then install them into a game or a Steam account.");
+    stc::ui::page_header(tr("Configs"),
+                         tr("Save your config files here, then install them into a game or a Steam account."));
     if (!state.install) {
         stc::ui::steam_not_found_state(state);
         return;
@@ -1379,8 +1411,8 @@ void draw_configs_page(stc::app::AppState& state) {
     if (dev.tab >= 0) {
         g_page.tab = dev.tab;
     }
-    static const char* const kTabs[] = {"Autoexec", "CS2 video settings"};
-    facet::TabBar("##configs-tabs", &g_page.tab, kTabs);
+    const char* const tabs[] = {tr("Autoexec"), tr("CS2 video settings")};
+    facet::TabBar("##configs-tabs", &g_page.tab, tabs);
     stc::ui::page_block_gap();
     if (g_page.tab == 0) {
         draw_tab(state, kAutoexecSpec, dev);

@@ -49,6 +49,9 @@ vcpkg/
 *.gch
 *.pch
 
+# Python
+__pycache__/
+
 # Editor / OS
 *.swp
 *.swo

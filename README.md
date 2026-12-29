@@ -38,7 +38,12 @@ and restored. No installer and no telemetry, and nothing about you leaves your m
   bottom. In a narrow window it shrinks to an icon rail.
 - The search icon in the title bar opens the command palette (**Ctrl+K**). It goes to any
   page, re-detects Steam, opens the backups or log folder, opens the repository and switches
-  the theme.
+  the theme or the language.
+- 13 languages: English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Türkçe,
+  Русский, Українська, 简体中文, 日本語 and 한국어. The flag at the top right switches the language and
+  the theme. The translations are AI generated: a wrong text can be corrected in the app and sent
+  to the project, and merged corrections reach everyone without a new release
+  ([translations/README.md](translations/README.md)).
 - Background work (measuring a cleanup, cleaning, restoring, installing a config) shows as an
   activity item in the title bar, only while it runs. There is no status bar.
 - Toasts report results. A toast with an action, such as **Show in Explorer**, still works
@@ -126,8 +131,8 @@ and restored. No installer and no telemetry, and nothing about you leaves your m
   it was installed or moved.
 
 ### Privacy and security
-- Everything stays on your machine. The only network request is the update check, which you
-  can turn off.
+- Everything stays on your machine. The app contacts GitHub for two things, and you can turn
+  both off: the update check and the corrected translations of the language you use.
 - A log records each cleanup step with the item, the path and whether it succeeded.
 - Portable mode: a `portable.flag` file next to the exe keeps settings, backups, saved configs
   and logs in a `data` folder beside it. Without it they live in
@@ -170,7 +175,8 @@ report a vulnerability or read how cleanups are protected, see [SECURITY.md](SEC
 
 ## Contributing
 
-Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). To correct a translation, see
+[translations/README.md](translations/README.md).
 
 ## Disclaimer
 

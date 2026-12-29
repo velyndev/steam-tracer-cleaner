@@ -7,15 +7,16 @@
 
 #include <algorithm>
 #include <array>
-#include <cctype>
 #include <cmath>
 #include <span>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "app/app_state.hpp"
 #include "core/appid_map.hpp"
 #include "core/dry_run.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/targets.hpp"
 #include "ui/common.hpp"
 #include "ui/pages/cleanup_state.hpp"
@@ -27,6 +28,10 @@ namespace stc::ui::pages::cleanup {
 
 float units(float pixels) {
     return pixels / facet::Scale();
+}
+
+float line_height(facet::TextStyle style) {
+    return facet::MeasureText(style, "Ag").y;  // i18n: not shown
 }
 
 // The cursor already sits ItemSpacing.y under the previous item, and a Dummy adds that once more.
@@ -44,12 +49,36 @@ void reset_line_baseline() {
 }
 
 std::string items_text(std::uint64_t n) {
-    return std::to_string(n) + (n == 1 ? " item" : " items");
+    return trn("{n} item", "{n} items", static_cast<std::int64_t>(n));
 }
 
-std::string lower(std::string s) {
-    std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-    return s;
+std::string clean_items_text(std::uint64_t n) {
+    return trn("Clean {n} item", "Clean {n} items", static_cast<std::int64_t>(n));
+}
+
+std::string included_saves_text(const stc::app::AppState& state) {
+    if (!state.selected_target_ids.contains("steam.userdata") || is_game_reset(state)) {
+        return {};
+    }
+    const AccountCounts counts = account_counts(state);
+    const int affected = counts.total - counts.excluded;
+    if (affected <= 0) {
+        return {};
+    }
+    return trn("The game saves of {n} account are included.", "The game saves of {n} accounts are included.", affected);
+}
+
+const char* backup_text(bool backup_first) {
+    return backup_first ? tr("A backup is saved in Backups, so you can restore everything.")
+                        : tr("No backup is made, so this cannot be undone.");
+}
+
+void add_sentence(std::string& paragraph, std::string_view sentence) {
+    // Chinese and Japanese put no space after their full stop.
+    if (!paragraph.empty() && !sentence.empty() && !paragraph.ends_with("\xE3\x80\x82")) {
+        paragraph += ' ';
+    }
+    paragraph += sentence;
 }
 
 AccountCounts account_counts(const stc::app::AppState& state) {
@@ -101,31 +130,40 @@ namespace {
 using stc::app::AppState;
 using namespace stc::ui::pages::cleanup;
 
-// Profile cards sit four in a row from this content width (units), two by two below it.
+// Profile cards sit four in a row from this content width (units) while their names fit, else two
+// by two.
 constexpr float kFourCardWidth = 800.0F;
 
-// One plain sentence about what a profile means for the person, derived from its targets.
-std::string profile_consequence(const stc::core::Profile& profile) {
+// What a profile means for the person in plain words, derived from its targets.
+const char* profile_consequence(const stc::core::Profile& profile) {
     const auto has = [&](const char* id) {
         return std::find(profile.target_ids.begin(), profile.target_ids.end(), id) != profile.target_ids.end();
     };
     const bool signs_out = has("steam.config_vdf") || has("steam.local_vdf") || has("steam.loginusers") ||
                            has("steam.reg.autologin");
     const bool saves = has("steam.userdata");
-    const bool game_only = profile.name == L"Game Reset";
+    const bool game_only = profile.name == "Game Reset";  // i18n: not shown
     if (saves && game_only) {
-        return "Removes saves of the games you pick. You stay signed in.";
+        return tr("Removes saves of the games you pick. You stay signed in.");
     }
     if (signs_out && saves) {
-        return "Signs accounts out and removes their saves.";
+        return tr("Signs accounts out and removes their saves.");
     }
     if (signs_out) {
-        return "Signs accounts out. Game saves stay.";
+        return tr("Signs accounts out. Game saves stay.");
     }
     if (saves) {
-        return "Removes local game saves. You stay signed in.";
+        return tr("Removes local game saves. You stay signed in.");
     }
-    return "You stay signed in. Game saves stay.";
+    return tr("You stay signed in. Game saves stay.");
+}
+
+// The width of the text inside one of `columns` option cards, as facet::OptionCardGroup lays them
+// out: spacing.md between the cards and as padding inside them.
+float card_text_width(float width_px, int columns) {
+    const float md = std::round(facet::Px(facet::T().spacing.md));
+    const auto n = static_cast<float>(columns);
+    return std::max(1.0F, std::floor((width_px - md * (n - 1.0F)) / n) - md * 2.0F);
 }
 
 void draw_profile_section(AppState& state, float width_px) {
@@ -134,24 +172,23 @@ void draw_profile_section(AppState& state, float width_px) {
     }
     const facet::Theme& t = facet::T();
     const ImVec2 row = ImGui::GetCursorScreenPos();
-    facet::StyledText("Profile", {.style = facet::TextStyle::Headline});
+    facet::StyledText(tr("Profile"), {.style = facet::TextStyle::Headline});
     const ImVec2 after = ImGui::GetCursorScreenPos();
     if (profile_modified(state)) {
         // The pill says the ticked set left the profile; the link puts it back. Both sit on the
         // heading row, next to the cards they refer to.
-        const float title_w = facet::MeasureText(facet::TextStyle::Headline, "Profile").x;
-        const float title_h = facet::MeasureText(facet::TextStyle::Headline, "Ag").y;
-        const float pill_h = facet::ControlHeight(facet::ControlSize::Small);
+        const float title_w = facet::MeasureText(facet::TextStyle::Headline, tr("Profile")).x;
+        const float title_h = line_height(facet::TextStyle::Headline);
+        const float pill_h = stc::ui::small_pill_height();
         reset_line_baseline();
         ImGui::SetCursorScreenPos(
             ImVec2(row.x + title_w + facet::Px(t.spacing.sm), row.y + (title_h - pill_h) * 0.5F));
-        facet::StatusPill("Modified", {.size = facet::ControlSize::Small});
-        const char* reset_label = "Reset to profile";
-        const float link_w = facet::MeasureText(facet::TextStyle::Body, reset_label).x;
-        const float body_h = facet::MeasureText(facet::TextStyle::Body, "Ag").y;
+        facet::StatusPill(trl("Modified"), {.size = facet::ControlSize::Small});
+        const float link_w = facet::MeasureText(facet::TextStyle::Body, tr("Reset to profile")).x;
+        const float body_h = line_height(facet::TextStyle::Body);
         reset_line_baseline();
         ImGui::SetCursorScreenPos(ImVec2(row.x + width_px - link_w, row.y + (title_h - body_h) * 0.5F));
-        if (facet::Link(reset_label)) {
+        if (facet::Link(trl("Reset to profile"))) {
             apply_profile(state);
         }
         ImGui::SetCursorScreenPos(after);
@@ -163,15 +200,41 @@ void draw_profile_section(AppState& state, float width_px) {
     names.reserve(state.profiles.size());
     texts.reserve(state.profiles.size());
     for (const auto& profile : state.profiles) {
-        names.push_back(stc::ui::to_utf8(profile.name));
-        texts.push_back(stc::ui::to_utf8(profile.description) + "\n\n" + profile_consequence(profile));
+        names.emplace_back(tr(profile.name.c_str()));
+        texts.push_back(std::string(tr(profile.description.c_str())) + "\n\n" + profile_consequence(profile));
+    }
+    // Four in a row while every name fits beside its radio mark: a cut name would be worse than a
+    // second row.
+    int columns = units(width_px) >= kFourCardWidth ? 4 : 2;
+    const float name_room =
+        card_text_width(width_px, columns) - facet::Px(t.metrics.checkboxSize) - facet::Px(t.spacing.sm);
+    if (std::any_of(names.begin(), names.end(), [&](const std::string& name) {
+            return facet::MeasureText(facet::TextStyle::Headline, name.c_str()).x > name_room;
+        })) {
+        columns = 2;
+    }
+    // Facet gives the cards of one row the same height. Empty lines at the end of the shorter texts
+    // do the same for the two rows.
+    if (static_cast<int>(texts.size()) > columns) {
+        const float text_w = card_text_width(width_px, columns);
+        const auto height = [&](const std::string& text) {
+            return facet::MeasureText(facet::TextStyle::Footnote, text.c_str(), nullptr, text_w).y;
+        };
+        float tallest = 0.0F;
+        for (const auto& text : texts) {
+            tallest = std::max(tallest, height(text));
+        }
+        for (auto& text : texts) {
+            for (int line = 0; line < 32 && height(text) < tallest - 0.5F; ++line) {
+                text += '\n';
+            }
+        }
     }
     std::vector<facet::OptionCard> cards;
     cards.reserve(names.size());
     for (std::size_t i = 0; i < names.size(); ++i) {
         cards.push_back({.label = names[i].c_str(), .description = texts[i].c_str()});
     }
-    const int columns = units(width_px) >= kFourCardWidth ? 4 : 2;
     int index = std::clamp(state.selected_profile_index, 0, static_cast<int>(state.profiles.size()) - 1);
     if (facet::OptionCardGroup("##profile", &index, cards, {.columns = columns, .width = units(width_px)})) {
         state.selected_profile_index = index;
@@ -181,24 +244,23 @@ void draw_profile_section(AppState& state, float width_px) {
 
 void draw_full_wipe_alert(AppState& state, float width_px) {
     const AccountCounts counts = account_counts(state);
-    std::string message = "Game saves and settings, controller layouts, screenshots and non-Steam games in the "
-                          "library are removed";
+    std::string message;
     if (counts.total > 0) {
-        const int affected = counts.total - counts.excluded;
-        message += " for " + std::to_string(affected) + " of " + std::to_string(counts.total) +
-                   (counts.total == 1 ? " account." : " accounts.");
-        if (counts.excluded > 0) {
-            message += " " + std::to_string(counts.excluded) +
-                       (counts.excluded == 1 ? " excluded account is kept." : " excluded accounts are kept.");
-        } else {
-            message += " No account is excluded yet.";
-        }
+        message = trn("Game saves and settings, controller layouts, screenshots and non-Steam games in the library "
+                      "are removed for {affected} of {n} account.",
+                      "Game saves and settings, controller layouts, screenshots and non-Steam games in the library "
+                      "are removed for {affected} of {n} accounts.",
+                      counts.total, i18n::format_number(counts.total - counts.excluded));
+        add_sentence(message, counts.excluded > 0 ? trn("{n} excluded account is kept.",
+                                                        "{n} excluded accounts are kept.", counts.excluded)
+                                                  : std::string(tr("No account is excluded yet.")));
     } else {
-        message += " for every account that is not excluded.";
+        message = tr("Game saves and settings, controller layouts, screenshots and non-Steam games in the library "
+                     "are removed for every account that is not excluded.");
     }
-    const auto action = facet::InlineAlert("Full Wipe removes personal data###full-wipe", nullptr, message.c_str(),
+    const auto action = facet::InlineAlert(trl("Full Wipe removes personal data###full-wipe"), nullptr, message.c_str(),
                                            {.tone = facet::Tone::Warning,
-                                            .actionLabel = "Edit exclusions",
+                                            .actionLabel = trl("Edit exclusions"),
                                             .width = units(width_px)});
     if (action == facet::InlineAlertAction::Action) {
         state.current_page = stc::app::Page::Exclusions;
@@ -237,10 +299,9 @@ void draw_games_section(AppState& state, PageState& ps) {
         ps.appids_synced = true;
     }
 
-    stc::ui::begin_page_card("games", "Games to reset",
-                             "Only the saves and settings of these games are removed, for every account that is "
-                             "not excluded.");
-    const float inner_w = ImGui::GetContentRegionAvail().x;
+    stc::ui::begin_page_card("games", tr("Games to reset"),
+                             tr("Only the saves and settings of these games are removed, for every account that is "
+                                "not excluded."));
 
     std::vector<std::string> names;
     std::vector<std::string> details;
@@ -259,25 +320,36 @@ void draw_games_section(AppState& state, PageState& ps) {
         checked[i] = state.selected_appids.contains(games[i].appid);
     }
 
+    // The label column of both fields, wider than the common one when a label needs it.
+    float widest = 0.0F;
+    for (const char* label : {tr("Known games"), tr("Other AppIDs")}) {
+        widest = std::max(widest, facet::MeasureText(facet::TextStyle::Body, label).x);
+    }
+    const float label_width = std::max(t.layout.labelColumn, std::ceil(units(widest)) + t.spacing.sm);
+
     bool changed = false;
-    if (facet::MultiDropdown("Known games", std::span<bool>(checked.data(), count),
+    facet::BeginSettingsRow(trl("Known games"), {.labelWidth = label_width});
+    if (facet::MultiDropdown("##value", std::span<bool>(checked.data(), count),
                              std::span<const facet::ChoiceItem>(items.data(), count),
-                             {.placeholder = "None chosen", .searchable = true, .width = units(inner_w)})) {
+                             {.placeholder = tr("None chosen"), .searchable = true})) {
         changed = true;
     }
+    facet::EndSettingsRow();
     gap(t.spacing.sm);
-    if (facet::TagInput("Other AppIDs", &ps.other_appids,
-                        {.placeholder = "Type an AppID, then Enter",
-                         .width = units(inner_w),
-                         .error = ps.appid_error.empty() ? nullptr : ps.appid_error.c_str(),
-                         .helpText = "The number in the game's store address, for example 730."})) {
+    const std::string error =
+        ps.bad_appid.empty() ? std::string() : trf("\"{entry}\" is not an AppID. Use digits only.", ps.bad_appid);
+    facet::BeginSettingsRow(trl("Other AppIDs"), {.labelWidth = label_width});
+    if (facet::TagInput("##value", &ps.other_appids,
+                        {.placeholder = tr("Type an AppID, then Enter"),
+                         .error = error.empty() ? nullptr : error.c_str(),
+                         .helpText = tr("The number in the game's store address, for example 730.")})) {
         changed = true;
-        ps.appid_error.clear();
+        ps.bad_appid.clear();
         std::vector<std::string> kept;
         for (const auto& tag : ps.other_appids) {
             std::uint32_t appid = 0;
             if (!parse_appid(tag, &appid)) {
-                ps.appid_error = "\"" + tag + "\" is not an AppID. Use digits only.";
+                ps.bad_appid = tag;
                 continue;
             }
             // A known game moves into the dropdown instead of staying a tag.
@@ -293,6 +365,7 @@ void draw_games_section(AppState& state, PageState& ps) {
         }
         ps.other_appids = std::move(kept);
     }
+    facet::EndSettingsRow();
     stc::ui::end_page_card();
 
     if (changed) {
@@ -317,23 +390,18 @@ void draw_confirm(AppState& state, PageState& ps) {
         return;
     }
     const auto& plan = *state.last_plan;
-    const std::string count = items_text(plan.steps.size());
-    std::string message = count + " (" + stc::ui::format_bytes(plan.total_bytes) + ") will be removed";
-    if (is_full_wipe(state) && state.selected_target_ids.contains("steam.userdata")) {
-        const AccountCounts counts = account_counts(state);
-        const int affected = counts.total - counts.excluded;
-        message += ", including the game saves of " + std::to_string(affected) +
-                   (affected == 1 ? " account" : " accounts");
-    }
-    message += ". Steam and any running games are closed first. ";
-    message += ps.backup_first ? "A backup is made, so you can restore everything from Backups."
-                               : "No backup is made, so this cannot be undone.";
-    const std::string title = (ps.backup_first ? std::string("Run Full Wipe?") : std::string("Clean without a backup?")) +
-                              "###confirm-clean";
-    const std::string confirm = "Clean " + count;
-    const auto result = facet::ConfirmDialog(title.c_str(), &ps.confirm_open, message.c_str(),
+    std::string message =
+        trn("{n} item ({size}) will be removed.", "{n} items ({size}) will be removed.",
+            static_cast<std::int64_t>(plan.steps.size()), stc::ui::format_bytes(plan.total_bytes));
+    add_sentence(message, included_saves_text(state));
+    add_sentence(message, tr("Steam and any running games are closed first."));
+    add_sentence(message, backup_text(ps.backup_first));
+    const char* title =
+        ps.backup_first ? trl("Run Full Wipe?###confirm-clean") : trl("Clean without a backup?###confirm-clean");
+    const std::string confirm = clean_items_text(plan.steps.size()) + "###confirm";
+    const auto result = facet::ConfirmDialog(title, &ps.confirm_open, message.c_str(),
                                              {.confirmLabel = confirm.c_str(),
-                                              .cancelLabel = "Keep everything",
+                                              .cancelLabel = trl("Keep everything"),
                                               .destructive = true});
     if (result == facet::DialogResult::Confirmed) {
         start_cleanup(state, ps, ps.backup_first);
@@ -396,7 +464,7 @@ void draw_pinned_summary(AppState& state, PageState& ps, PlanStatus status, floa
 }  // namespace
 
 void draw_cleanup_page(stc::app::AppState& state) {
-    stc::ui::page_header("Cleanup", "Pick how much to remove, see what it frees, then clean.");
+    stc::ui::page_header(tr("Cleanup"), tr("Pick how much to remove, see what it frees, then clean."));
     if (!state.install) {
         stc::ui::steam_not_found_state(state);
         return;

@@ -10,6 +10,9 @@
 *.md      text eol=lf
 *.json    text eol=lf
 *.yml     text eol=lf
+*.py      text eol=lf
+*.po      text eol=lf
+*.pot     text eol=lf
 
 # Visual Studio / MSBuild files: keep CRLF, that's what VS expects.
 *.sln       text eol=crlf

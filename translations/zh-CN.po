@@ -1,0 +1,2738 @@
+# Chinese (Simplified) translation of Steam Tracer Cleaner.
+# Correct a msgstr line and send the change: translations/README.md says how.
+msgid ""
+msgstr ""
+"Project-Id-Version: steam-tracer-cleaner\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ui/app_shell.cpp
+#: ui/pages/cleanup_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Cleanup"
+msgstr "清理"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Backups"
+msgstr "备份"
+
+#: ui/app_shell.cpp
+#: ui/pages/exclusions_page.cpp
+msgid "Exclusions"
+msgstr "排除项"
+
+#: ui/app_shell.cpp
+#: ui/pages/audit_page.cpp
+msgid "Audit"
+msgstr "检查"
+
+#: ui/app_shell.cpp
+#: ui/pages/configs_page.cpp
+msgid "Configs"
+msgstr "配置"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Settings"
+msgstr "设置"
+
+#: ui/app_shell.cpp
+msgid "{version} available"
+msgstr "{version} 可用"
+
+#: ui/app_shell.cpp
+msgid "Command palette (Ctrl+K)"
+msgstr "命令面板 (Ctrl+K)"
+
+#: ui/app_shell.cpp
+msgid "{job}: {done} of {total}"
+msgstr "{job}：{done}/{total}"
+
+#: ui/app_shell.cpp
+msgid "{job}. The window stays open until it has finished."
+msgstr "{job}。完成之前，窗口会保持打开。"
+
+#: ui/app_shell.cpp
+msgid "{job}, {count} more"
+msgstr "{job}，另有 {count} 项"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Steam found"
+msgstr "已找到 Steam"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Steam was not found"
+msgstr "未找到 Steam"
+
+#: ui/app_shell.cpp
+msgid "The backups folder does not exist yet"
+msgstr "备份文件夹尚不存在"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "It is created by the first cleanup with a backup."
+msgstr "首次执行带备份的清理时会创建该文件夹。"
+
+#: ui/app_shell.cpp
+msgid "The log folder does not exist"
+msgstr "日志文件夹不存在"
+
+#: ui/app_shell.cpp
+msgid "Current"
+msgstr "当前"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Go to Cleanup"
+msgstr "前往清理"
+
+#: ui/app_shell.cpp
+msgid "Go to"
+msgstr "前往"
+
+#: ui/app_shell.cpp
+msgid "Go to Backups"
+msgstr "前往备份"
+
+#: ui/app_shell.cpp
+msgid "Go to Exclusions"
+msgstr "前往排除项"
+
+#: ui/app_shell.cpp
+msgid "Go to Audit"
+msgstr "前往检查"
+
+#: ui/app_shell.cpp
+msgid "Go to Configs"
+msgstr "前往配置"
+
+#: ui/app_shell.cpp
+msgid "Go to Settings"
+msgstr "前往设置"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Re-detect Steam"
+msgstr "重新检测 Steam"
+
+#: ui/app_shell.cpp
+msgid "Open the backups folder"
+msgstr "打开备份文件夹"
+
+#: ui/app_shell.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Folders"
+msgstr "文件夹"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Open the log folder"
+msgstr "打开日志文件夹"
+
+#: ui/app_shell.cpp
+msgid "Open the repository on GitHub"
+msgstr "在 GitHub 上打开仓库"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "About"
+msgstr "关于"
+
+#: ui/app_shell.cpp
+msgid "Use the system theme"
+msgstr "使用系统主题"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Appearance"
+msgstr "外观"
+
+#: ui/app_shell.cpp
+msgid "Use the light theme"
+msgstr "使用浅色主题"
+
+#: ui/app_shell.cpp
+msgid "Use the dark theme"
+msgstr "使用深色主题"
+
+#: ui/app_shell.cpp
+msgid "Choose the language"
+msgstr "选择语言"
+
+#: ui/app_shell.cpp
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Language"
+msgstr "语言"
+
+#: ui/app_shell.cpp
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Correct a translation"
+msgstr "更正翻译"
+
+#: ui/app_shell.cpp
+msgid "Type a command"
+msgstr "输入命令"
+
+#: ui/app_shell.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Steam Tracer Cleaner {version} 已发布"
+
+#: ui/app_shell.cpp
+msgid "You have {version}."
+msgstr "您当前的版本是 {version}。"
+
+#: ui/app_shell.cpp
+msgid "View update"
+msgstr "查看更新"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "打开发布页面"
+
+#: ui/app_shell.cpp
+msgid "Skip this version"
+msgstr "跳过此版本"
+
+#: ui/app_shell.cpp
+msgid "Later"
+msgstr "稍后"
+
+#: ui/app_shell.cpp
+msgid "Update available"
+msgstr "有可用更新"
+
+#: ui/app_shell.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Steam Tracer Cleaner {version} 已发布。您当前的版本是 {current}。"
+
+#: ui/app_shell.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "发布页面列出了更改内容并提供下载。"
+
+#: ui/app_shell.cpp
+msgid "A running job"
+msgstr "正在运行的任务"
+
+#: ui/app_shell.cpp
+msgid "{job} must finish first. The window closes by itself afterwards."
+msgstr "需要先完成：{job}。之后窗口会自动关闭。"
+
+#: ui/app_shell.cpp
+msgid "Closing when the work is done"
+msgstr "任务完成后将关闭"
+
+#: ui/common.cpp
+msgid "Just now"
+msgstr "刚刚"
+
+#: ui/common.cpp
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} 分钟前"
+
+#: ui/common.cpp
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} 小时前"
+
+#: ui/common.cpp
+msgid "Yesterday"
+msgstr "昨天"
+
+#: ui/common.cpp
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} 天前"
+
+#: ui/common.cpp
+msgid "{n} week ago"
+msgid_plural "{n} weeks ago"
+msgstr[0] "{n} 周前"
+
+#: ui/common.cpp
+msgid "{n} month ago"
+msgid_plural "{n} months ago"
+msgstr[0] "{n} 个月前"
+
+#: ui/common.cpp
+msgid "{n} year ago"
+msgid_plural "{n} years ago"
+msgstr[0] "{n} 年前"
+
+#: ui/common.cpp
+msgid "Steam Tracer Cleaner looks for Steam in the registry and in its default install folder. Install Steam or start it once, then re-detect."
+msgstr "Steam Tracer Cleaner 会在注册表和默认安装文件夹中查找 Steam。请安装 Steam 或启动一次 Steam，然后重新检测。"
+
+#: ui/common.cpp
+msgid "Steam is still not found"
+msgstr "仍未找到 Steam"
+
+#: ui/language.cpp
+msgid "Mixed"
+msgstr "混合"
+
+#: ui/language.cpp
+msgid "Loading"
+msgstr "正在加载"
+
+#: ui/language.cpp
+msgid "Nothing to show"
+msgstr "没有可显示的内容"
+
+#: ui/language.cpp
+msgid "No results"
+msgstr "无结果"
+
+#: ui/language.cpp
+msgid "Could not load"
+msgstr "无法加载"
+
+#: ui/language.cpp
+msgid "Select"
+msgstr "选择"
+
+#: ui/language.cpp
+msgid "OK"
+msgstr "确定"
+
+#: ui/language.cpp
+#: ui/pages/backups_page.cpp
+msgid "Cancel"
+msgstr "取消"
+
+#: ui/language.cpp
+msgid "Close"
+msgstr "关闭"
+
+#: ui/language.cpp
+msgid "More"
+msgstr "更多"
+
+#: ui/language.cpp
+msgid "Clear"
+msgstr "清除"
+
+#: ui/language.cpp
+msgid "Search"
+msgstr "搜索"
+
+#: ui/language.cpp
+msgid "Copy"
+msgstr "复制"
+
+#: ui/language.cpp
+msgid "Copied"
+msgstr "已复制"
+
+#: ui/language.cpp
+msgid "Show"
+msgstr "显示"
+
+#: ui/language.cpp
+msgid "Hide"
+msgstr "隐藏"
+
+#: ui/language.cpp
+msgid "Remove"
+msgstr "移除"
+
+#: ui/language.cpp
+#: ui/pages/configs_page.cpp
+msgid "Select all"
+msgstr "全选"
+
+#: ui/language.cpp
+msgid "Reset"
+msgstr "重置"
+
+#: ui/language.cpp
+msgid "Back"
+msgstr "返回"
+
+#: ui/language.cpp
+msgid "Next"
+msgstr "下一步"
+
+#: ui/language.cpp
+msgid "Previous"
+msgstr "上一步"
+
+#: ui/language.cpp
+msgid "Browse"
+msgstr "浏览"
+
+#: ui/language.cpp
+msgid "Minimize"
+msgstr "最小化"
+
+#: ui/language.cpp
+msgid "Maximize"
+msgstr "最大化"
+
+#: ui/language.cpp
+msgctxt "window"
+msgid "Restore"
+msgstr "还原"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "Light"
+msgstr "浅色"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "Dark"
+msgstr "深色"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "System"
+msgstr "跟随系统"
+
+#: ui/language.cpp
+msgid "Not a valid value"
+msgstr "数值无效"
+
+#: ui/language.cpp
+msgid "Increase"
+msgstr "增大"
+
+#: ui/language.cpp
+msgid "Decrease"
+msgstr "减小"
+
+#: ui/language.cpp
+msgid "{count} selected"
+msgstr "已选择 {count} 项"
+
+#: ui/language.cpp
+msgid "Collapse"
+msgstr "折叠"
+
+#: ui/language.cpp
+msgid "Expand"
+msgstr "展开"
+
+#: ui/language.cpp
+msgid "Recent"
+msgstr "最近使用"
+
+#: ui/language.cpp
+msgid "Sort ascending"
+msgstr "升序排序"
+
+#: ui/language.cpp
+msgid "Sort descending"
+msgstr "降序排序"
+
+#: ui/language.cpp
+msgid "Columns"
+msgstr "列"
+
+#: ui/language.cpp
+msgid "{count} results"
+msgstr "{count} 个结果"
+
+#: ui/language.cpp
+msgid "{count} result"
+msgstr "{count} 个结果"
+
+#: ui/language.cpp
+msgid "Locked"
+msgstr "已锁定"
+
+#: ui/language.cpp
+msgid "Theme default"
+msgstr "主题默认"
+
+#: ui/language.cpp
+msgid "Custom color"
+msgstr "自定义颜色"
+
+#: ui/language.cpp
+msgid "Original"
+msgstr "原始颜色"
+
+#: ui/language.cpp
+#: ui/pages/settings_page.cpp
+msgid "Red"
+msgstr "红色"
+
+#: ui/language.cpp
+#: ui/pages/settings_page.cpp
+msgid "Green"
+msgstr "绿色"
+
+#: ui/language.cpp
+msgid "Blue"
+msgstr "蓝色"
+
+#: ui/language.cpp
+msgid "Alpha"
+msgstr "不透明度"
+
+#: ui/language.cpp
+msgid "Hue"
+msgstr "色相"
+
+#: ui/language.cpp
+msgid "Saturation"
+msgstr "饱和度"
+
+#: ui/language.cpp
+msgid "Brightness"
+msgstr "亮度"
+
+#: ui/language_menu.cpp
+msgid "The corrections could not be saved"
+msgstr "无法保存更正内容"
+
+#: ui/language_menu.cpp
+msgid "Choose a text"
+msgstr "选择文本"
+
+#: ui/language_menu.cpp
+msgid "Search for the wrong text as you see it in the app, then choose it in the list."
+msgstr "按照您在应用中看到的样子搜索有误的文本，然后在列表中选择它。"
+
+#: ui/language_menu.cpp
+msgid "English"
+msgstr "英文原文"
+
+#: ui/language_menu.cpp
+msgid "Keep these parts exactly as they are: {parts}"
+msgstr "请完全保留以下部分：{parts}"
+
+#: ui/language_menu.cpp
+msgid "Translation"
+msgstr "译文"
+
+#: ui/language_menu.cpp
+msgid "Translation for {counts}"
+msgstr "数量为 {counts} 时的译文"
+
+#: ui/language_menu.cpp
+msgid "Use this translation"
+msgstr "使用此译文"
+
+#: ui/language_menu.cpp
+msgid "Enter a translation."
+msgstr "请输入译文。"
+
+#: ui/language_menu.cpp
+msgid "A translation cannot contain braces or two # in a row."
+msgstr "译文不能包含大括号或两个连续的 #。"
+
+#: ui/language_menu.cpp
+msgid "The translation needs these parts, unchanged: {parts}"
+msgstr "译文需要原样包含以下部分：{parts}"
+
+#: ui/language_menu.cpp
+msgid "Undo my correction"
+msgstr "撤销我的更正"
+
+#: ui/language_menu.cpp
+msgid "The corrections are in the clipboard. Paste them into the issue on GitHub."
+msgstr "更正内容已复制到剪贴板。请将其粘贴到 GitHub 上的 issue 中。"
+
+#: ui/language_menu.cpp
+msgid "Your corrections show at once on this PC. Send them to the project so that everyone gets them."
+msgstr "您的更正会立即显示在这台电脑上。将其发送给项目，让所有人都能使用。"
+
+#: ui/language_menu.cpp
+msgid "Search for a text"
+msgstr "搜索文本"
+
+#: ui/language_menu.cpp
+msgid "All"
+msgstr "全部"
+
+#: ui/language_menu.cpp
+msgid "Corrected"
+msgstr "已更正"
+
+#: ui/language_menu.cpp
+msgid "Not translated"
+msgstr "未翻译"
+
+#: ui/language_menu.cpp
+msgid "No text matches"
+msgstr "没有匹配的文本"
+
+#: ui/language_menu.cpp
+msgid "Edit the whole file on GitHub"
+msgstr "在 GitHub 上编辑整个文件"
+
+#: ui/language_menu.cpp
+msgid "Send to GitHub"
+msgstr "发送到 GitHub"
+
+#: ui/language_menu.cpp
+msgid "Send {n} correction to GitHub"
+msgid_plural "Send {n} corrections to GitHub"
+msgstr[0] "将 {n} 处更正发送到 GitHub"
+
+#: ui/language_menu.cpp
+msgid "Choose your language"
+msgstr "选择您的语言"
+
+#: ui/language_menu.cpp
+msgid "Steam Tracer Cleaner is now translated. You can change the language and the theme at any time with the flag button at the top right."
+msgstr "Steam Tracer Cleaner 现已提供多种语言。您可以随时通过右上角的旗帜按钮更改语言和主题。"
+
+#: ui/language_menu.cpp
+msgid "The translations are AI generated"
+msgstr "翻译由 AI 生成"
+
+#: ui/language_menu.cpp
+msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" under the flag button. The corrected text shows at once, and you can send it to the project on GitHub for everyone."
+msgstr "翻译可能包含错误。如需修正，请在旗帜按钮下选择“更正翻译”。更正后的文本会立即显示，您还可以将其发送到 GitHub 上的项目，供所有人使用。"
+
+#: ui/language_menu.cpp
+#: ui/pages/cleanup_summary.cpp
+msgid "Done"
+msgstr "完成"
+
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Same as Windows"
+msgstr "与 Windows 相同"
+
+#: ui/language_menu.cpp
+msgid "Language and theme"
+msgstr "语言和主题"
+
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Theme"
+msgstr "主题"
+
+#: ui/language_menu.cpp
+msgid "The translations are AI generated and can contain mistakes."
+msgstr "翻译由 AI 生成，可能包含错误。"
+
+#: ui/pages/audit_page.cpp
+msgid "Building the audit report"
+msgstr "正在生成检查报告"
+
+#: ui/pages/audit_page.cpp
+msgid "Audit report saved"
+msgstr "检查报告已保存"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/backups_page.cpp
+#: ui/pages/cleanup_details.cpp
+msgid "Show in Explorer"
+msgstr "在文件资源管理器中显示"
+
+#: ui/pages/audit_page.cpp
+msgid "The report could not be saved"
+msgstr "无法保存报告"
+
+#: ui/pages/audit_page.cpp
+msgid "Text files"
+msgstr "文本文件"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/configs_page.cpp
+msgid "All files"
+msgstr "所有文件"
+
+#: ui/pages/audit_page.cpp
+msgid "Export audit report"
+msgstr "导出检查报告"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/configs_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Accounts"
+msgstr "帐户"
+
+#: ui/pages/audit_page.cpp
+msgid "Account data on disk"
+msgstr "磁盘上的帐户数据"
+
+#: ui/pages/audit_page.cpp
+msgid "Crash dumps on disk"
+msgstr "磁盘上的崩溃转储"
+
+#: ui/pages/audit_page.cpp
+msgid "Unnamed account"
+msgstr "未命名的帐户"
+
+#: ui/pages/audit_page.cpp
+msgid "Stop excluding"
+msgstr "停止排除"
+
+#: ui/pages/audit_page.cpp
+msgid "Exclude from cleanups"
+msgstr "从清理中排除"
+
+#: ui/pages/audit_page.cpp
+msgid "No sign-in name, {size} of account data"
+msgstr "无登录名，{size} 帐户数据"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in name {name}, {size} of account data"
+msgstr "登录名 {name}，{size} 帐户数据"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam ID {id}"
+msgstr "Steam ID {id}"
+
+#: ui/pages/audit_page.cpp
+msgid "Copy Steam ID"
+msgstr "复制 Steam ID"
+
+#: ui/pages/audit_page.cpp
+msgid "Settings file present"
+msgstr "有设置文件"
+
+#: ui/pages/audit_page.cpp
+msgid "Settings file missing"
+msgstr "缺少设置文件"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in entry present"
+msgstr "有登录条目"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in entry missing"
+msgstr "缺少登录条目"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_details.cpp
+msgid "Excluded from cleanups"
+msgstr "已从清理中排除"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam accounts found on this PC, and what Steam keeps for each."
+msgstr "在这台电脑上找到的 Steam 帐户，以及 Steam 为每个帐户保存的内容。"
+
+#: ui/pages/audit_page.cpp
+msgid "No Steam accounts were found on this PC."
+msgstr "未在这台电脑上找到 Steam 帐户。"
+
+#: ui/pages/audit_page.cpp
+msgid "Hardware identifiers"
+msgstr "硬件标识符"
+
+#: ui/pages/audit_page.cpp
+msgid "Values Windows uses to identify this PC. Select a value to copy it."
+msgstr "Windows 用来识别这台电脑的值。选择一个值即可复制。"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Not found"
+msgstr "未找到"
+
+#: ui/pages/audit_page.cpp
+msgid "Computer name"
+msgstr "计算机名"
+
+#: ui/pages/audit_page.cpp
+msgid "Machine GUID"
+msgstr "计算机 GUID"
+
+#: ui/pages/audit_page.cpp
+msgid "Machine ID"
+msgstr "计算机 ID"
+
+#: ui/pages/audit_page.cpp
+msgid "Read-only. A cleanup does not change these."
+msgstr "只读。清理不会更改这些值。"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Browser cookies"
+msgstr "浏览器 Cookie"
+
+#: ui/pages/audit_page.cpp
+msgid "Browser profiles on this PC. Their cookies can keep you signed in to the Steam website."
+msgstr "这台电脑上的浏览器个人资料。其中的 Cookie 可能会让您在 Steam 网站上保持登录状态。"
+
+#: ui/pages/audit_page.cpp
+msgid "No supported browser profiles found."
+msgstr "未找到受支持的浏览器个人资料。"
+
+#: ui/pages/audit_page.cpp
+msgid "Browser"
+msgstr "浏览器"
+
+#: ui/pages/audit_page.cpp
+msgctxt "browser"
+msgid "Profile"
+msgstr "个人资料"
+
+#: ui/pages/audit_page.cpp
+msgid "Cookie file"
+msgstr "Cookie 文件"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam cookies"
+msgstr "Steam Cookie"
+
+#: ui/pages/audit_page.cpp
+msgid "Not counted"
+msgstr "未统计"
+
+#: ui/pages/audit_page.cpp
+msgid "Crash dumps"
+msgstr "崩溃转储"
+
+#: ui/pages/audit_page.cpp
+msgid "Files Windows and Steam write when a program crashes. They can hold account and system details."
+msgstr "程序崩溃时由 Windows 和 Steam 写入的文件。其中可能包含帐户和系统的详细信息。"
+
+#: ui/pages/audit_page.cpp
+msgid "No crash dump folders found."
+msgstr "未找到崩溃转储文件夹。"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Folder"
+msgstr "文件夹"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Files"
+msgstr "文件"
+
+#: ui/pages/audit_page.cpp
+msgid "Size"
+msgstr "大小"
+
+#: ui/pages/audit_page.cpp
+msgid "A read-only look at what Steam and your browsers keep about your accounts on this PC."
+msgstr "以只读方式查看 Steam 和浏览器在这台电脑上保存的与您的帐户有关的内容。"
+
+#: ui/pages/audit_page.cpp
+msgid "Refresh"
+msgstr "刷新"
+
+#: ui/pages/audit_page.cpp
+msgid "Export report"
+msgstr "导出报告"
+
+#: ui/pages/audit_page.cpp
+msgid "Nothing was changed."
+msgstr "未更改任何内容。"
+
+#: ui/pages/audit_page.cpp
+msgid "The audit report could not be built"
+msgstr "无法生成检查报告"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/backups_page.cpp
+#: ui/pages/cleanup_summary.cpp
+msgid "Try again"
+msgstr "重试"
+
+#: ui/pages/backups_page.cpp
+msgid "{n} item, {size}"
+msgid_plural "{n} items, {size}"
+msgstr[0] "{n} 项，{size}"
+
+#: ui/pages/backups_page.cpp
+msgid "Date unknown"
+msgstr "日期未知"
+
+#: ui/pages/backups_page.cpp
+msgid "Listing backups"
+msgstr "正在列出备份"
+
+#: ui/pages/backups_page.cpp
+msgid "Files and registry values from {time} are back in place."
+msgstr "{time} 备份中的文件和注册表值已放回原处。"
+
+#: ui/pages/backups_page.cpp
+msgid "Backup restored"
+msgstr "备份已还原"
+
+#: ui/pages/backups_page.cpp
+msgid "Some files could not be restored. See the log."
+msgstr "部分文件无法还原。请查看日志。"
+
+#: ui/pages/backups_page.cpp
+msgid "Restoring a backup"
+msgstr "正在还原备份"
+
+#: ui/pages/backups_page.cpp
+msgid "Deleted the backup from {time}"
+msgstr "已删除 {time} 的备份"
+
+#: ui/pages/backups_page.cpp
+msgid "The backup could not be deleted"
+msgstr "无法删除备份"
+
+#: ui/pages/backups_page.cpp
+msgid "Some of its files are in use or protected. Nothing else changed."
+msgstr "其中的部分文件正在使用或受保护。其他内容均未更改。"
+
+#: ui/pages/backups_page.cpp
+msgid "Deleting a backup"
+msgstr "正在删除备份"
+
+#: ui/pages/backups_page.cpp
+msgid "{n} backup, {size} in total."
+msgid_plural "{n} backups, {size} in total."
+msgstr[0] "{n} 个备份，共 {size}。"
+
+#: ui/pages/backups_page.cpp
+msgid "Keeping the newest {n}."
+msgid_plural "Keeping the newest {n}."
+msgstr[0] "保留最新的 {n} 个。"
+
+#: ui/pages/backups_page.cpp
+msgid "Keeping all backups."
+msgstr "保留所有备份。"
+
+#: ui/pages/backups_page.cpp
+msgid "Change in Settings"
+msgstr "在设置中更改"
+
+#: ui/pages/backups_page.cpp
+msgid "Restoring"
+msgstr "正在还原"
+
+#: ui/pages/backups_page.cpp
+msgid "Deleting"
+msgstr "正在删除"
+
+#: ui/pages/backups_page.cpp
+msgid "Restore"
+msgstr "还原"
+
+#: ui/pages/backups_page.cpp
+msgid "Latest"
+msgstr "最新"
+
+#: ui/pages/backups_page.cpp
+msgid "Delete backup"
+msgstr "删除备份"
+
+#: ui/pages/backups_page.cpp
+msgid "More actions"
+msgstr "更多操作"
+
+#: ui/pages/backups_page.cpp
+msgid "Restore this backup?"
+msgstr "还原此备份？"
+
+#: ui/pages/backups_page.cpp
+msgid "Created"
+msgstr "创建时间"
+
+#: ui/pages/backups_page.cpp
+msgid "Contents"
+msgstr "内容"
+
+#: ui/pages/backups_page.cpp
+msgid "The files and settings saved in this backup are put back where they were. Files that are there now with the same names are replaced."
+msgstr "此备份中保存的文件和设置会放回原处。原位置现有的同名文件会被替换。"
+
+#: ui/pages/backups_page.cpp
+msgid "Steam is running"
+msgstr "Steam 正在运行"
+
+#: ui/pages/backups_page.cpp
+msgid "Close Steam before you restore. A running Steam can write over the restored files."
+msgstr "还原之前请关闭 Steam。正在运行的 Steam 可能会覆盖还原的文件。"
+
+#: ui/pages/backups_page.cpp
+msgid "Keep Steam closed until the restore has finished."
+msgstr "在还原完成之前，请勿启动 Steam。"
+
+#: ui/pages/backups_page.cpp
+msgid "The backup from {time} ({contents}) is deleted from disk. You cannot restore it afterwards."
+msgstr "将从磁盘中删除 {time} 的备份（{contents}）。之后您将无法还原它。"
+
+#: ui/pages/backups_page.cpp
+msgid "Delete this backup?"
+msgstr "删除此备份？"
+
+#: ui/pages/backups_page.cpp
+msgid "Every cleanup with \"Back up first\" on saves what it removes. Restore a backup to put those files and settings back."
+msgstr "开启“先备份”后，每次清理都会保存所删除的内容。还原备份即可将这些文件和设置放回原处。"
+
+#: ui/pages/backups_page.cpp
+msgid "Open folder"
+msgstr "打开文件夹"
+
+#: ui/pages/backups_page.cpp
+msgid "No backups folder yet"
+msgstr "尚无备份文件夹"
+
+#: ui/pages/backups_page.cpp
+msgid "Refresh the list"
+msgstr "刷新列表"
+
+#: ui/pages/backups_page.cpp
+msgid "Check that the folder can be read, then try again."
+msgstr "请检查该文件夹是否可以读取，然后重试。"
+
+#: ui/pages/backups_page.cpp
+msgid "The backups could not be listed"
+msgstr "无法列出备份"
+
+#: ui/pages/backups_page.cpp
+msgid "No backups yet"
+msgstr "尚无备份"
+
+#: ui/pages/backups_page.cpp
+msgid "A backup is made each time a cleanup runs with \"Back up first\" on. Restore points then show up here."
+msgstr "每次在开启“先备份”的情况下运行清理，都会创建一个备份。之后，还原点会显示在这里。"
+
+#: ui/pages/cleanup_details.cpp
+#: ui/pages/settings_widgets.cpp
+msgid "Copy path"
+msgstr "复制路径"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Path copied"
+msgstr "路径已复制"
+
+#: ui/pages/cleanup_details.cpp
+msgid "The path no longer exists"
+msgstr "该路径已不存在"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Exclude this path from cleanups"
+msgstr "从清理中排除此路径"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Exclude this registry value from cleanups"
+msgstr "从清理中排除此注册表值"
+
+#: ui/pages/cleanup_details.cpp
+msgid "{size} in {n} file."
+msgid_plural "{size} in {n} files."
+msgstr[0] "{n} 个文件，共 {size}。"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Right-click an item to copy its path, show it in Explorer or exclude it from cleanups."
+msgstr "右键单击某个项目，可以复制其路径、在文件资源管理器中显示，或将其从清理中排除。"
+
+#: ui/pages/cleanup_details.cpp
+msgid "No items of the chosen kinds. Turn a filter chip back on."
+msgstr "没有所选类型的项目。请重新开启一个筛选标签。"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Measuring the cleanup plan"
+msgstr "正在计算清理内容"
+
+#: ui/pages/cleanup_jobs.cpp
+#: ui/pages/exclusions_page.cpp
+msgid "Registry"
+msgstr "注册表"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Settings file edits"
+msgstr "设置文件修改"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "File"
+msgstr "文件"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Registry value"
+msgstr "注册表值"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Registry key"
+msgstr "注册表项"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Clear registry value"
+msgstr "清空注册表值"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Set registry value"
+msgstr "设置注册表值"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Remove entry"
+msgstr "移除条目"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Set entry"
+msgstr "设置条目"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cookies"
+msgstr "Cookie"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleaning"
+msgstr "正在清理"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "The backup folder could not be created, so nothing was removed."
+msgstr "无法创建备份文件夹，因此未删除任何内容。"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleanup finished"
+msgstr "清理完成"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleanup finished with errors"
+msgstr "清理完成，但有错误"
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} 项"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Clean {n} item"
+msgid_plural "Clean {n} items"
+msgstr[0] "清理 {n} 项"
+
+#: ui/pages/cleanup_page.cpp
+msgid "The game saves of {n} account are included."
+msgid_plural "The game saves of {n} accounts are included."
+msgstr[0] "其中包含 {n} 个帐户的游戏存档。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "A backup is saved in Backups, so you can restore everything."
+msgstr "备份会保存在“备份”中，因此您可以还原所有内容。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "No backup is made, so this cannot be undone."
+msgstr "不会创建备份，因此此操作无法撤销。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Removes saves of the games you pick. You stay signed in."
+msgstr "删除您所选游戏的存档。您会保持登录状态。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Signs accounts out and removes their saves."
+msgstr "让帐户退出登录，并删除其存档。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Signs accounts out. Game saves stay."
+msgstr "让帐户退出登录。保留游戏存档。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Removes local game saves. You stay signed in."
+msgstr "删除本地游戏存档。您会保持登录状态。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "You stay signed in. Game saves stay."
+msgstr "您会保持登录状态。保留游戏存档。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Profile"
+msgstr "方案"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Modified"
+msgstr "已修改"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Reset to profile"
+msgstr "恢复方案设置"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for {affected} of {n} account."
+msgid_plural "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for {affected} of {n} accounts."
+msgstr[0] "将删除 {n} 个帐户中 {affected} 个帐户的游戏存档和设置、控制器布局、截图以及库中的非 Steam 游戏。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} excluded account is kept."
+msgid_plural "{n} excluded accounts are kept."
+msgstr[0] "{n} 个已排除的帐户会被保留。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "No account is excluded yet."
+msgstr "尚未排除任何帐户。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for every account that is not excluded."
+msgstr "将删除所有未排除帐户的游戏存档和设置、控制器布局、截图以及库中的非 Steam 游戏。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Full Wipe removes personal data"
+msgstr "“完全清除”会删除个人数据"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Edit exclusions"
+msgstr "编辑排除项"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Games to reset"
+msgstr "要重置的游戏"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Only the saves and settings of these games are removed, for every account that is not excluded."
+msgstr "仅删除这些游戏的存档和设置，适用于所有未排除的帐户。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Known games"
+msgstr "已知游戏"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Other AppIDs"
+msgstr "其他 AppID"
+
+#: ui/pages/cleanup_page.cpp
+msgid "None chosen"
+msgstr "未选择"
+
+#: ui/pages/cleanup_page.cpp
+msgid "\"{entry}\" is not an AppID. Use digits only."
+msgstr "“{entry}”不是 AppID。只能使用数字。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Type an AppID, then Enter"
+msgstr "输入 AppID，然后按 Enter"
+
+#: ui/pages/cleanup_page.cpp
+msgid "The number in the game's store address, for example 730."
+msgstr "游戏商店页面地址中的数字，例如 730。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} item ({size}) will be removed."
+msgid_plural "{n} items ({size}) will be removed."
+msgstr[0] "将删除 {n} 项（{size}）。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Steam and any running games are closed first."
+msgstr "会先关闭 Steam 和所有正在运行的游戏。"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Run Full Wipe?"
+msgstr "运行“完全清除”？"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Clean without a backup?"
+msgstr "不备份直接清理？"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Keep everything"
+msgstr "全部保留"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Pick how much to remove, see what it frees, then clean."
+msgstr "选择要删除多少内容，查看可释放的空间，然后清理。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the restore to finish first."
+msgstr "请先等待还原完成。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the backup to be deleted first."
+msgstr "请先等待备份删除完成。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the config install to finish first."
+msgstr "请先等待配置安装完成。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Back up first"
+msgstr "先备份"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The newest {n} backup is kept."
+msgid_plural "The newest {n} backups are kept."
+msgstr[0] "会保留最新的 {n} 个备份。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "{n} item will be removed."
+msgid_plural "{n} items will be removed."
+msgstr[0] "将删除 {n} 项。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "This deletes {n} file."
+msgid_plural "This deletes {n} files."
+msgstr[0] "这会删除 {n} 个文件。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Cleaning {done} of {total}"
+msgstr "正在清理 {done}/{total}"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Making the backup"
+msgstr "正在创建备份"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Closing Steam"
+msgstr "正在关闭 Steam"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Keep the app open until the cleanup finishes. Steam stays closed until you start it."
+msgstr "在清理完成之前，请保持应用打开。Steam 会保持关闭，直到您启动它。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The cleanup did not finish"
+msgstr "清理未完成"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Open Backups"
+msgstr "打开备份"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Freed {size}"
+msgstr "已释放 {size}"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Removed {n} item."
+msgid_plural "Removed {n} items."
+msgstr[0] "已删除 {n} 项。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "A backup of everything removed is in Backups."
+msgstr "所有已删除内容的备份都在“备份”中。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "No backup was made for this cleanup."
+msgstr "本次清理未创建备份。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "{failed} of {n} item could not be removed"
+msgid_plural "{failed} of {n} items could not be removed"
+msgstr[0] "{n} 项中有 {failed} 项无法删除"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Removed {n} item and freed {size}."
+msgid_plural "Removed {n} items and freed {size}."
+msgstr[0] "已删除 {n} 项，释放了 {size}。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Close any program that uses the remaining items and clean again."
+msgstr "请关闭正在使用剩余项目的程序，然后重新清理。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Failure messages"
+msgstr "失败信息"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Copy messages"
+msgstr "复制信息"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Clean"
+msgstr "清理"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Review items"
+msgstr "查看项目"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Nothing is selected"
+msgstr "未选择任何内容"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Pick a profile above, or tick items under What gets removed."
+msgstr "请在上方选择一个方案，或在“将删除的内容”中勾选项目。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Choose games to reset"
+msgstr "选择要重置的游戏"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Game Reset only removes the saves of the games you pick under Games to reset."
+msgstr "“游戏重置”只会删除您在“要重置的游戏”中所选游戏的存档。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Could not measure the cleanup"
+msgstr "无法计算清理内容"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Measuring the ticked items"
+msgstr "正在计算勾选的项目"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Already clean"
+msgstr "无需清理"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The ticked items are already gone, or everything they cover is excluded."
+msgstr "勾选的项目已不存在，或者其涉及的所有内容都已被排除。"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Updating for the new selection"
+msgstr "正在根据新的选择更新"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Caches"
+msgstr "缓存"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Logs"
+msgstr "日志"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Crash reports"
+msgstr "崩溃报告"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Web data and cookies"
+msgstr "网页数据和 Cookie"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Sign-in and account data"
+msgstr "登录和帐户数据"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Controller layouts"
+msgstr "控制器布局"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Saves and personal files"
+msgstr "存档和个人文件"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Temporary files Steam downloads or rebuilds when it needs them."
+msgstr "Steam 会在需要时重新下载或重建的临时文件。"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Records of what Steam did. Steam writes new ones."
+msgstr "Steam 的运行记录。Steam 会写入新的记录。"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Files left behind when Steam or a game crashed. Nothing you use is lost."
+msgstr "Steam 或游戏崩溃时留下的文件。您使用的任何内容都不会丢失。"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Caches of Steam's built-in browser, which Steam rebuilds, and Steam cookies in your browsers."
+msgstr "Steam 内置浏览器的缓存（Steam 会重建），以及您的浏览器中的 Steam Cookie。"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Remembered accounts, sign-in tokens and account settings. Removing them signs accounts out."
+msgstr "已记住的帐户、登录 Token 和帐户设置。删除后，帐户会退出登录。"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Your Steam Input layouts. Steam does not rebuild them; only Steam Cloud copies come back."
+msgstr "您的 Steam 输入布局。Steam 不会重建它们，只有 Steam 云中的副本可以恢复。"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Local saves, screenshots and install records. Steam does not rebuild them."
+msgstr "本地存档、截图和安装记录。Steam 不会重建它们。"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Nothing found"
+msgstr "未找到任何内容"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "{ticked} of {total}"
+msgstr "{ticked}/{total}"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "{ticked} of {n} item ticked."
+msgid_plural "{ticked} of {n} items ticked."
+msgstr[0] "已勾选 {ticked} 项，共 {n} 项。"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Open a group to change single items."
+msgstr "打开分组即可更改单个项目。"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "What gets removed"
+msgstr "将删除的内容"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Search items by name or description"
+msgstr "按名称或说明搜索项目"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "No item matches the search"
+msgstr "没有与搜索匹配的项目"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Items are matched by name and description."
+msgstr "搜索范围为项目的名称和说明。"
+
+#: ui/pages/cleanup_targets.cpp
+#: ui/pages/settings_page.cpp
+msgid "Clear search"
+msgstr "清除搜索"
+
+#: ui/pages/configs_page.cpp
+msgid "Config files (*.cfg)"
+msgstr "配置文件 (*.cfg)"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a config file"
+msgstr "导入配置文件"
+
+#: ui/pages/configs_page.cpp
+msgid "No autoexec configs yet"
+msgstr "尚无 autoexec 配置"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a .cfg file to keep it here. You can then install it into any supported Source game, for example as the autoexec.cfg that runs at every launch."
+msgstr "导入一个 .cfg 文件并保存在这里。之后，您可以将其安装到任何受支持的 Source 游戏中，例如作为每次启动时运行的 autoexec.cfg。"
+
+#: ui/pages/configs_page.cpp
+msgid "Video settings (*.txt)"
+msgstr "视频设置 (*.txt)"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a CS2 video settings file"
+msgstr "导入 CS2 视频设置文件"
+
+#: ui/pages/configs_page.cpp
+msgid "No video settings files yet"
+msgstr "尚无视频设置文件"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a cs2_video.txt to keep it here. You can then install it into the CS2 settings of one or more Steam accounts on this PC."
+msgstr "导入一个 cs2_video.txt 并保存在这里。之后，您可以将其安装到这台电脑上一个或多个 Steam 帐户的 CS2 设置中。"
+
+#: ui/pages/configs_page.cpp
+msgid "The file could not be opened."
+msgstr "无法打开该文件。"
+
+#: ui/pages/configs_page.cpp
+msgid "{game} was closed first."
+msgstr "已先关闭 {game}。"
+
+#: ui/pages/configs_page.cpp
+msgid "The previous file was kept as {file}."
+msgstr "之前的文件已保留为 {file}。"
+
+#: ui/pages/configs_page.cpp
+msgid "Installed {file} to {game}"
+msgstr "已将 {file} 安装到 {game}"
+
+#: ui/pages/configs_page.cpp
+msgid "The installed file is gone"
+msgstr "已安装的文件不见了"
+
+#: ui/pages/configs_page.cpp
+msgid "It was moved or deleted after the install."
+msgstr "该文件在安装后被移动或删除了。"
+
+#: ui/pages/configs_page.cpp
+msgid "Installed cs2_video.txt to {n} account"
+msgid_plural "Installed cs2_video.txt to {n} accounts"
+msgstr[0] "已将 cs2_video.txt 安装到 {n} 个帐户"
+
+#: ui/pages/configs_page.cpp
+msgid "Enter a file name."
+msgstr "请输入文件名。"
+
+#: ui/pages/configs_page.cpp
+msgid "A file name cannot contain / \\ < > : \" | ? *"
+msgstr "文件名不能包含 / \\ < > : \" | ? *"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was imported"
+msgstr "未导入任何内容"
+
+#: ui/pages/configs_page.cpp
+msgid "The app runs in read-only mode."
+msgstr "应用正在以只读模式运行。"
+
+#: ui/pages/configs_page.cpp
+msgid "Could not import {file}"
+msgstr "无法导入 {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The file could not be copied into the library. The log has the reason."
+msgstr "无法将该文件复制到配置库中。日志中有原因说明。"
+
+#: ui/pages/configs_page.cpp
+msgid "Imported {file}"
+msgstr "已导入 {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The library already had a file named {file}."
+msgstr "配置库中已有名为 {file} 的文件。"
+
+#: ui/pages/configs_page.cpp
+msgid "Imported as {file}"
+msgstr "已导入为 {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was deleted"
+msgstr "未删除任何内容"
+
+#: ui/pages/configs_page.cpp
+msgid "Could not delete {file}"
+msgstr "无法删除 {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The file is in use or already gone."
+msgstr "该文件正在使用或已不存在。"
+
+#: ui/pages/configs_page.cpp
+msgid "Deleted {file}"
+msgstr "已删除 {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was installed"
+msgstr "未安装任何内容"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "Installing {file} to {game}"
+msgstr "正在将 {file} 安装到 {game}"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "The install stopped: {error}"
+msgstr "安装已中止：{error}"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "Installing video settings to {n} account"
+msgid_plural "Installing video settings to {n} accounts"
+msgstr[0] "正在将视频设置安装到 {n} 个帐户"
+
+#: ui/pages/configs_page.cpp
+msgid "The account is no longer in Steam's userdata."
+msgstr "该帐户已不在 Steam 的 userdata 中。"
+
+#: ui/pages/configs_page.cpp
+#: core/autoexec.cpp
+msgid "The library file is missing."
+msgstr "配置库中的文件缺失。"
+
+#: ui/pages/configs_page.cpp
+msgid "Saved configs"
+msgstr "已保存的配置"
+
+#: ui/pages/configs_page.cpp
+msgid "Import file"
+msgstr "导入文件"
+
+#: ui/pages/configs_page.cpp
+msgid "Cannot read this file"
+msgstr "无法读取此文件"
+
+#: ui/pages/configs_page.cpp
+msgid "Delete {file}"
+msgstr "删除 {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The library file is gone"
+msgstr "配置库中的文件不见了"
+
+#: ui/pages/configs_page.cpp
+msgid "The preview needs the file's text."
+msgstr "预览需要读取该文件的文本。"
+
+#: ui/pages/configs_page.cpp
+msgid "This file is empty"
+msgstr "此文件为空"
+
+#: ui/pages/configs_page.cpp
+msgid "{n} line, {size}"
+msgid_plural "{n} lines, {size}"
+msgstr[0] "{n} 行，{size}"
+
+#: ui/pages/configs_page.cpp
+msgid "Preview"
+msgstr "预览"
+
+#: ui/pages/configs_page.cpp
+msgid "Showing the first {shown} of {total}. Install copies the whole file."
+msgstr "显示前 {shown}，共 {total}。安装时会复制整个文件。"
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed"
+msgstr "安装失败"
+
+#: ui/pages/configs_page.cpp
+msgid "Game"
+msgstr "游戏"
+
+#: ui/pages/configs_page.cpp
+msgid "File name"
+msgstr "文件名"
+
+#: ui/pages/configs_page.cpp
+msgid "Not installed"
+msgstr "未安装"
+
+#: ui/pages/configs_page.cpp
+msgid "Not found in any Steam library."
+msgstr "未在任何 Steam 库中找到。"
+
+#: ui/pages/configs_page.cpp
+msgid "In the game's cfg folder"
+msgstr "位于游戏的 cfg 文件夹中"
+
+#: ui/pages/configs_page.cpp
+msgid "Use autoexec.cfg to run it at every launch, or another name and exec it from the console."
+msgstr "使用 autoexec.cfg 可在每次启动时运行，也可以使用其他名称，并在控制台中通过 exec 执行。"
+
+#: ui/pages/configs_page.cpp
+msgid "Install to {game}"
+msgstr "安装到 {game}"
+
+#: ui/pages/configs_page.cpp
+msgid "Installing. {game} is closed first if it is running, which can take a few seconds."
+msgstr "正在安装。如果 {game} 正在运行，会先将其关闭，这可能需要几秒钟。"
+
+#: ui/pages/configs_page.cpp
+msgid "The file cannot be read, so it cannot be installed."
+msgstr "无法读取该文件，因此无法安装。"
+
+#: ui/pages/configs_page.cpp
+msgid "Install {game} with Steam first, or pick another game."
+msgstr "请先通过 Steam 安装 {game}，或选择其他游戏。"
+
+#: ui/pages/configs_page.cpp
+msgid "Fix the file name to install."
+msgstr "请修正文件名后再安装。"
+
+#: ui/pages/configs_page.cpp
+msgid "{game} is closed first if it is running."
+msgstr "如果 {game} 正在运行，会先将其关闭。"
+
+#: ui/pages/configs_page.cpp
+msgid "An existing {file} is kept as a backup copy next to it."
+msgstr "现有的 {file} 会作为备份副本保留在同一位置。"
+
+#: ui/pages/configs_page.cpp
+msgid "No accounts found in Steam's userdata"
+msgstr "未在 Steam 的 userdata 中找到帐户"
+
+#: ui/pages/configs_page.cpp
+msgid "Sign in to Steam once with the account, then re-detect Steam in Settings."
+msgstr "请使用该帐户登录一次 Steam，然后在“设置”中重新检测 Steam。"
+
+#: ui/pages/configs_page.cpp
+msgid "Filter accounts"
+msgstr "筛选帐户"
+
+#: ui/pages/configs_page.cpp
+msgid "Each account starts CS2 with these video settings."
+msgstr "每个帐户启动 CS2 时都会使用这些视频设置。"
+
+#: ui/pages/configs_page.cpp
+msgid "Installed to {n} account"
+msgid_plural "Installed to {n} accounts"
+msgstr[0] "已安装到 {n} 个帐户"
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed for the account"
+msgstr "该帐户安装失败"
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed for every account"
+msgstr "所有帐户均安装失败"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was changed. The reason is listed per account below."
+msgstr "未更改任何内容。下方列出了每个帐户的失败原因。"
+
+#: ui/pages/configs_page.cpp
+msgid "Installed to {done} of {n} account"
+msgid_plural "Installed to {done} of {n} accounts"
+msgstr[0] "已安装到 {n} 个帐户中的 {done} 个"
+
+#: ui/pages/configs_page.cpp
+msgid "The failed accounts keep their old settings. The reason is listed below."
+msgstr "安装失败的帐户会保留原有设置。原因列在下方。"
+
+#: ui/pages/configs_page.cpp
+msgid "{account}: installed"
+msgstr "{account}：已安装"
+
+#: ui/pages/configs_page.cpp
+msgid "{account}: failed"
+msgstr "{account}：失败"
+
+#: ui/pages/configs_page.cpp
+msgid "Install"
+msgstr "安装"
+
+#: ui/pages/configs_page.cpp
+msgid "Install to {n} account"
+msgid_plural "Install to {n} accounts"
+msgstr[0] "安装到 {n} 个帐户"
+
+#: ui/pages/configs_page.cpp
+msgid "There is no account to install to."
+msgstr "没有可安装的帐户。"
+
+#: ui/pages/configs_page.cpp
+msgid "Tick at least one account to install to."
+msgstr "请至少勾选一个要安装的帐户。"
+
+#: ui/pages/configs_page.cpp
+msgid "Each account's current video settings are kept as a backup copy."
+msgstr "每个帐户当前的视频设置都会保留为备份副本。"
+
+#: ui/pages/configs_page.cpp
+msgid "Select a config to preview and install it"
+msgstr "选择一个配置以预览和安装"
+
+#: ui/pages/configs_page.cpp
+msgid "The list on the left holds your saved files."
+msgstr "左侧列表中是您保存的文件。"
+
+#: ui/pages/configs_page.cpp
+msgid "Delete {file}?"
+msgstr "删除 {file}？"
+
+#: ui/pages/configs_page.cpp
+msgid "Removes {file} from the library."
+msgstr "从配置库中移除 {file}。"
+
+#: ui/pages/configs_page.cpp
+msgid "Removes {file} ({size}) from the library."
+msgstr "从配置库中移除 {file}（{size}）。"
+
+#: ui/pages/configs_page.cpp
+msgid "Copies you already installed into games or accounts stay where they are."
+msgstr "已安装到游戏或帐户中的副本会保留在原处。"
+
+#: ui/pages/configs_page.cpp
+msgid "Delete"
+msgstr "删除"
+
+#: ui/pages/configs_page.cpp
+msgid "Save your config files here, then install them into a game or a Steam account."
+msgstr "将您的配置文件保存在这里，然后安装到游戏或 Steam 帐户中。"
+
+#: ui/pages/configs_page.cpp
+msgid "Autoexec"
+msgstr "Autoexec"
+
+#: ui/pages/configs_page.cpp
+msgid "CS2 video settings"
+msgstr "CS2 视频设置"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Write the root as HKCU, HKLM, HKCR or HKU. The long name never matches."
+msgstr "请将根键写为 HKCU、HKLM、HKCR 或 HKU。使用完整名称永远不会匹配。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Start with HKCU, HKLM, HKCR or HKU and a backslash."
+msgstr "请以 HKCU、HKLM、HKCR 或 HKU 加反斜杠开头。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add the key path after the root, for example HKCU\\Software\\Valve\\Steam."
+msgstr "请在根键后添加项路径，例如 HKCU\\Software\\Valve\\Steam。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "No paths are excluded."
+msgstr "未排除任何路径。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "No registry entries are excluded."
+msgstr "未排除任何注册表条目。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "A folder or file, for example C:\\Steam\\config\\mine"
+msgstr "文件夹或文件，例如 C:\\Steam\\config\\mine"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Choose a folder to exclude"
+msgstr "选择要排除的文件夹"
+
+#: ui/pages/exclusions_page.cpp
+msgid "HKCU\\Software\\Valve\\Steam\\Users\\<id> or KEY::VALUE"
+msgstr "HKCU\\Software\\Valve\\Steam\\Users\\<id> 或 KEY::VALUE"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Remove this path"
+msgstr "移除此路径"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Remove this entry"
+msgstr "移除此条目"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add path"
+msgstr "添加路径"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add entry"
+msgstr "添加条目"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Accounts not on this PC"
+msgstr "不在这台电脑上的帐户"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keep Steam Guard files"
+msgstr "保留 Steam 令牌文件"
+
+#: ui/pages/exclusions_page.cpp
+msgid "\"{name}\" is not a Steam ID: it has {n} digit, not 17."
+msgid_plural "\"{name}\" is not a Steam ID: it has {n} digits, not 17."
+msgstr[0] "“{name}”不是 Steam ID：它有 {n} 位数字，而不是 17 位。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "\"{name}\" is not a Steam ID: use digits only."
+msgstr "“{name}”不是 Steam ID：只能使用数字。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Accounts to keep"
+msgstr "要保留的帐户"
+
+#: ui/pages/exclusions_page.cpp
+msgid "A kept account keeps its sign-in entry, its files and its Steam settings through every cleanup."
+msgstr "保留的帐户在每次清理中都会保留其登录条目、文件和 Steam 设置。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Steam was found, but no account has signed in on it."
+msgstr "已找到 Steam，但还没有任何帐户在其中登录过。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "No Steam accounts were detected on this PC."
+msgstr "未在这台电脑上检测到 Steam 帐户。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "signed in last"
+msgstr "上次登录的帐户"
+
+#: ui/pages/exclusions_page.cpp
+msgid "For accounts that never signed in here."
+msgstr "适用于从未在这台电脑上登录过的帐户。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Type a Steam ID, then press Enter"
+msgstr "输入 Steam ID，然后按 Enter"
+
+#: ui/pages/exclusions_page.cpp
+msgid "A Steam ID has 17 digits and starts with 7656."
+msgstr "Steam ID 有 17 位数字，以 7656 开头。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "What is kept for these accounts"
+msgstr "会为这些帐户保留的内容"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its sign-in entry in Steam's account list (loginusers.vdf)."
+msgstr "其在 Steam 帐户列表中的登录条目 (loginusers.vdf)。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its userdata folder, with its Steam settings and game configs."
+msgstr "其 userdata 文件夹，包含其 Steam 设置和游戏配置。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its Steam registry entries (HKCU\\Software\\Valve\\Steam\\Users)."
+msgstr "其 Steam 注册表条目 (HKCU\\Software\\Valve\\Steam\\Users)。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its controller configs."
+msgstr "其控制器配置。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Automatic sign-in (AutoLoginUser, RememberPassword, LastGameNameUsed), when it points at a kept account."
+msgstr "自动登录设置（AutoLoginUser、RememberPassword、LastGameNameUsed），前提是它指向保留的帐户。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "The Remote Play and recent players files (remoteclients.vdf, coplay), whenever any account is kept: they cannot be split per account."
+msgstr "远程畅玩和最近玩家的文件（remoteclients.vdf、coplay），只要保留了任一帐户就会保留：它们无法按帐户拆分。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Steam Guard files"
+msgstr "Steam 令牌文件"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Older Steam installs keep Steam Guard files (ssfn) that spare this PC the Steam Guard code. They are kept all together or not at all."
+msgstr "较早安装的 Steam 会保留 Steam 令牌文件 (ssfn)，使这台电脑无需输入 Steam 令牌验证码。这些文件只能全部保留或全部不保留。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Paths"
+msgstr "路径"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Files and folders a cleanup never removes. A folder keeps everything inside it. Upper and lower case do not matter."
+msgstr "清理永远不会删除的文件和文件夹。排除文件夹时，其中的所有内容都会保留。不区分大小写。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Registry keys and values a cleanup never removes. Write an entry in one of these forms:"
+msgstr "清理永远不会删除的注册表项和注册表值。请使用以下形式之一填写条目："
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keeps the key and everything below it."
+msgstr "保留该项及其下的所有内容。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keeps one value of that key."
+msgstr "保留该项中的一个值。"
+
+#: ui/pages/exclusions_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "{n} account"
+msgid_plural "{n} accounts"
+msgstr[0] "{n} 个帐户"
+
+#: ui/pages/exclusions_page.cpp
+msgid "{n} path"
+msgid_plural "{n} paths"
+msgstr[0] "{n} 个路径"
+
+#: ui/pages/exclusions_page.cpp
+msgid "{n} registry entry"
+msgid_plural "{n} registry entries"
+msgstr[0] "{n} 个注册表条目"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Every cleanup leaves these alone. Nothing is kept yet."
+msgstr "任何清理都不会触碰这些内容。目前尚未保留任何内容。"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Every cleanup leaves these alone. Kept now: {list}."
+msgstr "任何清理都不会触碰这些内容。目前保留：{list}。"
+
+#: ui/pages/settings_page.cpp
+msgid "Automation"
+msgstr "自动化"
+
+#: ui/pages/settings_page.cpp
+msgid "Updates"
+msgstr "更新"
+
+#: ui/pages/settings_page.cpp
+msgid "Steam"
+msgstr "Steam"
+
+#: ui/pages/settings_page.cpp
+msgid "Storage"
+msgstr "存储位置"
+
+#: ui/pages/settings_page.cpp
+msgid "System follows the Windows app mode."
+msgstr "“跟随系统”会采用 Windows 的应用模式。"
+
+#: ui/pages/settings_page.cpp
+msgid "Accent color"
+msgstr "主题色"
+
+#: ui/pages/settings_page.cpp
+msgid "Marks the selection, the main action and keyboard focus."
+msgstr "用于标示所选内容、主要操作和键盘焦点。"
+
+#: ui/pages/settings_page.cpp
+msgid "Interface scale"
+msgstr "界面缩放"
+
+#: ui/pages/settings_page.cpp
+msgid "Size of text and controls."
+msgstr "文字和控件的大小。"
+
+#: ui/pages/settings_page.cpp
+msgid "Increase contrast"
+msgstr "增强对比度"
+
+#: ui/pages/settings_page.cpp
+msgid "Makes dividers and control outlines easier to see."
+msgstr "让分隔线和控件轮廓更容易看清。"
+
+#: ui/pages/settings_page.cpp
+msgid "App language"
+msgstr "应用语言"
+
+#: ui/pages/settings_page.cpp
+msgid "Update translations"
+msgstr "更新翻译"
+
+#: ui/pages/settings_page.cpp
+msgid "Fetches corrected texts from GitHub at launch and when you change the language. No account data is sent."
+msgstr "在启动和更改语言时从 GitHub 获取更正后的文本。不会发送任何帐户数据。"
+
+#: ui/pages/settings_page.cpp
+msgid "The translations are AI generated and can contain mistakes. Fix a text for yourself and send it to the project."
+msgstr "翻译由 AI 生成，可能包含错误。您可以自行修正文本，并将其发送给项目。"
+
+#: ui/pages/settings_page.cpp
+msgid "Back up before cleaning"
+msgstr "清理前备份"
+
+#: ui/pages/settings_page.cpp
+msgid "The Cleanup page starts with its backup switch on, so a cleanup can be undone."
+msgstr "“清理”页面的备份开关默认开启，因此可以撤销清理。"
+
+#: ui/pages/settings_page.cpp
+msgid "Confirm before a Full Wipe"
+msgstr "“完全清除”前确认"
+
+#: ui/pages/settings_page.cpp
+msgid "Asks first, because a Full Wipe deletes the saved data of every account that is not kept."
+msgstr "会先询问您，因为“完全清除”会删除所有未保留帐户的已保存数据。"
+
+#: ui/pages/settings_page.cpp
+msgid "Backups to keep"
+msgstr "要保留的备份数"
+
+#: ui/pages/settings_page.cpp
+msgid "When a cleanup makes a new backup, the oldest backups beyond this number are deleted."
+msgstr "清理创建新备份时，会删除超出此数量的最旧备份。"
+
+#: ui/pages/settings_page.cpp
+msgid "Run Quick Clean when I sign in"
+msgstr "登录时运行“快速清理”"
+
+#: ui/pages/settings_page.cpp
+msgid "Each time you sign in to Windows, Quick Clean runs without opening a window and makes a backup first. Uses a Windows Task Scheduler task."
+msgstr "每次登录 Windows 时，“快速清理”都会在不打开窗口的情况下运行，并先创建备份。使用 Windows 任务计划程序中的任务。"
+
+#: ui/pages/settings_page.cpp
+msgid "Check for updates at startup"
+msgstr "启动时检查更新"
+
+#: ui/pages/settings_page.cpp
+msgid "Tells you when a newer version is out. Sends one request to GitHub when the app starts, nothing else."
+msgstr "有新版本时通知您。应用启动时只向 GitHub 发送一个请求，除此之外不发送任何内容。"
+
+#: ui/pages/settings_page.cpp
+msgid "Installed version"
+msgstr "已安装的版本"
+
+#: ui/pages/settings_page.cpp
+msgid "Compared with the latest release on GitHub."
+msgstr "与 GitHub 上的最新版本进行比较。"
+
+#: ui/pages/settings_page.cpp
+msgid "Skipped version"
+msgstr "已跳过的版本"
+
+#: ui/pages/settings_page.cpp
+msgid "The update notice stays hidden for this release."
+msgstr "此版本的更新通知会保持隐藏。"
+
+#: ui/pages/settings_page.cpp
+msgid "Status"
+msgstr "状态"
+
+#: ui/pages/settings_page.cpp
+msgid "Re-detect after you move Steam or add a library folder."
+msgstr "移动 Steam 或添加库文件夹后，请重新检测。"
+
+#: ui/pages/settings_page.cpp
+msgid "Install folder"
+msgstr "安装文件夹"
+
+#: ui/pages/settings_page.cpp
+msgid "Account data folder"
+msgstr "帐户数据文件夹"
+
+#: ui/pages/settings_page.cpp
+msgid "Library folders"
+msgstr "库文件夹"
+
+#: ui/pages/settings_page.cpp
+msgid "Portable mode"
+msgstr "便携模式"
+
+#: ui/pages/settings_page.cpp
+msgid "Keeps settings and backups next to the app. To turn it on, put a file named portable.flag next to the exe and restart."
+msgstr "将设置和备份保存在应用旁边。要开启此模式，请在 exe 旁边放置一个名为 portable.flag 的文件，然后重新启动。"
+
+#: ui/pages/settings_page.cpp
+msgid "Settings folder"
+msgstr "设置文件夹"
+
+#: ui/pages/settings_page.cpp
+msgid "Your settings, exclusions and window layout."
+msgstr "您的设置、排除项和窗口布局。"
+
+#: ui/pages/settings_page.cpp
+msgid "Data folder"
+msgstr "数据文件夹"
+
+#: ui/pages/settings_page.cpp
+msgid "Backups and saved configs."
+msgstr "备份和已保存的配置。"
+
+#: ui/pages/settings_page.cpp
+msgid "Log folder"
+msgstr "日志文件夹"
+
+#: ui/pages/settings_page.cpp
+msgid "Version"
+msgstr "版本"
+
+#: ui/pages/settings_page.cpp
+msgid "Source code"
+msgstr "源代码"
+
+#: ui/pages/settings_page.cpp
+msgid "Releases"
+msgstr "发布版本"
+
+#: ui/pages/settings_page.cpp
+msgid "Purple"
+msgstr "紫色"
+
+#: ui/pages/settings_page.cpp
+msgid "Pink"
+msgstr "粉色"
+
+#: ui/pages/settings_page.cpp
+msgid "Orange"
+msgstr "橙色"
+
+#: ui/pages/settings_page.cpp
+msgid "Yellow"
+msgstr "黄色"
+
+#: ui/pages/settings_page.cpp
+msgid "Graphite"
+msgstr "石墨色"
+
+#: ui/pages/settings_page.cpp
+msgid "Default blue"
+msgstr "默认蓝色"
+
+#: ui/pages/settings_page.cpp
+msgid "Find a text"
+msgstr "查找文本"
+
+#: ui/pages/settings_page.cpp
+msgid "Keeps every backup"
+msgstr "保留所有备份"
+
+#: ui/pages/settings_page.cpp
+msgid "0 keeps every backup"
+msgstr "0 表示保留所有备份"
+
+#: ui/pages/settings_page.cpp
+msgid "Reading the Task Scheduler"
+msgstr "正在读取任务计划程序"
+
+#: ui/pages/settings_page.cpp
+msgid "Adding the sign-in task"
+msgstr "正在添加登录任务"
+
+#: ui/pages/settings_page.cpp
+msgid "Quick Clean now runs when you sign in"
+msgstr "现在，“快速清理”会在您登录时运行"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not add the sign-in task"
+msgstr "无法添加登录任务"
+
+#: ui/pages/settings_page.cpp
+msgid "Task Scheduler refused the change. The switch is off."
+msgstr "任务计划程序拒绝了更改。开关已关闭。"
+
+#: ui/pages/settings_page.cpp
+msgid "Removing the sign-in task"
+msgstr "正在移除登录任务"
+
+#: ui/pages/settings_page.cpp
+msgid "The sign-in task was removed"
+msgstr "登录任务已移除"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not remove the sign-in task"
+msgstr "无法移除登录任务"
+
+#: ui/pages/settings_page.cpp
+msgid "Task Scheduler refused the change. The task is still there."
+msgstr "任务计划程序拒绝了更改。该任务仍然存在。"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not read the Task Scheduler state."
+msgstr "无法读取任务计划程序的状态。"
+
+#: ui/pages/settings_page.cpp
+msgid "Read it again"
+msgstr "重新读取"
+
+#: ui/pages/settings_page.cpp
+msgid "Next run: {time}"
+msgstr "下次运行：{time}"
+
+#: ui/pages/settings_page.cpp
+#: app/app_state.cpp
+msgid "Checking for updates"
+msgstr "正在检查更新"
+
+#: ui/pages/settings_page.cpp
+msgid "This is the latest release."
+msgstr "这是最新版本。"
+
+#: ui/pages/settings_page.cpp
+msgid "Version {version} is available on GitHub."
+msgstr "GitHub 上有版本 {version} 可用。"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not reach GitHub. Check the connection and try again."
+msgstr "无法连接到 GitHub。请检查网络连接，然后重试。"
+
+#: ui/pages/settings_page.cpp
+msgid "Asking GitHub for the latest release."
+msgstr "正在向 GitHub 查询最新版本。"
+
+#: ui/pages/settings_page.cpp
+msgid "Check now"
+msgstr "立即检查"
+
+#: ui/pages/settings_page.cpp
+msgid "Stop skipping"
+msgstr "停止跳过"
+
+#: ui/pages/settings_page.cpp
+msgid "{accounts} and {folders} found."
+msgstr "找到 {accounts}和 {folders}。"
+
+#: ui/pages/settings_page.cpp
+msgid "{n} library folder"
+msgid_plural "{n} library folders"
+msgstr[0] "{n} 个库文件夹"
+
+#: ui/pages/settings_page.cpp
+msgid "Install Steam or start it once, then re-detect."
+msgstr "请安装 Steam 或启动一次 Steam，然后重新检测。"
+
+#: ui/pages/settings_page.cpp
+msgid "Found"
+msgstr "已找到"
+
+#: ui/pages/settings_page.cpp
+msgid "Steam Tracer Cleaner looks for Steam in the registry and in Steam's default install folder. Until it is found, Cleanup, Audit and Configs have nothing to work on."
+msgstr "Steam Tracer Cleaner 会在注册表和 Steam 的默认安装文件夹中查找 Steam。在找到 Steam 之前，“清理”、“检查”和“配置”没有可处理的内容。"
+
+#: ui/pages/settings_page.cpp
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "{n} 个文件夹"
+
+#: ui/pages/settings_page.cpp
+msgid "No library folders were found."
+msgstr "未找到库文件夹。"
+
+#: ui/pages/settings_page.cpp
+msgid "{n} account signed in on this PC"
+msgid_plural "{n} accounts signed in on this PC"
+msgstr[0] "{n} 个帐户在这台电脑上登录过"
+
+#: ui/pages/settings_page.cpp
+msgid "Choose accounts to keep"
+msgstr "选择要保留的帐户"
+
+#: ui/pages/settings_page.cpp
+msgid "On"
+msgstr "开"
+
+#: ui/pages/settings_page.cpp
+msgid "Off"
+msgstr "关"
+
+#: ui/pages/settings_page.cpp
+msgid "Repository on GitHub"
+msgstr "GitHub 上的仓库"
+
+#: ui/pages/settings_page.cpp
+msgid "Releases and downloads"
+msgstr "发布版本和下载"
+
+#: ui/pages/settings_page.cpp
+msgid "Changes are saved as you make them."
+msgstr "更改会即时保存。"
+
+#: ui/pages/settings_page.cpp
+msgid "Search settings"
+msgstr "搜索设置"
+
+#: ui/pages/settings_page.cpp
+msgid "No setting name or description contains \"{query}\"."
+msgstr "没有名称或说明包含“{query}”的设置。"
+
+#: ui/pages/settings_page.cpp
+msgid "No matching settings"
+msgstr "没有匹配的设置"
+
+#: ui/pages/settings_widgets.cpp
+msgid "This folder does not exist yet"
+msgstr "此文件夹尚不存在"
+
+#: app/translations.cpp
+msgid "Updating the translations"
+msgstr "正在更新翻译"
+
+#. message
+#: core/autoexec.cpp
+msgid "The existing file could not be backed up: {error}"
+msgstr "无法备份现有文件：{error}"
+
+#. message
+#: core/autoexec.cpp
+msgid "The file could not be copied: {error}"
+msgstr "无法复制该文件：{error}"
+
+#: core/autoexec.cpp
+msgid "This game is not supported."
+msgstr "不支持此游戏。"
+
+#. message
+#: core/autoexec.cpp
+msgid "No installed copy of {game} was found in any Steam library."
+msgstr "未在任何 Steam 库中找到已安装的 {game}。"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the file {path}"
+msgstr "无法删除文件 {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the folder {path}"
+msgstr "无法删除文件夹 {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Not a valid registry path: {path}"
+msgstr "注册表路径无效：{path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the registry value {path}"
+msgstr "无法删除注册表值 {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the registry key {path}"
+msgstr "无法删除注册表项 {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not clear the registry value {path}"
+msgstr "无法清空注册表值 {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not set the registry value {path}"
+msgstr "无法设置注册表值 {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not read the Steam settings file {path}"
+msgstr "无法读取 Steam 设置文件 {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "The Steam settings file has unexpected content: {path}"
+msgstr "Steam 设置文件包含意外的内容：{path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not save the Steam settings file {path}"
+msgstr "无法保存 Steam 设置文件 {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not open the browser cookies in {path}"
+msgstr "无法打开 {path} 中的浏览器 Cookie"
+
+#: core/cleaner.cpp
+msgid "This kind of item is not supported"
+msgstr "不支持此类项目"
+
+#: core/profile.cpp
+msgid "Quick Clean"
+msgstr "快速清理"
+
+#: core/profile.cpp
+msgid "Caches, logs and crash reports. Steam rebuilds all of it."
+msgstr "缓存、日志和崩溃报告。Steam 会全部重建。"
+
+#: core/profile.cpp
+msgid "Account Reset"
+msgstr "帐户重置"
+
+#: core/profile.cpp
+msgid "Quick Clean, plus saved sign-ins and Steam's cookies in your browsers. Excluded accounts stay signed in."
+msgstr "“快速清理”，外加已保存的登录信息和浏览器中的 Steam Cookie。已排除的帐户会保持登录状态。"
+
+#: core/profile.cpp
+msgid "Full Wipe"
+msgstr "完全清除"
+
+#: core/profile.cpp
+msgid "Account Reset, plus game saves, screenshots and controller layouts. Excluded accounts are kept."
+msgstr "“帐户重置”，外加游戏存档、截图和控制器布局。已排除的帐户会被保留。"
+
+#: core/profile.cpp
+msgid "Game Reset"
+msgstr "游戏重置"
+
+#: core/profile.cpp
+msgid "Saves and settings of the games you choose. Other games and excluded accounts are left alone."
+msgstr "您所选游戏的存档和设置。不会触碰其他游戏和已排除的帐户。"
+
+#: core/targets.cpp
+msgid "Steam crash reports"
+msgstr "Steam 崩溃报告"
+
+#: core/targets.cpp
+msgid "Files Steam writes when it crashes. Nothing you use is lost. The dumps folder and .dmp files in the Steam folder."
+msgstr "Steam 崩溃时写入的文件。您使用的任何内容都不会丢失。Steam 文件夹中的 dumps 文件夹和 .dmp 文件。"
+
+#: core/targets.cpp
+msgid "Steam logs"
+msgstr "Steam 日志"
+
+#: core/targets.cpp
+msgid "Records of what Steam did. Steam starts new ones. The logs folder, overlay logs and .last files in the Steam folder."
+msgstr "Steam 的运行记录。Steam 会开始写入新的记录。Steam 文件夹中的 logs 文件夹、叠加界面日志和 .last 文件。"
+
+#: core/targets.cpp
+msgid "Store and library data"
+msgstr "商店和库数据"
+
+#: core/targets.cpp
+msgid "Steam downloads it again, so the library looks bare for a moment after the next start. appcache: httpcache, librarycache, appinfo.vdf, packageinfo.vdf."
+msgstr "Steam 会重新下载这些数据，因此下次启动后，库会暂时显得空荡。appcache：httpcache、librarycache、appinfo.vdf、packageinfo.vdf。"
+
+#: core/targets.cpp
+msgid "Download manifests"
+msgstr "下载清单"
+
+#: core/targets.cpp
+msgid "Lists of downloaded game files, which also show which games this PC had. Steam gets them again when it updates a game. The depotcache folder of each library."
+msgstr "已下载游戏文件的列表，也会显示这台电脑上有过哪些游戏。Steam 更新游戏时会重新获取。每个库的 depotcache 文件夹。"
+
+#: core/targets.cpp
+msgid "Shader cache"
+msgstr "着色器缓存"
+
+#: core/targets.cpp
+msgid "Graphics data games prepare on their first start. Games build it again, so that first start can stutter. steamapps\\shadercache in each library."
+msgstr "游戏首次启动时准备的图形数据。游戏会重新生成，因此清理后的首次启动可能会卡顿。每个库中的 steamapps\\shadercache。"
+
+#: core/targets.cpp
+msgid "Unfinished Workshop downloads"
+msgstr "未完成的创意工坊下载"
+
+#: core/targets.cpp
+msgid "Workshop items that were still downloading. Steam downloads them again. steamapps\\workshop\\temp and downloads in each library."
+msgstr "尚在下载的创意工坊物品。Steam 会重新下载。每个库中的 steamapps\\workshop\\temp 和 downloads。"
+
+#: core/targets.cpp
+msgid "Steam web cache"
+msgstr "Steam 网页缓存"
+
+#: core/targets.cpp
+msgid "Pages, cookies and sessions saved by Steam's built-in browser. Steam builds it again. htmlcache, GPUCache, Code Cache and Local State under %LOCALAPPDATA%\\Steam."
+msgstr "Steam 内置浏览器保存的页面、Cookie 和会话。Steam 会重新生成。%LOCALAPPDATA%\\Steam 下的 htmlcache、GPUCache、Code Cache 和 Local State。"
+
+#: core/targets.cpp
+msgid "Remembered accounts"
+msgstr "已记住的帐户"
+
+#: core/targets.cpp
+msgid "The accounts on Steam's sign-in screen. They no longer show there; excluded accounts stay. config\\loginusers.vdf."
+msgstr "Steam 登录界面上的帐户。它们将不再显示在那里，已排除的帐户会保留。config\\loginusers.vdf。"
+
+#: core/targets.cpp
+msgid "Old Steam Guard files"
+msgstr "旧的 Steam 令牌文件"
+
+#: core/targets.cpp
+msgid "Files older Steam versions used to skip the Steam Guard code. Current Steam no longer makes them. ssfn files in the Steam folder."
+msgstr "旧版 Steam 用来跳过 Steam 令牌验证码的文件。当前版本的 Steam 不再创建它们。Steam 文件夹中的 ssfn 文件。"
+
+#: core/targets.cpp
+msgid "Sign-in registry values"
+msgstr "登录相关的注册表值"
+
+#: core/targets.cpp
+msgid "Which account Steam signs in to on its own, so Steam asks you to sign in again. With an excluded account, Steam signs in to that one instead. AutoLoginUser, RememberPassword, LastGameNameUsed and PseudoUUID under HKCU\\Software\\Valve\\Steam."
+msgstr "Steam 自动登录的帐户，删除后 Steam 会要求您重新登录。如果有已排除的帐户，Steam 会改为登录该帐户。HKCU\\Software\\Valve\\Steam 下的 AutoLoginUser、RememberPassword、LastGameNameUsed 和 PseudoUUID。"
+
+#: core/targets.cpp
+msgid "Per-account registry keys"
+msgstr "各帐户的注册表项"
+
+#: core/targets.cpp
+msgid "Settings older Steam versions kept for each account. Excluded accounts are skipped. HKCU\\Software\\Valve\\Steam\\Users."
+msgstr "旧版 Steam 为每个帐户保存的设置。会跳过已排除的帐户。HKCU\\Software\\Valve\\Steam\\Users。"
+
+#: core/targets.cpp
+msgid "Running Steam notes"
+msgstr "Steam 运行信息"
+
+#: core/targets.cpp
+msgid "Registry notes about the running Steam process. Steam writes them again when it starts. HKCU\\Software\\Valve\\Steam\\ActiveProcess."
+msgstr "注册表中有关正在运行的 Steam 进程的信息。Steam 启动时会重新写入。HKCU\\Software\\Valve\\Steam\\ActiveProcess。"
+
+#: core/targets.cpp
+msgid "Streaming devices and co-play"
+msgstr "流式传输设备和最近玩家"
+
+#: core/targets.cpp
+msgid "Devices Steam paired for streaming and the co-play files of recent sessions. Skipped while any account is excluded. config\\remoteclients.vdf and coplay files."
+msgstr "Steam 为流式传输配对的设备，以及近期游戏会话的 coplay 文件。只要有任一帐户被排除，就会跳过。config\\remoteclients.vdf 和 coplay 文件。"
+
+#: core/targets.cpp
+msgid "Profile pictures"
+msgstr "个人资料头像"
+
+#: core/targets.cpp
+msgid "Avatars Steam saved for you and your friends. Steam downloads them again; those of excluded accounts stay. config\\avatarcache."
+msgstr "Steam 为您和好友保存的头像。Steam 会重新下载；已排除帐户的头像会保留。config\\avatarcache。"
+
+#: core/targets.cpp
+msgid "Game saves and settings"
+msgstr "游戏存档和设置"
+
+#: core/targets.cpp
+msgid "Each account's local saves, game settings and Steam settings. Only saves kept in Steam Cloud can come back. Excluded accounts are kept. userdata\\<id>."
+msgstr "每个帐户的本地存档、游戏设置和 Steam 设置。只有保存在 Steam 云中的存档可以恢复。已排除的帐户会被保留。userdata\\<id>。"
+
+#: core/targets.cpp
+msgid "Steam Input layouts"
+msgstr "Steam 输入布局"
+
+#: core/targets.cpp
+msgid "Your controller button layouts. Layouts without a Steam Cloud copy are lost. userdata\\<id>\\config\\controller_configs and Steam Controller Configs."
+msgstr "您的控制器按键布局。没有 Steam 云副本的布局将会丢失。userdata\\<id>\\config\\controller_configs 和 Steam Controller Configs。"
+
+#: core/targets.cpp
+msgid "Steam cookies in your browsers"
+msgstr "浏览器中的 Steam Cookie"
+
+#: core/targets.cpp
+msgid "Signs you out of the Steam store and community websites in Chrome, Edge, Brave, Vivaldi and Firefox. Close those browsers first."
+msgstr "让您在 Chrome、Edge、Brave、Vivaldi 和 Firefox 中退出登录 Steam 商店和社区网站。请先关闭这些浏览器。"
+
+#: core/targets.cpp
+msgid "Game crash reports"
+msgstr "游戏崩溃报告"
+
+#: core/targets.cpp
+msgid "Crash files of Steam, SteamVR and Valve games such as Counter-Strike 2 and Dota 2. Nothing you use is lost. %LOCALAPPDATA%\\CrashDumps."
+msgstr "Steam、SteamVR 以及 Counter-Strike 2 和 Dota 2 等 Valve 游戏的崩溃文件。您使用的任何内容都不会丢失。%LOCALAPPDATA%\\CrashDumps。"
+
+#: core/targets.cpp
+msgid "Saved sign-in tokens"
+msgstr "已保存的登录 Token"
+
+#: core/targets.cpp
+msgid "Keep accounts signed in, so Steam asks for the password again. With an excluded account only the others' entries go; otherwise Steam makes the file anew. config\\config.vdf."
+msgstr "用于让帐户保持登录状态，删除后 Steam 会重新要求输入密码。如果有已排除的帐户，则只删除其他帐户的条目；否则 Steam 会重新创建该文件。config\\config.vdf。"
+
+#: core/targets.cpp
+msgid "Game stats cache"
+msgstr "游戏统计缓存"
+
+#: core/targets.cpp
+msgid "Achievement and stats data saved for each game. Steam downloads it again. appcache\\stats."
+msgstr "为每个游戏保存的成就和统计数据。Steam 会重新下载。appcache\\stats。"
+
+#: core/targets.cpp
+msgid "Big Picture web cache"
+msgstr "大屏幕模式网页缓存"
+
+#: core/targets.cpp
+msgid "Web cache of Big Picture mode. Steam builds it again. tenfoot\\config\\httpcache."
+msgstr "大屏幕模式的网页缓存。Steam 会重新生成。tenfoot\\config\\httpcache。"
+
+#: core/targets.cpp
+msgid "Overlay web cache"
+msgstr "叠加界面网页缓存"
+
+#: core/targets.cpp
+msgid "Web cache of the browser in the in-game overlay. Steam builds it again. config\\overlayhtmlcache."
+msgstr "游戏内叠加界面中浏览器的网页缓存。Steam 会重新生成。config\\overlayhtmlcache。"
+
+#: core/targets.cpp
+msgid "Unfinished game downloads"
+msgstr "未完成的游戏下载"
+
+#: core/targets.cpp
+msgid "Parts of installs and updates that did not finish. Steam downloads them again from the start. steamapps\\downloading in each library."
+msgstr "未完成的安装和更新的部分文件。Steam 会从头重新下载。每个库中的 steamapps\\downloading。"
+
+#: core/targets.cpp
+msgid "Per-game registry entries"
+msgstr "各游戏的注册表条目"
+
+#: core/targets.cpp
+msgid "What Steam noted for each game, such as language and install state. Steam adds entries again as needed. HKCU\\Software\\Valve\\Steam\\Apps."
+msgstr "Steam 为每个游戏记录的信息，例如语言和安装状态。Steam 会根据需要重新添加条目。HKCU\\Software\\Valve\\Steam\\Apps。"
+
+#: core/targets.cpp
+msgid "steam:// link handler"
+msgstr "steam:// 链接处理程序"
+
+#: core/targets.cpp
+msgid "Lets links on websites open Steam. Steam registers it again when it starts. HKCR\\steam and HKCU\\Software\\Classes\\steam."
+msgstr "让网站上的链接可以打开 Steam。Steam 启动时会重新注册。HKCR\\steam 和 HKCU\\Software\\Classes\\steam。"
+
+#: core/targets.cpp
+msgid "Non-Steam games in your library"
+msgstr "库中的非 Steam 游戏"
+
+#: core/targets.cpp
+msgid "Programs you added to your Steam library yourself. They leave the library; excluded accounts are skipped. userdata\\<id>\\config\\shortcuts.vdf."
+msgstr "您自行添加到 Steam 库的程序。它们会从库中消失；会跳过已排除的帐户。userdata\\<id>\\config\\shortcuts.vdf。"
+
+#: core/targets.cpp
+msgid "Screenshots"
+msgstr "截图"
+
+#: core/targets.cpp
+msgid "Screenshots taken with Steam, for each account. They are deleted from this PC. userdata\\<id>\\760\\remote."
+msgstr "每个帐户使用 Steam 拍摄的截图。它们会从这台电脑上删除。userdata\\<id>\\760\\remote。"
+
+#: core/targets.cpp
+msgid "Inventory message cache"
+msgstr "库存消息缓存"
+
+#: core/targets.cpp
+msgid "Inventory notifications saved for each account. Steam gets them again. userdata\\<id>\\inventorymsgcache."
+msgstr "为每个帐户保存的库存通知。Steam 会重新获取。userdata\\<id>\\inventorymsgcache。"
+
+#: core/targets.cpp
+msgid "Account library images"
+msgstr "帐户的库图片"
+
+#: core/targets.cpp
+msgid "Library artwork and details saved for each account. Steam downloads them again. userdata\\<id>\\config\\librarycache."
+msgstr "为每个帐户保存的库封面图和详细信息。Steam 会重新下载。userdata\\<id>\\config\\librarycache。"
+
+#: core/targets.cpp
+msgid "Collections and hidden games"
+msgstr "收藏和隐藏的游戏"
+
+#: core/targets.cpp
+msgid "Your library collections, hidden games and tags, for each account. They come back only from a Steam Cloud copy. userdata\\<id>\\7\\remote\\sharedconfig.vdf."
+msgstr "每个帐户的库收藏、隐藏的游戏和标签。只能通过 Steam 云副本恢复。userdata\\<id>\\7\\remote\\sharedconfig.vdf。"
+
+#: core/targets.cpp
+msgid "Installed game records"
+msgstr "已安装游戏的记录"
+
+#: core/targets.cpp
+msgid "The files that tell Steam a game is installed. Steam shows those games as not installed until you add them back. steamapps\\appmanifest_*.acf in each library."
+msgstr "告知 Steam 游戏已安装的文件。在您重新添加之前，Steam 会将这些游戏显示为未安装。每个库中的 steamapps\\appmanifest_*.acf。"
+
+#: core/targets.cpp
+msgid "Saved sign-in tokens (this PC)"
+msgstr "已保存的登录 Token（这台电脑）"
+
+#: core/targets.cpp
+msgid "PC-wide tokens that keep accounts signed in, so Steam asks for the password again. With an excluded account only the others' entries go. %LOCALAPPDATA%\\Steam\\local.vdf."
+msgstr "适用于整台电脑的 Token，用于让帐户保持登录状态，删除后 Steam 会重新要求输入密码。如果有已排除的帐户，则只删除其他帐户的条目。%LOCALAPPDATA%\\Steam\\local.vdf。"
+
+#: core/targets.cpp
+msgid "Game recording data"
+msgstr "游戏录制数据"
+
+#: core/targets.cpp
+msgid "Steam Game Recording data for each account; excluded accounts are skipped. userdata\\<id>\\gamerecordings."
+msgstr "每个帐户的 Steam 游戏录制数据；会跳过已排除的帐户。userdata\\<id>\\gamerecordings。"
+
+#: core/targets.cpp
+msgid "Workshop message cache"
+msgstr "创意工坊消息缓存"
+
+#: core/targets.cpp
+msgid "Workshop notifications saved for each account. Steam gets them again. userdata\\<id>\\ugcmsgcache."
+msgstr "为每个帐户保存的创意工坊通知。Steam 会重新获取。userdata\\<id>\\ugcmsgcache。"

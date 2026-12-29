@@ -10,12 +10,13 @@
 
 #include <algorithm>
 #include <array>
-#include <cstdio>
+#include <iterator>
 #include <string>
 #include <vector>
 
 #include "app/app_state.hpp"
 #include "core/dry_run.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/targets.hpp"
 #include "ui/common.hpp"
 #include "ui/pages/cleanup_state.hpp"
@@ -35,49 +36,51 @@ constexpr std::array<TargetCategory, kCategoryCount> kCategoryOrder{
     TargetCategory::GameData,
 };
 
-// The share column: the size over a thin proportional bar.
+// The share column: the size over a thin proportional bar. At least this wide, see share_width().
 constexpr float kShareUnits = 96.0F;
 constexpr float kBarUnits = 4.0F;
 
 const char* category_name(TargetCategory category) {
     switch (category) {
-        case TargetCategory::Cache: return "Caches";
-        case TargetCategory::Log: return "Logs";
-        case TargetCategory::CrashDump: return "Crash reports";
-        case TargetCategory::BrowserResidue: return "Web data and cookies";
-        case TargetCategory::AccountResidue: return "Sign-in and account data";
-        case TargetCategory::ControllerResidue: return "Controller layouts";
-        case TargetCategory::GameData: return "Saves and personal files";
-        case TargetCategory::Hwid: return "Hardware identifiers";
+        case TargetCategory::Cache: return tr("Caches");
+        case TargetCategory::Log: return tr("Logs");
+        case TargetCategory::CrashDump: return tr("Crash reports");
+        case TargetCategory::BrowserResidue: return tr("Web data and cookies");
+        case TargetCategory::AccountResidue: return tr("Sign-in and account data");
+        case TargetCategory::ControllerResidue: return tr("Controller layouts");
+        case TargetCategory::GameData: return tr("Saves and personal files");
+        case TargetCategory::Hwid: return "";  // not on this page
     }
     return "";
 }
 
 const char* category_explanation(TargetCategory category) {
     switch (category) {
-        case TargetCategory::Cache: return "Temporary files Steam downloads or rebuilds when it needs them.";
-        case TargetCategory::Log: return "Records of what Steam did. Steam writes new ones.";
-        case TargetCategory::CrashDump: return "Files left behind when Steam or a game crashed. Nothing you use is lost.";
+        case TargetCategory::Cache: return tr("Temporary files Steam downloads or rebuilds when it needs them.");
+        case TargetCategory::Log: return tr("Records of what Steam did. Steam writes new ones.");
+        case TargetCategory::CrashDump: return tr("Files left behind when Steam or a game crashed. Nothing you use is lost.");
         case TargetCategory::BrowserResidue:
-            return "Caches of Steam's built-in browser, which Steam rebuilds, and Steam cookies in your browsers.";
+            return tr("Caches of Steam's built-in browser, which Steam rebuilds, and Steam cookies in your browsers.");
         case TargetCategory::AccountResidue:
-            return "Remembered accounts, sign-in tokens and account settings. Removing them signs accounts out.";
+            return tr("Remembered accounts, sign-in tokens and account settings. Removing them signs accounts out.");
         case TargetCategory::ControllerResidue:
-            return "Your Steam Input layouts. Steam does not rebuild them; only Steam Cloud copies come back.";
+            return tr("Your Steam Input layouts. Steam does not rebuild them; only Steam Cloud copies come back.");
         case TargetCategory::GameData:
-            return "Local saves, screenshots and install records. Steam does not rebuild them.";
+            return tr("Local saves, screenshots and install records. Steam does not rebuild them.");
         case TargetCategory::Hwid: return "";
     }
     return "";
 }
 
-// Case-insensitive substring match on the target's name and description.
-bool target_matches(const std::string& query_lower, const std::string& name, const std::string& description) {
+// Case-insensitive substring match on the target's name and description, as shown and in English.
+bool target_matches(const std::string& query_lower, const stc::core::Target& target) {
     if (query_lower.empty()) {
         return true;
     }
-    return lower(name).find(query_lower) != std::string::npos ||
-           lower(description).find(query_lower) != std::string::npos;
+    const char* const texts[] = {tr(target.display_name), tr(target.description), target.display_name,
+                                 target.description};
+    return std::any_of(std::begin(texts), std::end(texts),
+                       [&](const char* text) { return stc::ui::to_lower(text).find(query_lower) != std::string::npos; });
 }
 
 // What a ticked target or category contributes to the current plan, as short text.
@@ -88,7 +91,16 @@ std::string share_text(std::uint64_t bytes, int steps, int ticked) {
     if (steps > 0) {
         return items_text(static_cast<std::uint64_t>(steps));
     }
-    return ticked > 0 ? "Nothing found" : "";
+    return ticked > 0 ? tr("Nothing found") : "";
+}
+
+// The width of the share column in pixels: every row has the same one, and the longest text it can
+// hold in the shown language fits.
+float share_width(const AppState& state) {
+    const std::uint64_t steps = state.last_plan ? state.last_plan->steps.size() : 0;
+    const float nothing = facet::MeasureText(facet::TextStyle::Body, tr("Nothing found")).x;
+    const float items = facet::MeasureText(facet::TextStyle::Body, items_text(steps).c_str()).x;
+    return std::max(facet::Px(kShareUnits), std::ceil(std::max(nothing, items)));
 }
 
 // How far a category row reaches past the card content on each side, so its hover fill and
@@ -109,8 +121,8 @@ void focus_ring(ImVec2 min, ImVec2 max) {
 
 struct Row {
     const stc::core::Target* target;
-    std::string name;
-    std::string description;
+    const char* name;  // both in the shown language
+    const char* description;
 };
 
 // One category: the header row, and its targets when open. Returns the height it took.
@@ -125,7 +137,7 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
     // card's title, search field and hairlines.
     const float inset = row_bleed();
     const float box = facet::Px(t.metrics.checkboxSize);
-    const float icon = facet::MeasureText(facet::TextStyle::Body, "Ag").y;
+    const float icon = line_height(facet::TextStyle::Body);
     const ImVec2 origin = ImGui::GetCursorScreenPos();
     const bool open = forced_open || ps.category_open[static_cast<std::size_t>(slot)];
 
@@ -158,26 +170,27 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
     // Columns from the trailing edge: chevron, share, count.
     const float right = origin.x + width - inset;
     const float chevron_x = right - icon;
-    const float share_w = facet::Px(kShareUnits);
+    const float share_w = share_width(state);
     const float share_x = chevron_x - facet::Px(t.spacing.md) - share_w;
-    char count_text[32];
-    std::snprintf(count_text, sizeof(count_text), "%d of %d", ticked, total);
-    const float count_w = facet::MeasureText(facet::TextStyle::Footnote, "00 of 00").x;
+    const std::string count_text = trf("{ticked} of {total}", ticked, total);
+    const float count_w =
+        std::ceil(facet::MeasureText(facet::TextStyle::Footnote, trf("{ticked} of {total}", "00", "00").c_str()).x);
     const float count_x = share_x - facet::Px(t.spacing.md) - count_w;
     const float text_x = origin.x + inset + box + facet::Px(t.spacing.md);
     const float text_w = std::max(1.0F, count_x - facet::Px(t.spacing.md) - text_x);
 
-    // Text: the name and the explanation.
+    // Text: the name and the explanation, both wrapped in their column.
     const float top = origin.y + pad;
     reset_line_baseline();
     ImGui::SetCursorScreenPos(ImVec2(text_x, top));
     ImGui::BeginGroup();
-    facet::StyledText(category_name(category), {.style = facet::TextStyle::Headline});
+    facet::StyledText(category_name(category),
+                      {.style = facet::TextStyle::Headline, .wrap = true, .width = units(text_w)});
     gap(2.0F);
-    facet::TruncatedText(category_explanation(category), {.maxLines = 2,
-                                                          .style = facet::TextStyle::Footnote,
-                                                          .secondary = true,
-                                                          .width = units(text_w)});
+    facet::StyledText(category_explanation(category), {.style = facet::TextStyle::Footnote,
+                                                       .secondary = true,
+                                                       .wrap = true,
+                                                       .width = units(text_w)});
     ImGui::EndGroup();
     const float text_h = ImGui::GetItemRectSize().y;
     const float row_h = std::ceil(text_h + pad * 2.0F);
@@ -190,9 +203,7 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
     const float control_h = facet::ControlHeight(facet::ControlSize::Inherit);
     reset_line_baseline();
     ImGui::SetCursorScreenPos(ImVec2(origin.x + inset, mid - control_h * 0.5F));
-    char box_id[64];
-    std::snprintf(box_id, sizeof(box_id), "##tick-%s", category_name(category));
-    if (facet::Checkbox(box_id, &check)) {
+    if (facet::Checkbox("##tick", &check)) {
         for (const auto& row : rows) {
             if (check == facet::CheckState::On) {
                 state.selected_target_ids.insert(row.target->id);
@@ -201,21 +212,19 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
             }
         }
     }
-    ImGui::SetItemTooltip(check == facet::CheckState::On ? "Untick every item in %s" : "Tick every item in %s",
-                          category_name(category));
 
     // Count.
-    const float foot_h = facet::MeasureText(facet::TextStyle::Footnote, "Ag").y;
+    const float foot_h = line_height(facet::TextStyle::Footnote);
     reset_line_baseline();
     ImGui::SetCursorScreenPos(ImVec2(count_x, mid - foot_h * 0.5F));
-    facet::StyledText(count_text, {.style = facet::TextStyle::Footnote,
-                                   .secondary = true,
-                                   .align = facet::Align::End,
-                                   .width = units(count_w)});
+    facet::StyledText(count_text.c_str(), {.style = facet::TextStyle::Footnote,
+                                           .secondary = true,
+                                           .align = facet::Align::End,
+                                           .width = units(count_w)});
 
     // Share of the plan: size over a thin bar in one quiet tone.
     if (ticked > 0) {
-        const float body_h = facet::MeasureText(facet::TextStyle::Body, "Ag").y;
+        const float body_h = line_height(facet::TextStyle::Body);
         const float bar_h = facet::Px(kBarUnits);
         const float block_h = body_h + facet::Px(t.spacing.xs) + bar_h;
         const float block_top = mid - block_h * 0.5F;
@@ -225,7 +234,7 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
             ImGui::SetCursorScreenPos(ImVec2(share_x, block_top));
             facet::StyledText(text.c_str(), {.secondary = bytes == 0,
                                              .align = facet::Align::End,
-                                             .width = kShareUnits});
+                                             .width = units(share_w)});
             const float bar_y = block_top + body_h + facet::Px(t.spacing.xs);
             const ImVec2 track_min(share_x, bar_y);
             const ImVec2 track_max(share_x + share_w, bar_y + bar_h);
@@ -242,7 +251,7 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
         } else {
             reset_line_baseline();
             ImGui::SetCursorScreenPos(ImVec2(share_x, mid - body_h * 0.5F));
-            facet::Skeleton({.shape = facet::SkeletonShape::Rect, .width = kShareUnits, .height = 12.0F});
+            facet::Skeleton({.shape = facet::SkeletonShape::Rect, .width = units(share_w), .height = 12.0F});
         }
     }
 
@@ -254,10 +263,9 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
     reset_line_baseline();
     const ImVec2 hit_min(text_x - facet::Px(t.spacing.xs), origin.y);
     ImGui::SetCursorScreenPos(hit_min);
-    char row_id[64];
-    std::snprintf(row_id, sizeof(row_id), "%s###row-%d", category_name(category), slot);
+    const std::string row_id = std::string(category_name(category)) + "###row";
     ImGui::SetNextItemAllowOverlap();
-    if (ImGui::InvisibleButton(row_id, ImVec2(std::max(1.0F, origin.x + width - hit_min.x), row_h)) && !forced_open) {
+    if (ImGui::InvisibleButton(row_id.c_str(), ImVec2(std::max(1.0F, origin.x + width - hit_min.x), row_h)) && !forced_open) {
         ps.category_open[static_cast<std::size_t>(slot)] = !ps.category_open[static_cast<std::size_t>(slot)];
     }
     if (ImGui::IsItemHovered() && !forced_open) {
@@ -275,8 +283,7 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
 
     // The targets, under the category name.
     const float target_x = text_x;
-    const float size_w = facet::Px(kShareUnits);
-    const float size_x = right - size_w;
+    const float size_x = right - share_w;
     const float desc_w = std::max(1.0F, size_x - facet::Px(t.spacing.md) - (target_x + box + facet::Px(t.spacing.sm)));
     for (const auto& row : rows) {
         ImGui::PushID(row.target->id.c_str());
@@ -285,7 +292,8 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
         reset_line_baseline();
         ImGui::SetCursorScreenPos(ImVec2(target_x, line.y));
         ImGui::SetNextItemWidth(std::max(1.0F, size_x - facet::Px(t.spacing.md) - target_x));
-        if (facet::Checkbox(row.name.c_str(), &on)) {
+        const std::string tick_label = std::string(row.name) + "###tick";
+        if (facet::Checkbox(tick_label.c_str(), &on)) {
             if (on) {
                 state.selected_target_ids.insert(row.target->id);
             } else {
@@ -303,17 +311,17 @@ void draw_category(AppState& state, PageState& ps, int slot, TargetCategory cate
             facet::StyledText(text.c_str(), {.style = facet::TextStyle::Footnote,
                                              .secondary = true,
                                              .align = facet::Align::End,
-                                             .width = kShareUnits});
+                                             .width = units(share_w)});
         }
-        if (!row.description.empty()) {
+        if (row.description[0] != '\0') {
             const float label_bottom =
-                line.y + control_h - (control_h - facet::MeasureText(facet::TextStyle::Body, "Ag").y) * 0.5F;
+                line.y + control_h - (control_h - line_height(facet::TextStyle::Body)) * 0.5F;
             reset_line_baseline();
             ImGui::SetCursorScreenPos(ImVec2(target_x + box + facet::Px(t.spacing.sm), label_bottom + facet::Px(2.0F)));
-            facet::StyledText(row.description.c_str(), {.style = facet::TextStyle::Footnote,
-                                                        .secondary = true,
-                                                        .wrap = true,
-                                                        .width = units(desc_w)});
+            facet::StyledText(row.description, {.style = facet::TextStyle::Footnote,
+                                                .secondary = true,
+                                                .wrap = true,
+                                                .width = units(desc_w)});
         }
         gap(t.spacing.md);
         ImGui::PopID();
@@ -340,15 +348,15 @@ void draw_targets_section(AppState& state, PageState& ps, PlanStatus status, flo
         }
     }
     (void)width_px;  // the shared page card fills the column
-    char description[96];
-    std::snprintf(description, sizeof(description), "%d of %d items ticked. Open a group to change single items.",
-                  ticked_all, total_all);
-    stc::ui::begin_page_card("categories", "What gets removed", description);
+    std::string description =
+        trn("{ticked} of {n} item ticked.", "{ticked} of {n} items ticked.", total_all, ticked_all);
+    add_sentence(description, tr("Open a group to change single items."));
+    stc::ui::begin_page_card("categories", tr("What gets removed"), description.c_str());
     const float inner_w = ImGui::GetContentRegionAvail().x;
     facet::SearchField("##target-filter", &ps.search,
-                       {.placeholder = "Search items by name or description", .width = units(inner_w)});
+                       {.placeholder = tr("Search items by name or description"), .width = units(inner_w)});
     gap(t.spacing.sm);
-    const std::string query = lower(ps.search);
+    const std::string query = stc::ui::to_lower(ps.search);
     // The card's own padding stays; the rows reach a little into it so their hover fill has room.
     const float bleed = row_bleed();
     const float row_x = ImGui::GetCursorScreenPos().x - bleed;
@@ -368,9 +376,8 @@ void draw_targets_section(AppState& state, PageState& ps, PlanStatus status, flo
             if (state.selected_target_ids.contains(target.id)) {
                 ++ticked;
             }
-            Row row{&target, stc::ui::to_utf8(target.display_name), stc::ui::to_utf8(target.description)};
-            if (target_matches(query, row.name, row.description)) {
-                rows.push_back(std::move(row));
+            if (target_matches(query, target)) {
+                rows.push_back({&target, tr(target.display_name), tr(target.description)});
             }
         }
         if (rows.empty()) {
@@ -390,10 +397,10 @@ void draw_targets_section(AppState& state, PageState& ps, PlanStatus status, flo
         ImGui::PopID();
     }
     if (!any_shown) {
-        if (facet::EmptyState("No item matches the search###no-target",
-                              {.message = "Items are matched by name and description.",
+        if (facet::EmptyState(trl("No item matches the search###no-target"),
+                              {.message = tr("Items are matched by name and description."),
                                .icon = facet::Icon("search"),
-                               .actionLabel = "Clear search",
+                               .actionLabel = trl("Clear search"),
                                .width = units(inner_w)})) {
             ps.search.clear();
         }

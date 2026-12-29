@@ -12,7 +12,6 @@
 
 #include <algorithm>
 #include <array>
-#include <cstdio>
 #include <filesystem>
 #include <span>
 #include <string>
@@ -20,6 +19,7 @@
 
 #include "app/app_state.hpp"
 #include "core/dry_run.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/targets.hpp"
 #include "ui/common.hpp"
 #include "ui/pages/cleanup_state.hpp"
@@ -66,7 +66,7 @@ void rebuild_visible_steps(const AppState& state, PageState& ps) {
 std::string step_detail(const stc::core::PlanStep& step) {
     std::string text;
     if (const auto* target = stc::core::find_target(step.target_id)) {
-        text = stc::ui::to_utf8(target->display_name);
+        text = tr(target->display_name);
     }
     if (!step.op.value_name.empty()) {
         text += text.empty() ? "" : ", ";
@@ -80,17 +80,17 @@ std::string step_detail(const stc::core::PlanStep& step) {
 
 void draw_step_menu(AppState& state, const stc::core::PlanStep& step, bool running) {
     const std::string path = stc::ui::to_utf8(step.op.target);
-    if (facet::MenuItem("Copy path", {.icon = facet::Icon("copy")})) {
+    if (facet::MenuItem(trl("Copy path"), {.icon = facet::Icon("copy")})) {
         ImGui::SetClipboardText(path.c_str());
-        facet::ShowToast("Path copied", {.tone = facet::Tone::Success});
+        facet::ShowToast(tr("Path copied"), {.tone = facet::Tone::Success});
     }
     const bool file_op = step.op.kind == OpKind::RemoveFile || step.op.kind == OpKind::RemoveTree;
     if (file_op) {
         std::error_code ec;
         if (std::filesystem::exists(std::filesystem::path(step.op.target), ec)) {
-            if (facet::MenuItem("Show in Explorer", {.icon = facet::Icon("folder")})) {
+            if (facet::MenuItem(trl("Show in Explorer"), {.icon = facet::Icon("folder")})) {
                 if (!stc::ui::open_in_explorer(std::filesystem::path(step.op.target))) {
-                    facet::ShowToast("The path no longer exists", {.tone = facet::Tone::Warning});
+                    facet::ShowToast(tr("The path no longer exists"), {.tone = facet::Tone::Warning});
                 }
             }
         }
@@ -101,7 +101,8 @@ void draw_step_menu(AppState& state, const stc::core::PlanStep& step, bool runni
     if (file_op || registry_op) {
         ImGui::Separator();
         ImGui::BeginDisabled(running);
-        const char* label = file_op ? "Exclude this path from cleanups" : "Exclude this registry value from cleanups";
+        const char* label =
+            file_op ? trl("Exclude this path from cleanups") : trl("Exclude this registry value from cleanups");
         if (facet::MenuItem(label, {.icon = facet::Icon("lock")})) {
             if (file_op) {
                 state.ignore_list.preserved_paths.push_back(step.op.target);
@@ -111,7 +112,7 @@ void draw_step_menu(AppState& state, const stc::core::PlanStep& step, bool runni
                 state.ignore_list.preserved_registry_values.push_back(step.op.target + L"::" + step.op.value_name);
             }
             state.ignore_list_changed();
-            facet::ShowToast("Excluded from cleanups", {.tone = facet::Tone::Success, .description = path.c_str()});
+            facet::ShowToast(tr("Excluded from cleanups"), {.tone = facet::Tone::Success, .description = path.c_str()});
         }
         ImGui::EndDisabled();
     }
@@ -136,7 +137,7 @@ void draw_step_row(AppState& state, const stc::core::PlanStep& step, bool runnin
     }
 
     const float pad = facet::Px(t.spacing.sm);
-    const float body_h = facet::MeasureText(facet::TextStyle::Body, "Ag").y;
+    const float body_h = line_height(facet::TextStyle::Body);
     const float badge_h = facet::ControlHeight(facet::ControlSize::Small);
     const float inner = body_h + facet::Px(t.spacing.xs) + badge_h;
     const float top = row_min.y + std::max(0.0F, (row_max.y - row_min.y - inner) * 0.5F);
@@ -166,7 +167,7 @@ void draw_step_row(AppState& state, const stc::core::PlanStep& step, bool runnin
     const float badge_right = ImGui::GetItemRectMax().x;
     const float badge_rect_h = ImGui::GetItemRectSize().y;
     if (!detail.empty()) {
-        const float foot_h = facet::MeasureText(facet::TextStyle::Footnote, "Ag").y;
+        const float foot_h = line_height(facet::TextStyle::Footnote);
         const float x = badge_right + facet::Px(t.spacing.sm);
         reset_line_baseline();
         ImGui::SetCursorScreenPos(ImVec2(x, line2 + (badge_rect_h - foot_h) * 0.5F));
@@ -195,12 +196,10 @@ void draw_details_drawer(AppState& state, PageState& ps) {
     const bool running = run_active(state, ps);
     const float width = ImGui::GetContentRegionAvail().x;
 
-    char line[160];
-    std::snprintf(line, sizeof(line), "%s in %llu files. Right-click an item to copy its path, show it in Explorer "
-                                      "or exclude it from cleanups.",
-                  stc::ui::format_bytes(plan.total_bytes).c_str(),
-                  static_cast<unsigned long long>(plan.total_file_count));
-    facet::StyledText(line, {.secondary = true, .wrap = true, .width = units(width)});
+    std::string line = trn("{size} in {n} file.", "{size} in {n} files.",
+                           static_cast<std::int64_t>(plan.total_file_count), stc::ui::format_bytes(plan.total_bytes));
+    add_sentence(line, tr("Right-click an item to copy its path, show it in Explorer or exclude it from cleanups."));
+    facet::StyledText(line.c_str(), {.secondary = true, .wrap = true, .width = units(width)});
     gap(t.spacing.md);
 
     // Filter chips, one per kind family present in the plan.
@@ -209,7 +208,7 @@ void draw_details_drawer(AppState& state, PageState& ps) {
         ++counts[static_cast<std::size_t>(family_of(step.op.kind))];
     }
     std::array<facet::ChoiceItem, kFamilyCount> chips{};
-    std::array<std::array<char, 16>, kFamilyCount> details{};
+    std::array<std::string, kFamilyCount> details;
     std::array<bool, kFamilyCount> chip_on{};
     std::array<int, kFamilyCount> chip_family{};
     int chip_count = 0;
@@ -218,9 +217,9 @@ void draw_details_drawer(AppState& state, PageState& ps) {
             continue;
         }
         auto& d = details[static_cast<std::size_t>(chip_count)];
-        std::snprintf(d.data(), d.size(), "%d", counts[static_cast<std::size_t>(f)]);
+        d = i18n::format_number(counts[static_cast<std::size_t>(f)]);
         chips[static_cast<std::size_t>(chip_count)] = {.label = family_label(static_cast<KindFamily>(f)),
-                                                       .detail = d.data()};
+                                                       .detail = d.c_str()};
         chip_on[static_cast<std::size_t>(chip_count)] = ps.family_on[static_cast<std::size_t>(f)];
         chip_family[static_cast<std::size_t>(chip_count)] = f;
         ++chip_count;
@@ -238,7 +237,7 @@ void draw_details_drawer(AppState& state, PageState& ps) {
     const float list_h = std::max(facet::Px(kStepRowUnits * 2.0F), ImGui::GetContentRegionAvail().y);
     if (facet::BeginVirtualList("##steps", static_cast<int>(ps.visible_steps.size()), nullptr,
                                 {.rowHeight = kStepRowUnits,
-                                 .emptyText = "No items of the chosen kinds. Turn a filter chip back on.",
+                                 .emptyText = tr("No items of the chosen kinds. Turn a filter chip back on."),
                                  .height = units(list_h)})) {
         facet::RowRange rows;
         while (facet::NextVisibleRows(&rows)) {

@@ -3,6 +3,10 @@ add_library(stc_ui STATIC
     appearance.cpp
     assets.cpp
     common.cpp
+    flags.cpp
+    fonts.cpp
+    language.cpp
+    language_menu.cpp
     pages/cleanup_page.cpp
     pages/cleanup_jobs.cpp
     pages/cleanup_dev_states.cpp

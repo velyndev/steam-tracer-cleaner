@@ -9,6 +9,7 @@
 #include <fstream>
 #include <system_error>
 
+#include "core/i18n/i18n.hpp"
 #include "core/version.hpp"
 #include "platform/paths.hpp"
 
@@ -197,6 +198,9 @@ void AppState::load_app_settings() {
         }
         ui_scale = j.value("ui_scale", ui_scale);
         increase_contrast = j.value("increase_contrast", increase_contrast);
+        language = j.value("language", std::string{"en"});
+        update_translations = j.value("update_translations", update_translations);
+        translations_intro_seen = j.value("translations_intro_seen", translations_intro_seen);
     } catch (const std::exception& e) {
         spdlog::warn("settings.json parse failed: {}", e.what());
     }
@@ -220,6 +224,9 @@ void AppState::save_app_settings() {
     j["accent_color"] = accent_to_hex(accent_rgb);
     j["ui_scale"] = ui_scale;
     j["increase_contrast"] = increase_contrast;
+    j["language"] = language;
+    j["update_translations"] = update_translations;
+    j["translations_intro_seen"] = translations_intro_seen;
 
     std::error_code ec;
     std::filesystem::create_directories(config_dir, ec);
@@ -237,7 +244,7 @@ void AppState::start_update_check() {
     }
     using Result = std::optional<stc::core::update_check::Result>;
     tasks.submit<Result>(
-        JobKind::UpdateCheck, "Checking for updates",
+        JobKind::UpdateCheck, N_("Checking for updates"),
         [](JobContext& ctx) -> Result {
             if (ctx.stop_requested()) {
                 return std::nullopt;

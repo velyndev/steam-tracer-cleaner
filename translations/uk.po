@@ -1,0 +1,2812 @@
+# Ukrainian translation of Steam Tracer Cleaner.
+# Correct a msgstr line and send the change: translations/README.md says how.
+msgid ""
+msgstr ""
+"Project-Id-Version: steam-tracer-cleaner\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: ui/app_shell.cpp
+#: ui/pages/cleanup_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Cleanup"
+msgstr "Очищення"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Backups"
+msgstr "Резервні копії"
+
+#: ui/app_shell.cpp
+#: ui/pages/exclusions_page.cpp
+msgid "Exclusions"
+msgstr "Винятки"
+
+#: ui/app_shell.cpp
+#: ui/pages/audit_page.cpp
+msgid "Audit"
+msgstr "Аудит"
+
+#: ui/app_shell.cpp
+#: ui/pages/configs_page.cpp
+msgid "Configs"
+msgstr "Конфіги"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Settings"
+msgstr "Налаштування"
+
+#: ui/app_shell.cpp
+msgid "{version} available"
+msgstr "Доступна {version}"
+
+#: ui/app_shell.cpp
+msgid "Command palette (Ctrl+K)"
+msgstr "Палітра команд (Ctrl+K)"
+
+#: ui/app_shell.cpp
+msgid "{job}: {done} of {total}"
+msgstr "{job}: {done} з {total}"
+
+#: ui/app_shell.cpp
+msgid "{job}. The window stays open until it has finished."
+msgstr "{job}. Вікно залишиться відкритим до завершення."
+
+#: ui/app_shell.cpp
+msgid "{job}, {count} more"
+msgstr "{job} і ще {count}"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Steam found"
+msgstr "Steam знайдено"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Steam was not found"
+msgstr "Steam не знайдено"
+
+#: ui/app_shell.cpp
+msgid "The backups folder does not exist yet"
+msgstr "Папки резервних копій ще немає"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "It is created by the first cleanup with a backup."
+msgstr "Її створить перше очищення з резервною копією."
+
+#: ui/app_shell.cpp
+msgid "The log folder does not exist"
+msgstr "Папки журналів немає"
+
+#: ui/app_shell.cpp
+msgid "Current"
+msgstr "Поточна"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Go to Cleanup"
+msgstr "Перейти: Очищення"
+
+#: ui/app_shell.cpp
+msgid "Go to"
+msgstr "Перейти"
+
+#: ui/app_shell.cpp
+msgid "Go to Backups"
+msgstr "Перейти: Резервні копії"
+
+#: ui/app_shell.cpp
+msgid "Go to Exclusions"
+msgstr "Перейти: Винятки"
+
+#: ui/app_shell.cpp
+msgid "Go to Audit"
+msgstr "Перейти: Аудит"
+
+#: ui/app_shell.cpp
+msgid "Go to Configs"
+msgstr "Перейти: Конфіги"
+
+#: ui/app_shell.cpp
+msgid "Go to Settings"
+msgstr "Перейти: Налаштування"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Re-detect Steam"
+msgstr "Знайти Steam знову"
+
+#: ui/app_shell.cpp
+msgid "Open the backups folder"
+msgstr "Відкрити папку резервних копій"
+
+#: ui/app_shell.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Folders"
+msgstr "Папки"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Open the log folder"
+msgstr "Відкрити папку журналів"
+
+#: ui/app_shell.cpp
+msgid "Open the repository on GitHub"
+msgstr "Відкрити репозиторій на GitHub"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "About"
+msgstr "Про застосунок"
+
+#: ui/app_shell.cpp
+msgid "Use the system theme"
+msgstr "Використовувати системну тему"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Appearance"
+msgstr "Вигляд"
+
+#: ui/app_shell.cpp
+msgid "Use the light theme"
+msgstr "Використовувати світлу тему"
+
+#: ui/app_shell.cpp
+msgid "Use the dark theme"
+msgstr "Використовувати темну тему"
+
+#: ui/app_shell.cpp
+msgid "Choose the language"
+msgstr "Вибрати мову"
+
+#: ui/app_shell.cpp
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Language"
+msgstr "Мова"
+
+#: ui/app_shell.cpp
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Correct a translation"
+msgstr "Виправити переклад"
+
+#: ui/app_shell.cpp
+msgid "Type a command"
+msgstr "Введіть команду"
+
+#: ui/app_shell.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Доступний Steam Tracer Cleaner {version}"
+
+#: ui/app_shell.cpp
+msgid "You have {version}."
+msgstr "У вас {version}."
+
+#: ui/app_shell.cpp
+msgid "View update"
+msgstr "Показати оновлення"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "Відкрити сторінку випусків"
+
+#: ui/app_shell.cpp
+msgid "Skip this version"
+msgstr "Пропустити цю версію"
+
+#: ui/app_shell.cpp
+msgid "Later"
+msgstr "Пізніше"
+
+#: ui/app_shell.cpp
+msgid "Update available"
+msgstr "Доступне оновлення"
+
+#: ui/app_shell.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Доступний Steam Tracer Cleaner {version}. У вас {current}."
+
+#: ui/app_shell.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "На сторінці випусків є список змін і файл для завантаження."
+
+#: ui/app_shell.cpp
+msgid "A running job"
+msgstr "Поточне завдання"
+
+#: ui/app_shell.cpp
+msgid "{job} must finish first. The window closes by itself afterwards."
+msgstr "{job}: спершу це має завершитися. Потім вікно закриється само."
+
+#: ui/app_shell.cpp
+msgid "Closing when the work is done"
+msgstr "Вікно закриється, коли роботу буде завершено"
+
+#: ui/common.cpp
+msgid "Just now"
+msgstr "Щойно"
+
+#: ui/common.cpp
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} хвилину тому"
+msgstr[1] "{n} хвилини тому"
+msgstr[2] "{n} хвилин тому"
+
+#: ui/common.cpp
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} годину тому"
+msgstr[1] "{n} години тому"
+msgstr[2] "{n} годин тому"
+
+#: ui/common.cpp
+msgid "Yesterday"
+msgstr "Учора"
+
+#: ui/common.cpp
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} день тому"
+msgstr[1] "{n} дні тому"
+msgstr[2] "{n} днів тому"
+
+#: ui/common.cpp
+msgid "{n} week ago"
+msgid_plural "{n} weeks ago"
+msgstr[0] "{n} тиждень тому"
+msgstr[1] "{n} тижні тому"
+msgstr[2] "{n} тижнів тому"
+
+#: ui/common.cpp
+msgid "{n} month ago"
+msgid_plural "{n} months ago"
+msgstr[0] "{n} місяць тому"
+msgstr[1] "{n} місяці тому"
+msgstr[2] "{n} місяців тому"
+
+#: ui/common.cpp
+msgid "{n} year ago"
+msgid_plural "{n} years ago"
+msgstr[0] "{n} рік тому"
+msgstr[1] "{n} роки тому"
+msgstr[2] "{n} років тому"
+
+#: ui/common.cpp
+msgid "Steam Tracer Cleaner looks for Steam in the registry and in its default install folder. Install Steam or start it once, then re-detect."
+msgstr "Steam Tracer Cleaner шукає Steam у реєстрі та в типовій папці встановлення. Установіть Steam або запустіть його один раз, а потім повторіть пошук."
+
+#: ui/common.cpp
+msgid "Steam is still not found"
+msgstr "Steam досі не знайдено"
+
+#: ui/language.cpp
+msgid "Mixed"
+msgstr "Змішано"
+
+#: ui/language.cpp
+msgid "Loading"
+msgstr "Завантаження"
+
+#: ui/language.cpp
+msgid "Nothing to show"
+msgstr "Немає що показати"
+
+#: ui/language.cpp
+msgid "No results"
+msgstr "Немає результатів"
+
+#: ui/language.cpp
+msgid "Could not load"
+msgstr "Не вдалося завантажити"
+
+#: ui/language.cpp
+msgid "Select"
+msgstr "Вибрати"
+
+#: ui/language.cpp
+msgid "OK"
+msgstr "OK"
+
+#: ui/language.cpp
+#: ui/pages/backups_page.cpp
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: ui/language.cpp
+msgid "Close"
+msgstr "Закрити"
+
+#: ui/language.cpp
+msgid "More"
+msgstr "Більше"
+
+#: ui/language.cpp
+msgid "Clear"
+msgstr "Очистити"
+
+#: ui/language.cpp
+msgid "Search"
+msgstr "Пошук"
+
+#: ui/language.cpp
+msgid "Copy"
+msgstr "Копіювати"
+
+#: ui/language.cpp
+msgid "Copied"
+msgstr "Скопійовано"
+
+#: ui/language.cpp
+msgid "Show"
+msgstr "Показати"
+
+#: ui/language.cpp
+msgid "Hide"
+msgstr "Приховати"
+
+#: ui/language.cpp
+msgid "Remove"
+msgstr "Вилучити"
+
+#: ui/language.cpp
+#: ui/pages/configs_page.cpp
+msgid "Select all"
+msgstr "Вибрати все"
+
+#: ui/language.cpp
+msgid "Reset"
+msgstr "Скинути"
+
+#: ui/language.cpp
+msgid "Back"
+msgstr "Назад"
+
+#: ui/language.cpp
+msgid "Next"
+msgstr "Далі"
+
+#: ui/language.cpp
+msgid "Previous"
+msgstr "Назад"
+
+#: ui/language.cpp
+msgid "Browse"
+msgstr "Огляд"
+
+#: ui/language.cpp
+msgid "Minimize"
+msgstr "Згорнути"
+
+#: ui/language.cpp
+msgid "Maximize"
+msgstr "Розгорнути"
+
+#: ui/language.cpp
+msgctxt "window"
+msgid "Restore"
+msgstr "Відновити"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "Light"
+msgstr "Світла"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "Dark"
+msgstr "Темна"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "System"
+msgstr "Системна"
+
+#: ui/language.cpp
+msgid "Not a valid value"
+msgstr "Недійсне значення"
+
+#: ui/language.cpp
+msgid "Increase"
+msgstr "Збільшити"
+
+#: ui/language.cpp
+msgid "Decrease"
+msgstr "Зменшити"
+
+#: ui/language.cpp
+msgid "{count} selected"
+msgstr "Вибрано: {count}"
+
+#: ui/language.cpp
+msgid "Collapse"
+msgstr "Згорнути"
+
+#: ui/language.cpp
+msgid "Expand"
+msgstr "Розгорнути"
+
+#: ui/language.cpp
+msgid "Recent"
+msgstr "Недавні"
+
+#: ui/language.cpp
+msgid "Sort ascending"
+msgstr "За зростанням"
+
+#: ui/language.cpp
+msgid "Sort descending"
+msgstr "За спаданням"
+
+#: ui/language.cpp
+msgid "Columns"
+msgstr "Стовпці"
+
+#: ui/language.cpp
+msgid "{count} results"
+msgstr "Результатів: {count}"
+
+#: ui/language.cpp
+msgid "{count} result"
+msgstr "Результатів: {count}"
+
+#: ui/language.cpp
+msgid "Locked"
+msgstr "Заблоковано"
+
+#: ui/language.cpp
+msgid "Theme default"
+msgstr "Типовий для теми"
+
+#: ui/language.cpp
+msgid "Custom color"
+msgstr "Власний колір"
+
+#: ui/language.cpp
+msgid "Original"
+msgstr "Початковий"
+
+#: ui/language.cpp
+#: ui/pages/settings_page.cpp
+msgid "Red"
+msgstr "Червоний"
+
+#: ui/language.cpp
+#: ui/pages/settings_page.cpp
+msgid "Green"
+msgstr "Зелений"
+
+#: ui/language.cpp
+msgid "Blue"
+msgstr "Синій"
+
+#: ui/language.cpp
+msgid "Alpha"
+msgstr "Альфа"
+
+#: ui/language.cpp
+msgid "Hue"
+msgstr "Відтінок"
+
+#: ui/language.cpp
+msgid "Saturation"
+msgstr "Насиченість"
+
+#: ui/language.cpp
+msgid "Brightness"
+msgstr "Яскравість"
+
+#: ui/language_menu.cpp
+msgid "The corrections could not be saved"
+msgstr "Не вдалося зберегти виправлення"
+
+#: ui/language_menu.cpp
+msgid "Choose a text"
+msgstr "Виберіть текст"
+
+#: ui/language_menu.cpp
+msgid "Search for the wrong text as you see it in the app, then choose it in the list."
+msgstr "Знайдіть помилковий текст таким, як ви бачите його в застосунку, а потім виберіть його у списку."
+
+#: ui/language_menu.cpp
+msgid "English"
+msgstr "Англійською"
+
+#: ui/language_menu.cpp
+msgid "Keep these parts exactly as they are: {parts}"
+msgstr "Залиште ці частини точно такими, як вони є: {parts}"
+
+#: ui/language_menu.cpp
+msgid "Translation"
+msgstr "Переклад"
+
+#: ui/language_menu.cpp
+msgid "Translation for {counts}"
+msgstr "Переклад для {counts}"
+
+#: ui/language_menu.cpp
+msgid "Use this translation"
+msgstr "Використати цей переклад"
+
+#: ui/language_menu.cpp
+msgid "Enter a translation."
+msgstr "Введіть переклад."
+
+#: ui/language_menu.cpp
+msgid "A translation cannot contain braces or two # in a row."
+msgstr "Переклад не може містити фігурних дужок або двох # поспіль."
+
+#: ui/language_menu.cpp
+msgid "The translation needs these parts, unchanged: {parts}"
+msgstr "Переклад має містити ці частини без змін: {parts}"
+
+#: ui/language_menu.cpp
+msgid "Undo my correction"
+msgstr "Скасувати моє виправлення"
+
+#: ui/language_menu.cpp
+msgid "The corrections are in the clipboard. Paste them into the issue on GitHub."
+msgstr "Виправлення в буфері обміну. Вставте їх в issue на GitHub."
+
+#: ui/language_menu.cpp
+msgid "Your corrections show at once on this PC. Send them to the project so that everyone gets them."
+msgstr "Ваші виправлення одразу видно на цьому ПК. Надішліть їх проєкту, щоб їх отримали всі."
+
+#: ui/language_menu.cpp
+msgid "Search for a text"
+msgstr "Пошук тексту"
+
+#: ui/language_menu.cpp
+msgid "All"
+msgstr "Усі"
+
+#: ui/language_menu.cpp
+msgid "Corrected"
+msgstr "Виправлені"
+
+#: ui/language_menu.cpp
+msgid "Not translated"
+msgstr "Не перекладені"
+
+#: ui/language_menu.cpp
+msgid "No text matches"
+msgstr "Немає відповідного тексту"
+
+#: ui/language_menu.cpp
+msgid "Edit the whole file on GitHub"
+msgstr "Редагувати весь файл на GitHub"
+
+#: ui/language_menu.cpp
+msgid "Send to GitHub"
+msgstr "Надіслати на GitHub"
+
+#: ui/language_menu.cpp
+msgid "Send {n} correction to GitHub"
+msgid_plural "Send {n} corrections to GitHub"
+msgstr[0] "Надіслати {n} виправлення на GitHub"
+msgstr[1] "Надіслати {n} виправлення на GitHub"
+msgstr[2] "Надіслати {n} виправлень на GitHub"
+
+#: ui/language_menu.cpp
+msgid "Choose your language"
+msgstr "Виберіть мову"
+
+#: ui/language_menu.cpp
+msgid "Steam Tracer Cleaner is now translated. You can change the language and the theme at any time with the flag button at the top right."
+msgstr "Steam Tracer Cleaner тепер перекладено. Мову й тему можна будь-коли змінити кнопкою з прапором угорі праворуч."
+
+#: ui/language_menu.cpp
+msgid "The translations are AI generated"
+msgstr "Переклади створено ШІ"
+
+#: ui/language_menu.cpp
+msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" under the flag button. The corrected text shows at once, and you can send it to the project on GitHub for everyone."
+msgstr "У них можуть бути помилки. Щоб виправити їх, виберіть «Виправити переклад» під кнопкою з прапором. Виправлений текст буде видно одразу, і його можна надіслати проєкту на GitHub для всіх."
+
+#: ui/language_menu.cpp
+#: ui/pages/cleanup_summary.cpp
+msgid "Done"
+msgstr "Готово"
+
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Same as Windows"
+msgstr "Як у Windows"
+
+#: ui/language_menu.cpp
+msgid "Language and theme"
+msgstr "Мова й тема"
+
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Theme"
+msgstr "Тема"
+
+#: ui/language_menu.cpp
+msgid "The translations are AI generated and can contain mistakes."
+msgstr "Переклади створено ШІ, тому в них можуть бути помилки."
+
+#: ui/pages/audit_page.cpp
+msgid "Building the audit report"
+msgstr "Створення звіту аудиту"
+
+#: ui/pages/audit_page.cpp
+msgid "Audit report saved"
+msgstr "Звіт аудиту збережено"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/backups_page.cpp
+#: ui/pages/cleanup_details.cpp
+msgid "Show in Explorer"
+msgstr "Показати в Провіднику"
+
+#: ui/pages/audit_page.cpp
+msgid "The report could not be saved"
+msgstr "Не вдалося зберегти звіт"
+
+#: ui/pages/audit_page.cpp
+msgid "Text files"
+msgstr "Текстові файли"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/configs_page.cpp
+msgid "All files"
+msgstr "Усі файли"
+
+#: ui/pages/audit_page.cpp
+msgid "Export audit report"
+msgstr "Експорт звіту аудиту"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/configs_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Accounts"
+msgstr "Акаунти"
+
+#: ui/pages/audit_page.cpp
+msgid "Account data on disk"
+msgstr "Дані акаунтів на диску"
+
+#: ui/pages/audit_page.cpp
+msgid "Crash dumps on disk"
+msgstr "Дампи збоїв на диску"
+
+#: ui/pages/audit_page.cpp
+msgid "Unnamed account"
+msgstr "Акаунт без імені"
+
+#: ui/pages/audit_page.cpp
+msgid "Stop excluding"
+msgstr "Прибрати з винятків"
+
+#: ui/pages/audit_page.cpp
+msgid "Exclude from cleanups"
+msgstr "Додати до винятків"
+
+#: ui/pages/audit_page.cpp
+msgid "No sign-in name, {size} of account data"
+msgstr "Немає імені для входу, дані акаунта: {size}"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in name {name}, {size} of account data"
+msgstr "Ім'я для входу: {name}, дані акаунта: {size}"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam ID {id}"
+msgstr "Steam ID {id}"
+
+#: ui/pages/audit_page.cpp
+msgid "Copy Steam ID"
+msgstr "Копіювати Steam ID"
+
+#: ui/pages/audit_page.cpp
+msgid "Settings file present"
+msgstr "Файл налаштувань є"
+
+#: ui/pages/audit_page.cpp
+msgid "Settings file missing"
+msgstr "Файлу налаштувань немає"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in entry present"
+msgstr "Запис входу є"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in entry missing"
+msgstr "Запису входу немає"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_details.cpp
+msgid "Excluded from cleanups"
+msgstr "У винятках"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam accounts found on this PC, and what Steam keeps for each."
+msgstr "Акаунти Steam, знайдені на цьому ПК, і те, що Steam зберігає для кожного з них."
+
+#: ui/pages/audit_page.cpp
+msgid "No Steam accounts were found on this PC."
+msgstr "На цьому ПК не знайдено акаунтів Steam."
+
+#: ui/pages/audit_page.cpp
+msgid "Hardware identifiers"
+msgstr "Ідентифікатори обладнання"
+
+#: ui/pages/audit_page.cpp
+msgid "Values Windows uses to identify this PC. Select a value to copy it."
+msgstr "Значення, за якими Windows розпізнає цей ПК. Виберіть значення, щоб скопіювати його."
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Not found"
+msgstr "Не знайдено"
+
+#: ui/pages/audit_page.cpp
+msgid "Computer name"
+msgstr "Ім'я комп'ютера"
+
+#: ui/pages/audit_page.cpp
+msgid "Machine GUID"
+msgstr "GUID комп'ютера"
+
+#: ui/pages/audit_page.cpp
+msgid "Machine ID"
+msgstr "ID комп'ютера"
+
+#: ui/pages/audit_page.cpp
+msgid "Read-only. A cleanup does not change these."
+msgstr "Лише для читання. Очищення їх не змінює."
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Browser cookies"
+msgstr "Файли cookie браузерів"
+
+#: ui/pages/audit_page.cpp
+msgid "Browser profiles on this PC. Their cookies can keep you signed in to the Steam website."
+msgstr "Профілі браузерів на цьому ПК. Їхні файли cookie можуть зберігати ваш вхід на сайті Steam."
+
+#: ui/pages/audit_page.cpp
+msgid "No supported browser profiles found."
+msgstr "Профілів підтримуваних браузерів не знайдено."
+
+#: ui/pages/audit_page.cpp
+msgid "Browser"
+msgstr "Браузер"
+
+#: ui/pages/audit_page.cpp
+msgctxt "browser"
+msgid "Profile"
+msgstr "Профіль"
+
+#: ui/pages/audit_page.cpp
+msgid "Cookie file"
+msgstr "База cookie"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam cookies"
+msgstr "Cookie Steam"
+
+#: ui/pages/audit_page.cpp
+msgid "Not counted"
+msgstr "Не підраховано"
+
+#: ui/pages/audit_page.cpp
+msgid "Crash dumps"
+msgstr "Дампи збоїв"
+
+#: ui/pages/audit_page.cpp
+msgid "Files Windows and Steam write when a program crashes. They can hold account and system details."
+msgstr "Файли, які Windows і Steam записують, коли програма аварійно завершується. У них можуть бути відомості про акаунти й систему."
+
+#: ui/pages/audit_page.cpp
+msgid "No crash dump folders found."
+msgstr "Папок із дампами збоїв не знайдено."
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Folder"
+msgstr "Папка"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Files"
+msgstr "Файли"
+
+#: ui/pages/audit_page.cpp
+msgid "Size"
+msgstr "Розмір"
+
+#: ui/pages/audit_page.cpp
+msgid "A read-only look at what Steam and your browsers keep about your accounts on this PC."
+msgstr "Перегляд того, що Steam і ваші браузери зберігають про ваші акаунти на цьому ПК. Лише для читання."
+
+#: ui/pages/audit_page.cpp
+msgid "Refresh"
+msgstr "Оновити"
+
+#: ui/pages/audit_page.cpp
+msgid "Export report"
+msgstr "Експорт звіту"
+
+#: ui/pages/audit_page.cpp
+msgid "Nothing was changed."
+msgstr "Нічого не змінено."
+
+#: ui/pages/audit_page.cpp
+msgid "The audit report could not be built"
+msgstr "Не вдалося створити звіт аудиту"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/backups_page.cpp
+#: ui/pages/cleanup_summary.cpp
+msgid "Try again"
+msgstr "Повторити"
+
+#: ui/pages/backups_page.cpp
+msgid "{n} item, {size}"
+msgid_plural "{n} items, {size}"
+msgstr[0] "{n} елемент, {size}"
+msgstr[1] "{n} елементи, {size}"
+msgstr[2] "{n} елементів, {size}"
+
+#: ui/pages/backups_page.cpp
+msgid "Date unknown"
+msgstr "Дата невідома"
+
+#: ui/pages/backups_page.cpp
+msgid "Listing backups"
+msgstr "Отримання списку резервних копій"
+
+#: ui/pages/backups_page.cpp
+msgid "Files and registry values from {time} are back in place."
+msgstr "Файли та значення реєстру з копії від {time} знову на місці."
+
+#: ui/pages/backups_page.cpp
+msgid "Backup restored"
+msgstr "Резервну копію відновлено"
+
+#: ui/pages/backups_page.cpp
+msgid "Some files could not be restored. See the log."
+msgstr "Деякі файли не вдалося відновити. Подробиці в журналі."
+
+#: ui/pages/backups_page.cpp
+msgid "Restoring a backup"
+msgstr "Відновлення резервної копії"
+
+#: ui/pages/backups_page.cpp
+msgid "Deleted the backup from {time}"
+msgstr "Видалено резервну копію від {time}"
+
+#: ui/pages/backups_page.cpp
+msgid "The backup could not be deleted"
+msgstr "Не вдалося видалити резервну копію"
+
+#: ui/pages/backups_page.cpp
+msgid "Some of its files are in use or protected. Nothing else changed."
+msgstr "Деякі її файли використовуються або захищені. Більше нічого не змінилося."
+
+#: ui/pages/backups_page.cpp
+msgid "Deleting a backup"
+msgstr "Видалення резервної копії"
+
+#: ui/pages/backups_page.cpp
+msgid "{n} backup, {size} in total."
+msgid_plural "{n} backups, {size} in total."
+msgstr[0] "{n} резервна копія, усього {size}."
+msgstr[1] "{n} резервні копії, усього {size}."
+msgstr[2] "{n} резервних копій, усього {size}."
+
+#: ui/pages/backups_page.cpp
+msgid "Keeping the newest {n}."
+msgid_plural "Keeping the newest {n}."
+msgstr[0] "Зберігається {n} остання."
+msgstr[1] "Зберігаються {n} останні."
+msgstr[2] "Зберігаються {n} останніх."
+
+#: ui/pages/backups_page.cpp
+msgid "Keeping all backups."
+msgstr "Зберігаються всі резервні копії."
+
+#: ui/pages/backups_page.cpp
+msgid "Change in Settings"
+msgstr "Змінити в налаштуваннях"
+
+#: ui/pages/backups_page.cpp
+msgid "Restoring"
+msgstr "Відновлення"
+
+#: ui/pages/backups_page.cpp
+msgid "Deleting"
+msgstr "Видалення"
+
+#: ui/pages/backups_page.cpp
+msgid "Restore"
+msgstr "Відновити"
+
+#: ui/pages/backups_page.cpp
+msgid "Latest"
+msgstr "Остання"
+
+#: ui/pages/backups_page.cpp
+msgid "Delete backup"
+msgstr "Видалити копію"
+
+#: ui/pages/backups_page.cpp
+msgid "More actions"
+msgstr "Інші дії"
+
+#: ui/pages/backups_page.cpp
+msgid "Restore this backup?"
+msgstr "Відновити цю резервну копію?"
+
+#: ui/pages/backups_page.cpp
+msgid "Created"
+msgstr "Створено"
+
+#: ui/pages/backups_page.cpp
+msgid "Contents"
+msgstr "Вміст"
+
+#: ui/pages/backups_page.cpp
+msgid "The files and settings saved in this backup are put back where they were. Files that are there now with the same names are replaced."
+msgstr "Файли й налаштування з цієї резервної копії повернуться туди, де вони були. Файли з такими самими іменами, які є там зараз, буде замінено."
+
+#: ui/pages/backups_page.cpp
+msgid "Steam is running"
+msgstr "Steam запущено"
+
+#: ui/pages/backups_page.cpp
+msgid "Close Steam before you restore. A running Steam can write over the restored files."
+msgstr "Закрийте Steam перед відновленням. Запущений Steam може перезаписати відновлені файли."
+
+#: ui/pages/backups_page.cpp
+msgid "Keep Steam closed until the restore has finished."
+msgstr "Не запускайте Steam, доки відновлення не завершиться."
+
+#: ui/pages/backups_page.cpp
+msgid "The backup from {time} ({contents}) is deleted from disk. You cannot restore it afterwards."
+msgstr "Резервну копію від {time} ({contents}) буде видалено з диска. Після цього відновити її неможливо."
+
+#: ui/pages/backups_page.cpp
+msgid "Delete this backup?"
+msgstr "Видалити цю резервну копію?"
+
+#: ui/pages/backups_page.cpp
+msgid "Every cleanup with \"Back up first\" on saves what it removes. Restore a backup to put those files and settings back."
+msgstr "Кожне очищення з увімкненим параметром «Спершу копія» зберігає те, що видаляє. Відновіть резервну копію, щоб повернути ці файли й налаштування."
+
+#: ui/pages/backups_page.cpp
+msgid "Open folder"
+msgstr "Відкрити папку"
+
+#: ui/pages/backups_page.cpp
+msgid "No backups folder yet"
+msgstr "Папки резервних копій ще немає"
+
+#: ui/pages/backups_page.cpp
+msgid "Refresh the list"
+msgstr "Оновити список"
+
+#: ui/pages/backups_page.cpp
+msgid "Check that the folder can be read, then try again."
+msgstr "Перевірте, чи можна прочитати папку, і спробуйте ще раз."
+
+#: ui/pages/backups_page.cpp
+msgid "The backups could not be listed"
+msgstr "Не вдалося отримати список резервних копій"
+
+#: ui/pages/backups_page.cpp
+msgid "No backups yet"
+msgstr "Резервних копій ще немає"
+
+#: ui/pages/backups_page.cpp
+msgid "A backup is made each time a cleanup runs with \"Back up first\" on. Restore points then show up here."
+msgstr "Резервна копія створюється під час кожного очищення з увімкненим параметром «Спершу копія». Точки відновлення з'являться тут."
+
+#: ui/pages/cleanup_details.cpp
+#: ui/pages/settings_widgets.cpp
+msgid "Copy path"
+msgstr "Копіювати шлях"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Path copied"
+msgstr "Шлях скопійовано"
+
+#: ui/pages/cleanup_details.cpp
+msgid "The path no longer exists"
+msgstr "Цього шляху більше немає"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Exclude this path from cleanups"
+msgstr "Додати цей шлях до винятків"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Exclude this registry value from cleanups"
+msgstr "Додати це значення реєстру до винятків"
+
+#: ui/pages/cleanup_details.cpp
+msgid "{size} in {n} file."
+msgid_plural "{size} in {n} files."
+msgstr[0] "{size} в {n} файлі."
+msgstr[1] "{size} у {n} файлах."
+msgstr[2] "{size} у {n} файлах."
+
+#: ui/pages/cleanup_details.cpp
+msgid "Right-click an item to copy its path, show it in Explorer or exclude it from cleanups."
+msgstr "Натисніть елемент правою кнопкою миші, щоб скопіювати його шлях, показати його в Провіднику або додати до винятків."
+
+#: ui/pages/cleanup_details.cpp
+msgid "No items of the chosen kinds. Turn a filter chip back on."
+msgstr "Немає елементів вибраних видів. Знову ввімкніть один із фільтрів."
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Measuring the cleanup plan"
+msgstr "Підрахунок розміру очищення"
+
+#: ui/pages/cleanup_jobs.cpp
+#: ui/pages/exclusions_page.cpp
+msgid "Registry"
+msgstr "Реєстр"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Settings file edits"
+msgstr "Зміни у файлах налаштувань"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "File"
+msgstr "Файл"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Registry value"
+msgstr "Значення реєстру"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Registry key"
+msgstr "Розділ реєстру"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Clear registry value"
+msgstr "Очистити значення реєстру"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Set registry value"
+msgstr "Задати значення реєстру"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Remove entry"
+msgstr "Видалити запис"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Set entry"
+msgstr "Задати запис"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cookies"
+msgstr "Файли cookie"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleaning"
+msgstr "Очищення"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "The backup folder could not be created, so nothing was removed."
+msgstr "Не вдалося створити папку резервної копії, тому нічого не видалено."
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleanup finished"
+msgstr "Очищення завершено"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleanup finished with errors"
+msgstr "Очищення завершено з помилками"
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} елемент"
+msgstr[1] "{n} елементи"
+msgstr[2] "{n} елементів"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Clean {n} item"
+msgid_plural "Clean {n} items"
+msgstr[0] "Очистити {n} елемент"
+msgstr[1] "Очистити {n} елементи"
+msgstr[2] "Очистити {n} елементів"
+
+#: ui/pages/cleanup_page.cpp
+msgid "The game saves of {n} account are included."
+msgid_plural "The game saves of {n} accounts are included."
+msgstr[0] "Сюди входять збереження ігор {n} акаунта."
+msgstr[1] "Сюди входять збереження ігор {n} акаунтів."
+msgstr[2] "Сюди входять збереження ігор {n} акаунтів."
+
+#: ui/pages/cleanup_page.cpp
+msgid "A backup is saved in Backups, so you can restore everything."
+msgstr "Резервна копія з'явиться в розділі «Резервні копії», і все можна буде відновити."
+
+#: ui/pages/cleanup_page.cpp
+msgid "No backup is made, so this cannot be undone."
+msgstr "Резервна копія не створюється, тому скасувати це буде неможливо."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Removes saves of the games you pick. You stay signed in."
+msgstr "Видаляє збереження вибраних ігор. Ви залишитеся в акаунті."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Signs accounts out and removes their saves."
+msgstr "Виконує вихід з акаунтів і видаляє їхні збереження."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Signs accounts out. Game saves stay."
+msgstr "Виконує вихід з акаунтів. Збереження ігор залишаються."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Removes local game saves. You stay signed in."
+msgstr "Видаляє локальні збереження ігор. Ви залишитеся в акаунті."
+
+#: ui/pages/cleanup_page.cpp
+msgid "You stay signed in. Game saves stay."
+msgstr "Ви залишитеся в акаунті. Збереження ігор залишаються."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Profile"
+msgstr "Профіль"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Modified"
+msgstr "Змінено"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Reset to profile"
+msgstr "Повернути як у профілі"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for {affected} of {n} account."
+msgid_plural "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for {affected} of {n} accounts."
+msgstr[0] "Збереження й налаштування ігор, розкладки контролера, знімки екрана та сторонні ігри в бібліотеці буде видалено для {affected} з {n} акаунта."
+msgstr[1] "Збереження й налаштування ігор, розкладки контролера, знімки екрана та сторонні ігри в бібліотеці буде видалено для {affected} з {n} акаунтів."
+msgstr[2] "Збереження й налаштування ігор, розкладки контролера, знімки екрана та сторонні ігри в бібліотеці буде видалено для {affected} з {n} акаунтів."
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} excluded account is kept."
+msgid_plural "{n} excluded accounts are kept."
+msgstr[0] "{n} акаунт із винятків буде збережено."
+msgstr[1] "{n} акаунти з винятків буде збережено."
+msgstr[2] "{n} акаунтів із винятків буде збережено."
+
+#: ui/pages/cleanup_page.cpp
+msgid "No account is excluded yet."
+msgstr "У винятках ще немає жодного акаунта."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for every account that is not excluded."
+msgstr "Збереження й налаштування ігор, розкладки контролера, знімки екрана та сторонні ігри в бібліотеці буде видалено для кожного акаунта, якого немає у винятках."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Full Wipe removes personal data"
+msgstr "«Повне стирання» видаляє особисті дані"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Edit exclusions"
+msgstr "Редагувати винятки"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Games to reset"
+msgstr "Ігри для скидання"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Only the saves and settings of these games are removed, for every account that is not excluded."
+msgstr "Видаляються лише збереження й налаштування цих ігор, для кожного акаунта, якого немає у винятках."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Known games"
+msgstr "Відомі ігри"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Other AppIDs"
+msgstr "Інші AppID"
+
+#: ui/pages/cleanup_page.cpp
+msgid "None chosen"
+msgstr "Не вибрано"
+
+#: ui/pages/cleanup_page.cpp
+msgid "\"{entry}\" is not an AppID. Use digits only."
+msgstr "«{entry}» не є AppID. Використовуйте лише цифри."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Type an AppID, then Enter"
+msgstr "Введіть AppID і натисніть Enter"
+
+#: ui/pages/cleanup_page.cpp
+msgid "The number in the game's store address, for example 730."
+msgstr "Число з адреси гри в крамниці, наприклад 730."
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} item ({size}) will be removed."
+msgid_plural "{n} items ({size}) will be removed."
+msgstr[0] "Буде видалено {n} елемент ({size})."
+msgstr[1] "Буде видалено {n} елементи ({size})."
+msgstr[2] "Буде видалено {n} елементів ({size})."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Steam and any running games are closed first."
+msgstr "Спершу буде закрито Steam і всі запущені ігри."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Run Full Wipe?"
+msgstr "Запустити «Повне стирання»?"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Clean without a backup?"
+msgstr "Очистити без резервної копії?"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Keep everything"
+msgstr "Залишити все"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Pick how much to remove, see what it frees, then clean."
+msgstr "Виберіть, скільки видалити, подивіться, скільки місця звільниться, і запустіть очищення."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the restore to finish first."
+msgstr "Спершу дочекайтеся завершення відновлення."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the backup to be deleted first."
+msgstr "Спершу дочекайтеся видалення резервної копії."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the config install to finish first."
+msgstr "Спершу дочекайтеся завершення встановлення конфігу."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Back up first"
+msgstr "Спершу копія"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The newest {n} backup is kept."
+msgid_plural "The newest {n} backups are kept."
+msgstr[0] "Зберігається {n} остання резервна копія."
+msgstr[1] "Зберігаються {n} останні резервні копії."
+msgstr[2] "Зберігаються {n} останніх резервних копій."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "{n} item will be removed."
+msgid_plural "{n} items will be removed."
+msgstr[0] "Буде видалено {n} елемент."
+msgstr[1] "Буде видалено {n} елементи."
+msgstr[2] "Буде видалено {n} елементів."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "This deletes {n} file."
+msgid_plural "This deletes {n} files."
+msgstr[0] "Це видалить {n} файл."
+msgstr[1] "Це видалить {n} файли."
+msgstr[2] "Це видалить {n} файлів."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Cleaning {done} of {total}"
+msgstr "Очищення: {done} з {total}"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Making the backup"
+msgstr "Створення резервної копії"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Closing Steam"
+msgstr "Закриття Steam"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Keep the app open until the cleanup finishes. Steam stays closed until you start it."
+msgstr "Не закривайте застосунок, доки очищення не завершиться. Steam залишиться закритим, доки ви його не запустите."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The cleanup did not finish"
+msgstr "Очищення не завершилося"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Open Backups"
+msgstr "Відкрити резервні копії"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Freed {size}"
+msgstr "Звільнено {size}"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Removed {n} item."
+msgid_plural "Removed {n} items."
+msgstr[0] "Видалено {n} елемент."
+msgstr[1] "Видалено {n} елементи."
+msgstr[2] "Видалено {n} елементів."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "A backup of everything removed is in Backups."
+msgstr "Резервна копія всього видаленого є в розділі «Резервні копії»."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "No backup was made for this cleanup."
+msgstr "Для цього очищення резервну копію не створено."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "{failed} of {n} item could not be removed"
+msgid_plural "{failed} of {n} items could not be removed"
+msgstr[0] "Не вдалося видалити {failed} з {n} елемента"
+msgstr[1] "Не вдалося видалити {failed} з {n} елементів"
+msgstr[2] "Не вдалося видалити {failed} з {n} елементів"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Removed {n} item and freed {size}."
+msgid_plural "Removed {n} items and freed {size}."
+msgstr[0] "Видалено {n} елемент, звільнено {size}."
+msgstr[1] "Видалено {n} елементи, звільнено {size}."
+msgstr[2] "Видалено {n} елементів, звільнено {size}."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Close any program that uses the remaining items and clean again."
+msgstr "Закрийте програми, які використовують решту елементів, і запустіть очищення знову."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Failure messages"
+msgstr "Повідомлення про помилки"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Copy messages"
+msgstr "Копіювати повідомлення"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Clean"
+msgstr "Очистити"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Review items"
+msgstr "Перегляд елементів"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Nothing is selected"
+msgstr "Нічого не вибрано"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Pick a profile above, or tick items under What gets removed."
+msgstr "Виберіть профіль вище або позначте елементи в розділі «Що буде видалено»."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Choose games to reset"
+msgstr "Виберіть ігри для скидання"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Game Reset only removes the saves of the games you pick under Games to reset."
+msgstr "«Скидання ігор» видаляє лише збереження ігор, вибраних у розділі «Ігри для скидання»."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Could not measure the cleanup"
+msgstr "Не вдалося підрахувати розмір очищення"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Measuring the ticked items"
+msgstr "Підрахунок розміру позначених елементів"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Already clean"
+msgstr "Уже чисто"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The ticked items are already gone, or everything they cover is excluded."
+msgstr "Позначених елементів уже немає, або все, що вони охоплюють, є у винятках."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Updating for the new selection"
+msgstr "Оновлення для нового вибору"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Caches"
+msgstr "Кеш"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Logs"
+msgstr "Журнали"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Crash reports"
+msgstr "Звіти про збої"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Web data and cookies"
+msgstr "Вебдані та файли cookie"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Sign-in and account data"
+msgstr "Дані входу й акаунтів"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Controller layouts"
+msgstr "Розкладки контролера"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Saves and personal files"
+msgstr "Збереження й особисті файли"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Temporary files Steam downloads or rebuilds when it needs them."
+msgstr "Тимчасові файли, які Steam завантажує або створює заново, коли вони йому потрібні."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Records of what Steam did. Steam writes new ones."
+msgstr "Записи про те, що робив Steam. Steam створює нові."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Files left behind when Steam or a game crashed. Nothing you use is lost."
+msgstr "Файли, що залишилися після збою Steam або гри. Нічого потрібного ви не втратите."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Caches of Steam's built-in browser, which Steam rebuilds, and Steam cookies in your browsers."
+msgstr "Кеш вбудованого браузера Steam, який Steam створює заново, і файли cookie Steam у ваших браузерах."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Remembered accounts, sign-in tokens and account settings. Removing them signs accounts out."
+msgstr "Запам'ятовані акаунти, токени входу та налаштування акаунтів. Їх видалення призводить до виходу з акаунтів."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Your Steam Input layouts. Steam does not rebuild them; only Steam Cloud copies come back."
+msgstr "Ваші розкладки Steam Input. Steam не створює їх заново; повернуться лише копії зі Steam Cloud."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Local saves, screenshots and install records. Steam does not rebuild them."
+msgstr "Локальні збереження, знімки екрана та записи про встановлені ігри. Steam не створює їх заново."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Nothing found"
+msgstr "Нічого не знайдено"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "{ticked} of {total}"
+msgstr "{ticked} з {total}"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "{ticked} of {n} item ticked."
+msgid_plural "{ticked} of {n} items ticked."
+msgstr[0] "Позначено {ticked} з {n} елемента."
+msgstr[1] "Позначено {ticked} з {n} елементів."
+msgstr[2] "Позначено {ticked} з {n} елементів."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Open a group to change single items."
+msgstr "Відкрийте групу, щоб змінити окремі елементи."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "What gets removed"
+msgstr "Що буде видалено"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Search items by name or description"
+msgstr "Пошук елементів за назвою або описом"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "No item matches the search"
+msgstr "Немає елементів, що відповідають запиту"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Items are matched by name and description."
+msgstr "Пошук виконується за назвою та описом елементів."
+
+#: ui/pages/cleanup_targets.cpp
+#: ui/pages/settings_page.cpp
+msgid "Clear search"
+msgstr "Очистити пошук"
+
+#: ui/pages/configs_page.cpp
+msgid "Config files (*.cfg)"
+msgstr "Файли конфігів (*.cfg)"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a config file"
+msgstr "Імпорт файлу конфігу"
+
+#: ui/pages/configs_page.cpp
+msgid "No autoexec configs yet"
+msgstr "Конфігів autoexec ще немає"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a .cfg file to keep it here. You can then install it into any supported Source game, for example as the autoexec.cfg that runs at every launch."
+msgstr "Імпортуйте файл .cfg, щоб зберігати його тут. Потім його можна встановити в будь-яку підтримувану гру на Source, наприклад як autoexec.cfg, який виконується під час кожного запуску."
+
+#: ui/pages/configs_page.cpp
+msgid "Video settings (*.txt)"
+msgstr "Налаштування відео (*.txt)"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a CS2 video settings file"
+msgstr "Імпорт файлу налаштувань відео CS2"
+
+#: ui/pages/configs_page.cpp
+msgid "No video settings files yet"
+msgstr "Файлів налаштувань відео ще немає"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a cs2_video.txt to keep it here. You can then install it into the CS2 settings of one or more Steam accounts on this PC."
+msgstr "Імпортуйте cs2_video.txt, щоб зберігати його тут. Потім його можна встановити в налаштування CS2 одного або кількох акаунтів Steam на цьому ПК."
+
+#: ui/pages/configs_page.cpp
+msgid "The file could not be opened."
+msgstr "Не вдалося відкрити файл."
+
+#: ui/pages/configs_page.cpp
+msgid "{game} was closed first."
+msgstr "Гру {game} спершу було закрито."
+
+#: ui/pages/configs_page.cpp
+msgid "The previous file was kept as {file}."
+msgstr "Попередній файл збережено як {file}."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed {file} to {game}"
+msgstr "Файл {file} встановлено в {game}"
+
+#: ui/pages/configs_page.cpp
+msgid "The installed file is gone"
+msgstr "Встановленого файлу більше немає"
+
+#: ui/pages/configs_page.cpp
+msgid "It was moved or deleted after the install."
+msgstr "Його перемістили або видалили після встановлення."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed cs2_video.txt to {n} account"
+msgid_plural "Installed cs2_video.txt to {n} accounts"
+msgstr[0] "Файл cs2_video.txt встановлено для {n} акаунта"
+msgstr[1] "Файл cs2_video.txt встановлено для {n} акаунтів"
+msgstr[2] "Файл cs2_video.txt встановлено для {n} акаунтів"
+
+#: ui/pages/configs_page.cpp
+msgid "Enter a file name."
+msgstr "Введіть ім'я файлу."
+
+#: ui/pages/configs_page.cpp
+msgid "A file name cannot contain / \\ < > : \" | ? *"
+msgstr "Ім'я файлу не може містити / \\ < > : \" | ? *"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was imported"
+msgstr "Нічого не імпортовано"
+
+#: ui/pages/configs_page.cpp
+msgid "The app runs in read-only mode."
+msgstr "Застосунок працює в режимі лише для читання."
+
+#: ui/pages/configs_page.cpp
+msgid "Could not import {file}"
+msgstr "Не вдалося імпортувати {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The file could not be copied into the library. The log has the reason."
+msgstr "Не вдалося скопіювати файл до бібліотеки. Причину вказано в журналі."
+
+#: ui/pages/configs_page.cpp
+msgid "Imported {file}"
+msgstr "Файл {file} імпортовано"
+
+#: ui/pages/configs_page.cpp
+msgid "The library already had a file named {file}."
+msgstr "У бібліотеці вже був файл з іменем {file}."
+
+#: ui/pages/configs_page.cpp
+msgid "Imported as {file}"
+msgstr "Імпортовано як {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was deleted"
+msgstr "Нічого не видалено"
+
+#: ui/pages/configs_page.cpp
+msgid "Could not delete {file}"
+msgstr "Не вдалося видалити {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The file is in use or already gone."
+msgstr "Файл використовується, або його вже немає."
+
+#: ui/pages/configs_page.cpp
+msgid "Deleted {file}"
+msgstr "Файл {file} видалено"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was installed"
+msgstr "Нічого не встановлено"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "Installing {file} to {game}"
+msgstr "Встановлення {file} в {game}"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "The install stopped: {error}"
+msgstr "Встановлення перервано: {error}"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "Installing video settings to {n} account"
+msgid_plural "Installing video settings to {n} accounts"
+msgstr[0] "Встановлення налаштувань відео для {n} акаунта"
+msgstr[1] "Встановлення налаштувань відео для {n} акаунтів"
+msgstr[2] "Встановлення налаштувань відео для {n} акаунтів"
+
+#: ui/pages/configs_page.cpp
+msgid "The account is no longer in Steam's userdata."
+msgstr "Цього акаунта більше немає в папці userdata Steam."
+
+#: ui/pages/configs_page.cpp
+#: core/autoexec.cpp
+msgid "The library file is missing."
+msgstr "Файлу немає в бібліотеці."
+
+#: ui/pages/configs_page.cpp
+msgid "Saved configs"
+msgstr "Збережені конфіги"
+
+#: ui/pages/configs_page.cpp
+msgid "Import file"
+msgstr "Імпорт файлу"
+
+#: ui/pages/configs_page.cpp
+msgid "Cannot read this file"
+msgstr "Не вдається прочитати цей файл"
+
+#: ui/pages/configs_page.cpp
+msgid "Delete {file}"
+msgstr "Видалити {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The library file is gone"
+msgstr "Файлу більше немає в бібліотеці"
+
+#: ui/pages/configs_page.cpp
+msgid "The preview needs the file's text."
+msgstr "Для перегляду потрібен текст файлу."
+
+#: ui/pages/configs_page.cpp
+msgid "This file is empty"
+msgstr "Цей файл порожній"
+
+#: ui/pages/configs_page.cpp
+msgid "{n} line, {size}"
+msgid_plural "{n} lines, {size}"
+msgstr[0] "{n} рядок, {size}"
+msgstr[1] "{n} рядки, {size}"
+msgstr[2] "{n} рядків, {size}"
+
+#: ui/pages/configs_page.cpp
+msgid "Preview"
+msgstr "Перегляд"
+
+#: ui/pages/configs_page.cpp
+msgid "Showing the first {shown} of {total}. Install copies the whole file."
+msgstr "Показано перші {shown} з {total}. Під час встановлення копіюється весь файл."
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed"
+msgstr "Не вдалося встановити"
+
+#: ui/pages/configs_page.cpp
+msgid "Game"
+msgstr "Гра"
+
+#: ui/pages/configs_page.cpp
+msgid "File name"
+msgstr "Ім'я файлу"
+
+#: ui/pages/configs_page.cpp
+msgid "Not installed"
+msgstr "Не встановлено"
+
+#: ui/pages/configs_page.cpp
+msgid "Not found in any Steam library."
+msgstr "Не знайдено в жодній бібліотеці Steam."
+
+#: ui/pages/configs_page.cpp
+msgid "In the game's cfg folder"
+msgstr "У папці cfg гри"
+
+#: ui/pages/configs_page.cpp
+msgid "Use autoexec.cfg to run it at every launch, or another name and exec it from the console."
+msgstr "Назвіть файл autoexec.cfg, щоб він виконувався під час кожного запуску, або виберіть інше ім'я й запускайте його з консолі командою exec."
+
+#: ui/pages/configs_page.cpp
+msgid "Install to {game}"
+msgstr "Встановити в {game}"
+
+#: ui/pages/configs_page.cpp
+msgid "Installing. {game} is closed first if it is running, which can take a few seconds."
+msgstr "Триває встановлення. Якщо гру {game} запущено, її спершу буде закрито. Це може тривати кілька секунд."
+
+#: ui/pages/configs_page.cpp
+msgid "The file cannot be read, so it cannot be installed."
+msgstr "Файл не читається, тому його не можна встановити."
+
+#: ui/pages/configs_page.cpp
+msgid "Install {game} with Steam first, or pick another game."
+msgstr "Спершу встановіть {game} через Steam або виберіть іншу гру."
+
+#: ui/pages/configs_page.cpp
+msgid "Fix the file name to install."
+msgstr "Виправте ім'я файлу, щоб установити його."
+
+#: ui/pages/configs_page.cpp
+msgid "{game} is closed first if it is running."
+msgstr "Якщо гру {game} запущено, її спершу буде закрито."
+
+#: ui/pages/configs_page.cpp
+msgid "An existing {file} is kept as a backup copy next to it."
+msgstr "Наявний файл {file} збережеться поруч як резервна копія."
+
+#: ui/pages/configs_page.cpp
+msgid "No accounts found in Steam's userdata"
+msgstr "У папці userdata Steam не знайдено акаунтів"
+
+#: ui/pages/configs_page.cpp
+msgid "Sign in to Steam once with the account, then re-detect Steam in Settings."
+msgstr "Один раз увійдіть у Steam із цим акаунтом, а потім повторіть пошук Steam у налаштуваннях."
+
+#: ui/pages/configs_page.cpp
+msgid "Filter accounts"
+msgstr "Фільтр акаунтів"
+
+#: ui/pages/configs_page.cpp
+msgid "Each account starts CS2 with these video settings."
+msgstr "Кожен акаунт запускає CS2 із цими налаштуваннями відео."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed to {n} account"
+msgid_plural "Installed to {n} accounts"
+msgstr[0] "Встановлено для {n} акаунта"
+msgstr[1] "Встановлено для {n} акаунтів"
+msgstr[2] "Встановлено для {n} акаунтів"
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed for the account"
+msgstr "Не вдалося встановити для акаунта"
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed for every account"
+msgstr "Не вдалося встановити для жодного акаунта"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was changed. The reason is listed per account below."
+msgstr "Нічого не змінено. Причину для кожного акаунта вказано нижче."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed to {done} of {n} account"
+msgid_plural "Installed to {done} of {n} accounts"
+msgstr[0] "Встановлено для {done} з {n} акаунта"
+msgstr[1] "Встановлено для {done} з {n} акаунтів"
+msgstr[2] "Встановлено для {done} з {n} акаунтів"
+
+#: ui/pages/configs_page.cpp
+msgid "The failed accounts keep their old settings. The reason is listed below."
+msgstr "Акаунти, для яких не вдалося встановити, зберігають старі налаштування. Причину вказано нижче."
+
+#: ui/pages/configs_page.cpp
+msgid "{account}: installed"
+msgstr "{account}: встановлено"
+
+#: ui/pages/configs_page.cpp
+msgid "{account}: failed"
+msgstr "{account}: помилка"
+
+#: ui/pages/configs_page.cpp
+msgid "Install"
+msgstr "Встановити"
+
+#: ui/pages/configs_page.cpp
+msgid "Install to {n} account"
+msgid_plural "Install to {n} accounts"
+msgstr[0] "Встановити для {n} акаунта"
+msgstr[1] "Встановити для {n} акаунтів"
+msgstr[2] "Встановити для {n} акаунтів"
+
+#: ui/pages/configs_page.cpp
+msgid "There is no account to install to."
+msgstr "Немає акаунта, для якого можна встановити файл."
+
+#: ui/pages/configs_page.cpp
+msgid "Tick at least one account to install to."
+msgstr "Позначте принаймні один акаунт для встановлення."
+
+#: ui/pages/configs_page.cpp
+msgid "Each account's current video settings are kept as a backup copy."
+msgstr "Поточні налаштування відео кожного акаунта зберігаються як резервна копія."
+
+#: ui/pages/configs_page.cpp
+msgid "Select a config to preview and install it"
+msgstr "Виберіть конфіг, щоб переглянути й установити його"
+
+#: ui/pages/configs_page.cpp
+msgid "The list on the left holds your saved files."
+msgstr "У списку ліворуч є ваші збережені файли."
+
+#: ui/pages/configs_page.cpp
+msgid "Delete {file}?"
+msgstr "Видалити {file}?"
+
+#: ui/pages/configs_page.cpp
+msgid "Removes {file} from the library."
+msgstr "Файл {file} буде видалено з бібліотеки."
+
+#: ui/pages/configs_page.cpp
+msgid "Removes {file} ({size}) from the library."
+msgstr "Файл {file} ({size}) буде видалено з бібліотеки."
+
+#: ui/pages/configs_page.cpp
+msgid "Copies you already installed into games or accounts stay where they are."
+msgstr "Копії, уже встановлені в ігри або для акаунтів, залишаться на місці."
+
+#: ui/pages/configs_page.cpp
+msgid "Delete"
+msgstr "Видалити"
+
+#: ui/pages/configs_page.cpp
+msgid "Save your config files here, then install them into a game or a Steam account."
+msgstr "Зберігайте тут свої конфіги, а потім встановлюйте їх у гру або для акаунта Steam."
+
+#: ui/pages/configs_page.cpp
+msgid "Autoexec"
+msgstr "Autoexec"
+
+#: ui/pages/configs_page.cpp
+msgid "CS2 video settings"
+msgstr "Налаштування відео CS2"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Write the root as HKCU, HKLM, HKCR or HKU. The long name never matches."
+msgstr "Пишіть кореневий розділ як HKCU, HKLM, HKCR або HKU. Довга назва ніколи не спрацює."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Start with HKCU, HKLM, HKCR or HKU and a backslash."
+msgstr "Почніть із HKCU, HKLM, HKCR або HKU та зворотної скісної риски."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add the key path after the root, for example HKCU\\Software\\Valve\\Steam."
+msgstr "Після кореневого розділу вкажіть шлях до розділу, наприклад HKCU\\Software\\Valve\\Steam."
+
+#: ui/pages/exclusions_page.cpp
+msgid "No paths are excluded."
+msgstr "У винятках немає шляхів."
+
+#: ui/pages/exclusions_page.cpp
+msgid "No registry entries are excluded."
+msgstr "У винятках немає записів реєстру."
+
+#: ui/pages/exclusions_page.cpp
+msgid "A folder or file, for example C:\\Steam\\config\\mine"
+msgstr "Папка або файл, наприклад C:\\Steam\\config\\mine"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Choose a folder to exclude"
+msgstr "Виберіть папку для винятків"
+
+#: ui/pages/exclusions_page.cpp
+msgid "HKCU\\Software\\Valve\\Steam\\Users\\<id> or KEY::VALUE"
+msgstr "HKCU\\Software\\Valve\\Steam\\Users\\<id> або KEY::VALUE"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Remove this path"
+msgstr "Прибрати цей шлях"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Remove this entry"
+msgstr "Прибрати цей запис"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add path"
+msgstr "Додати шлях"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add entry"
+msgstr "Додати запис"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Accounts not on this PC"
+msgstr "Акаунти не з цього ПК"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keep Steam Guard files"
+msgstr "Зберігати файли Steam Guard"
+
+#: ui/pages/exclusions_page.cpp
+msgid "\"{name}\" is not a Steam ID: it has {n} digit, not 17."
+msgid_plural "\"{name}\" is not a Steam ID: it has {n} digits, not 17."
+msgstr[0] "«{name}» не є Steam ID: у ньому {n} цифра, а не 17."
+msgstr[1] "«{name}» не є Steam ID: у ньому {n} цифри, а не 17."
+msgstr[2] "«{name}» не є Steam ID: у ньому {n} цифр, а не 17."
+
+#: ui/pages/exclusions_page.cpp
+msgid "\"{name}\" is not a Steam ID: use digits only."
+msgstr "«{name}» не є Steam ID: використовуйте лише цифри."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Accounts to keep"
+msgstr "Акаунти, які залишити"
+
+#: ui/pages/exclusions_page.cpp
+msgid "A kept account keeps its sign-in entry, its files and its Steam settings through every cleanup."
+msgstr "Під час кожного очищення акаунт, який ви залишаєте, зберігає свій запис входу, файли та налаштування Steam."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Steam was found, but no account has signed in on it."
+msgstr "Steam знайдено, але жоден акаунт у нього ще не входив."
+
+#: ui/pages/exclusions_page.cpp
+msgid "No Steam accounts were detected on this PC."
+msgstr "На цьому ПК не виявлено акаунтів Steam."
+
+#: ui/pages/exclusions_page.cpp
+msgid "signed in last"
+msgstr "останній вхід"
+
+#: ui/pages/exclusions_page.cpp
+msgid "For accounts that never signed in here."
+msgstr "Для акаунтів, які ще не входили на цьому ПК."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Type a Steam ID, then press Enter"
+msgstr "Введіть Steam ID і натисніть Enter"
+
+#: ui/pages/exclusions_page.cpp
+msgid "A Steam ID has 17 digits and starts with 7656."
+msgstr "Steam ID складається з 17 цифр і починається з 7656."
+
+#: ui/pages/exclusions_page.cpp
+msgid "What is kept for these accounts"
+msgstr "Що зберігається для цих акаунтів"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its sign-in entry in Steam's account list (loginusers.vdf)."
+msgstr "Запис входу у списку акаунтів Steam (loginusers.vdf)."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its userdata folder, with its Steam settings and game configs."
+msgstr "Папка userdata з налаштуваннями Steam і конфігами ігор."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its Steam registry entries (HKCU\\Software\\Valve\\Steam\\Users)."
+msgstr "Записи Steam у реєстрі (HKCU\\Software\\Valve\\Steam\\Users)."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its controller configs."
+msgstr "Конфіги контролера."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Automatic sign-in (AutoLoginUser, RememberPassword, LastGameNameUsed), when it points at a kept account."
+msgstr "Автоматичний вхід (AutoLoginUser, RememberPassword, LastGameNameUsed), якщо він вказує на акаунт, який ви залишаєте."
+
+#: ui/pages/exclusions_page.cpp
+msgid "The Remote Play and recent players files (remoteclients.vdf, coplay), whenever any account is kept: they cannot be split per account."
+msgstr "Файли Remote Play і недавніх гравців (remoteclients.vdf, coplay), якщо ви залишаєте хоча б один акаунт: розділити їх між акаунтами неможливо."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Steam Guard files"
+msgstr "Файли Steam Guard"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Older Steam installs keep Steam Guard files (ssfn) that spare this PC the Steam Guard code. They are kept all together or not at all."
+msgstr "Старіші інсталяції Steam зберігають файли Steam Guard (ssfn), завдяки яким на цьому ПК не потрібен код Steam Guard. Зберігаються або всі файли, або жоден."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Paths"
+msgstr "Шляхи"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Files and folders a cleanup never removes. A folder keeps everything inside it. Upper and lower case do not matter."
+msgstr "Файли й папки, які очищення ніколи не видаляє. Папка зберігає весь свій вміст. Регістр літер не має значення."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Registry keys and values a cleanup never removes. Write an entry in one of these forms:"
+msgstr "Розділи та значення реєстру, які очищення ніколи не видаляє. Укажіть запис в одній із цих форм:"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keeps the key and everything below it."
+msgstr "Зберігає розділ і все, що під ним."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keeps one value of that key."
+msgstr "Зберігає одне значення цього розділу."
+
+#: ui/pages/exclusions_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "{n} account"
+msgid_plural "{n} accounts"
+msgstr[0] "{n} акаунт"
+msgstr[1] "{n} акаунти"
+msgstr[2] "{n} акаунтів"
+
+#: ui/pages/exclusions_page.cpp
+msgid "{n} path"
+msgid_plural "{n} paths"
+msgstr[0] "{n} шлях"
+msgstr[1] "{n} шляхи"
+msgstr[2] "{n} шляхів"
+
+#: ui/pages/exclusions_page.cpp
+msgid "{n} registry entry"
+msgid_plural "{n} registry entries"
+msgstr[0] "{n} запис реєстру"
+msgstr[1] "{n} записи реєстру"
+msgstr[2] "{n} записів реєстру"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Every cleanup leaves these alone. Nothing is kept yet."
+msgstr "Очищення ніколи не чіпає того, що вказано тут. Поки що нічого не зберігається."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Every cleanup leaves these alone. Kept now: {list}."
+msgstr "Очищення ніколи не чіпає того, що вказано тут. Зараз зберігається: {list}."
+
+#: ui/pages/settings_page.cpp
+msgid "Automation"
+msgstr "Автоматизація"
+
+#: ui/pages/settings_page.cpp
+msgid "Updates"
+msgstr "Оновлення"
+
+#: ui/pages/settings_page.cpp
+msgid "Steam"
+msgstr "Steam"
+
+#: ui/pages/settings_page.cpp
+msgid "Storage"
+msgstr "Дані й папки"
+
+#: ui/pages/settings_page.cpp
+msgid "System follows the Windows app mode."
+msgstr "Системна тема відповідає режиму застосунків Windows."
+
+#: ui/pages/settings_page.cpp
+msgid "Accent color"
+msgstr "Колір акценту"
+
+#: ui/pages/settings_page.cpp
+msgid "Marks the selection, the main action and keyboard focus."
+msgstr "Виділяє вибране, головну дію та фокус клавіатури."
+
+#: ui/pages/settings_page.cpp
+msgid "Interface scale"
+msgstr "Масштаб інтерфейсу"
+
+#: ui/pages/settings_page.cpp
+msgid "Size of text and controls."
+msgstr "Розмір тексту й елементів керування."
+
+#: ui/pages/settings_page.cpp
+msgid "Increase contrast"
+msgstr "Підвищити контрастність"
+
+#: ui/pages/settings_page.cpp
+msgid "Makes dividers and control outlines easier to see."
+msgstr "Робить роздільники та контури елементів керування помітнішими."
+
+#: ui/pages/settings_page.cpp
+msgid "App language"
+msgstr "Мова застосунку"
+
+#: ui/pages/settings_page.cpp
+msgid "Update translations"
+msgstr "Оновлювати переклади"
+
+#: ui/pages/settings_page.cpp
+msgid "Fetches corrected texts from GitHub at launch and when you change the language. No account data is sent."
+msgstr "Завантажує виправлені тексти з GitHub під час запуску та зміни мови. Дані акаунтів не надсилаються."
+
+#: ui/pages/settings_page.cpp
+msgid "The translations are AI generated and can contain mistakes. Fix a text for yourself and send it to the project."
+msgstr "Переклади створено ШІ, тому в них можуть бути помилки. Виправте текст для себе й надішліть його проєкту."
+
+#: ui/pages/settings_page.cpp
+msgid "Back up before cleaning"
+msgstr "Копія перед очищенням"
+
+#: ui/pages/settings_page.cpp
+msgid "The Cleanup page starts with its backup switch on, so a cleanup can be undone."
+msgstr "На сторінці «Очищення» параметр «Спершу копія» одразу ввімкнено, щоб очищення можна було скасувати."
+
+#: ui/pages/settings_page.cpp
+msgid "Confirm before a Full Wipe"
+msgstr "Підтверджувати «Повне стирання»"
+
+#: ui/pages/settings_page.cpp
+msgid "Asks first, because a Full Wipe deletes the saved data of every account that is not kept."
+msgstr "Спершу питає, бо «Повне стирання» видаляє збережені дані всіх акаунтів, крім тих, які ви залишаєте."
+
+#: ui/pages/settings_page.cpp
+msgid "Backups to keep"
+msgstr "Скільки копій зберігати"
+
+#: ui/pages/settings_page.cpp
+msgid "When a cleanup makes a new backup, the oldest backups beyond this number are deleted."
+msgstr "Коли очищення створює нову резервну копію, найстаріші копії понад це число видаляються."
+
+#: ui/pages/settings_page.cpp
+msgid "Run Quick Clean when I sign in"
+msgstr "«Швидке очищення» під час входу"
+
+#: ui/pages/settings_page.cpp
+msgid "Each time you sign in to Windows, Quick Clean runs without opening a window and makes a backup first. Uses a Windows Task Scheduler task."
+msgstr "Під час кожного входу в Windows «Швидке очищення» запускається без відкриття вікна й спершу створює резервну копію. Використовує завдання в Планувальнику завдань Windows."
+
+#: ui/pages/settings_page.cpp
+msgid "Check for updates at startup"
+msgstr "Перевіряти оновлення під час запуску"
+
+#: ui/pages/settings_page.cpp
+msgid "Tells you when a newer version is out. Sends one request to GitHub when the app starts, nothing else."
+msgstr "Повідомляє про вихід новішої версії. Під час запуску застосунку надсилає один запит до GitHub і більше нічого."
+
+#: ui/pages/settings_page.cpp
+msgid "Installed version"
+msgstr "Встановлена версія"
+
+#: ui/pages/settings_page.cpp
+msgid "Compared with the latest release on GitHub."
+msgstr "Порівнюється з останнім випуском на GitHub."
+
+#: ui/pages/settings_page.cpp
+msgid "Skipped version"
+msgstr "Пропущена версія"
+
+#: ui/pages/settings_page.cpp
+msgid "The update notice stays hidden for this release."
+msgstr "Сповіщення про оновлення до цього випуску залишається прихованим."
+
+#: ui/pages/settings_page.cpp
+msgid "Status"
+msgstr "Статус"
+
+#: ui/pages/settings_page.cpp
+msgid "Re-detect after you move Steam or add a library folder."
+msgstr "Повторіть пошук, якщо ви перемістили Steam або додали папку бібліотеки."
+
+#: ui/pages/settings_page.cpp
+msgid "Install folder"
+msgstr "Папка встановлення"
+
+#: ui/pages/settings_page.cpp
+msgid "Account data folder"
+msgstr "Папка даних акаунтів"
+
+#: ui/pages/settings_page.cpp
+msgid "Library folders"
+msgstr "Папки бібліотеки"
+
+#: ui/pages/settings_page.cpp
+msgid "Portable mode"
+msgstr "Портативний режим"
+
+#: ui/pages/settings_page.cpp
+msgid "Keeps settings and backups next to the app. To turn it on, put a file named portable.flag next to the exe and restart."
+msgstr "Зберігає налаштування та резервні копії поруч із застосунком. Щоб увімкнути його, помістіть файл з іменем portable.flag поруч з exe та перезапустіть застосунок."
+
+#: ui/pages/settings_page.cpp
+msgid "Settings folder"
+msgstr "Папка налаштувань"
+
+#: ui/pages/settings_page.cpp
+msgid "Your settings, exclusions and window layout."
+msgstr "Ваші налаштування, винятки та розташування вікна."
+
+#: ui/pages/settings_page.cpp
+msgid "Data folder"
+msgstr "Папка даних"
+
+#: ui/pages/settings_page.cpp
+msgid "Backups and saved configs."
+msgstr "Резервні копії та збережені конфіги."
+
+#: ui/pages/settings_page.cpp
+msgid "Log folder"
+msgstr "Папка журналів"
+
+#: ui/pages/settings_page.cpp
+msgid "Version"
+msgstr "Версія"
+
+#: ui/pages/settings_page.cpp
+msgid "Source code"
+msgstr "Вихідний код"
+
+#: ui/pages/settings_page.cpp
+msgid "Releases"
+msgstr "Випуски"
+
+#: ui/pages/settings_page.cpp
+msgid "Purple"
+msgstr "Фіолетовий"
+
+#: ui/pages/settings_page.cpp
+msgid "Pink"
+msgstr "Рожевий"
+
+#: ui/pages/settings_page.cpp
+msgid "Orange"
+msgstr "Помаранчевий"
+
+#: ui/pages/settings_page.cpp
+msgid "Yellow"
+msgstr "Жовтий"
+
+#: ui/pages/settings_page.cpp
+msgid "Graphite"
+msgstr "Графітовий"
+
+#: ui/pages/settings_page.cpp
+msgid "Default blue"
+msgstr "Типовий синій"
+
+#: ui/pages/settings_page.cpp
+msgid "Find a text"
+msgstr "Знайти текст"
+
+#: ui/pages/settings_page.cpp
+msgid "Keeps every backup"
+msgstr "Зберігаються всі копії"
+
+#: ui/pages/settings_page.cpp
+msgid "0 keeps every backup"
+msgstr "0: зберігати всі копії"
+
+#: ui/pages/settings_page.cpp
+msgid "Reading the Task Scheduler"
+msgstr "Читання Планувальника завдань"
+
+#: ui/pages/settings_page.cpp
+msgid "Adding the sign-in task"
+msgstr "Додавання завдання автозапуску"
+
+#: ui/pages/settings_page.cpp
+msgid "Quick Clean now runs when you sign in"
+msgstr "«Швидке очищення» тепер запускається під час входу"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not add the sign-in task"
+msgstr "Не вдалося додати завдання автозапуску"
+
+#: ui/pages/settings_page.cpp
+msgid "Task Scheduler refused the change. The switch is off."
+msgstr "Планувальник завдань відхилив зміну. Перемикач вимкнено."
+
+#: ui/pages/settings_page.cpp
+msgid "Removing the sign-in task"
+msgstr "Видалення завдання автозапуску"
+
+#: ui/pages/settings_page.cpp
+msgid "The sign-in task was removed"
+msgstr "Завдання автозапуску видалено"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not remove the sign-in task"
+msgstr "Не вдалося видалити завдання автозапуску"
+
+#: ui/pages/settings_page.cpp
+msgid "Task Scheduler refused the change. The task is still there."
+msgstr "Планувальник завдань відхилив зміну. Завдання залишилося на місці."
+
+#: ui/pages/settings_page.cpp
+msgid "Could not read the Task Scheduler state."
+msgstr "Не вдалося прочитати стан Планувальника завдань."
+
+#: ui/pages/settings_page.cpp
+msgid "Read it again"
+msgstr "Прочитати знову"
+
+#: ui/pages/settings_page.cpp
+msgid "Next run: {time}"
+msgstr "Наступний запуск: {time}"
+
+#: ui/pages/settings_page.cpp
+#: app/app_state.cpp
+msgid "Checking for updates"
+msgstr "Перевірка оновлень"
+
+#: ui/pages/settings_page.cpp
+msgid "This is the latest release."
+msgstr "Це останній випуск."
+
+#: ui/pages/settings_page.cpp
+msgid "Version {version} is available on GitHub."
+msgstr "Версія {version} доступна на GitHub."
+
+#: ui/pages/settings_page.cpp
+msgid "Could not reach GitHub. Check the connection and try again."
+msgstr "Не вдалося зв'язатися з GitHub. Перевірте з'єднання та спробуйте ще раз."
+
+#: ui/pages/settings_page.cpp
+msgid "Asking GitHub for the latest release."
+msgstr "Запит останнього випуску в GitHub."
+
+#: ui/pages/settings_page.cpp
+msgid "Check now"
+msgstr "Перевірити зараз"
+
+#: ui/pages/settings_page.cpp
+msgid "Stop skipping"
+msgstr "Не пропускати"
+
+#: ui/pages/settings_page.cpp
+msgid "{accounts} and {folders} found."
+msgstr "Знайдено: {accounts} і {folders}."
+
+#: ui/pages/settings_page.cpp
+msgid "{n} library folder"
+msgid_plural "{n} library folders"
+msgstr[0] "{n} папка бібліотеки"
+msgstr[1] "{n} папки бібліотеки"
+msgstr[2] "{n} папок бібліотеки"
+
+#: ui/pages/settings_page.cpp
+msgid "Install Steam or start it once, then re-detect."
+msgstr "Установіть Steam або запустіть його один раз, а потім повторіть пошук."
+
+#: ui/pages/settings_page.cpp
+msgid "Found"
+msgstr "Знайдено"
+
+#: ui/pages/settings_page.cpp
+msgid "Steam Tracer Cleaner looks for Steam in the registry and in Steam's default install folder. Until it is found, Cleanup, Audit and Configs have nothing to work on."
+msgstr "Steam Tracer Cleaner шукає Steam у реєстрі та в типовій папці встановлення Steam. Доки його не знайдено, розділам «Очищення», «Аудит» і «Конфіги» немає з чим працювати."
+
+#: ui/pages/settings_page.cpp
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "{n} папка"
+msgstr[1] "{n} папки"
+msgstr[2] "{n} папок"
+
+#: ui/pages/settings_page.cpp
+msgid "No library folders were found."
+msgstr "Папок бібліотеки не знайдено."
+
+#: ui/pages/settings_page.cpp
+msgid "{n} account signed in on this PC"
+msgid_plural "{n} accounts signed in on this PC"
+msgstr[0] "На цьому ПК виконано вхід у {n} акаунт"
+msgstr[1] "На цьому ПК виконано вхід у {n} акаунти"
+msgstr[2] "На цьому ПК виконано вхід у {n} акаунтів"
+
+#: ui/pages/settings_page.cpp
+msgid "Choose accounts to keep"
+msgstr "Вибрати акаунти, які залишити"
+
+#: ui/pages/settings_page.cpp
+msgid "On"
+msgstr "Увімкнено"
+
+#: ui/pages/settings_page.cpp
+msgid "Off"
+msgstr "Вимкнено"
+
+#: ui/pages/settings_page.cpp
+msgid "Repository on GitHub"
+msgstr "Репозиторій на GitHub"
+
+#: ui/pages/settings_page.cpp
+msgid "Releases and downloads"
+msgstr "Випуски й завантаження"
+
+#: ui/pages/settings_page.cpp
+msgid "Changes are saved as you make them."
+msgstr "Зміни зберігаються одразу."
+
+#: ui/pages/settings_page.cpp
+msgid "Search settings"
+msgstr "Пошук у налаштуваннях"
+
+#: ui/pages/settings_page.cpp
+msgid "No setting name or description contains \"{query}\"."
+msgstr "Ні в назвах, ні в описах налаштувань немає «{query}»."
+
+#: ui/pages/settings_page.cpp
+msgid "No matching settings"
+msgstr "Немає відповідних налаштувань"
+
+#: ui/pages/settings_widgets.cpp
+msgid "This folder does not exist yet"
+msgstr "Цієї папки ще немає"
+
+#: app/translations.cpp
+msgid "Updating the translations"
+msgstr "Оновлення перекладів"
+
+#. message
+#: core/autoexec.cpp
+msgid "The existing file could not be backed up: {error}"
+msgstr "Не вдалося створити резервну копію наявного файлу: {error}"
+
+#. message
+#: core/autoexec.cpp
+msgid "The file could not be copied: {error}"
+msgstr "Не вдалося скопіювати файл: {error}"
+
+#: core/autoexec.cpp
+msgid "This game is not supported."
+msgstr "Ця гра не підтримується."
+
+#. message
+#: core/autoexec.cpp
+msgid "No installed copy of {game} was found in any Steam library."
+msgstr "Встановлену гру {game} не знайдено в жодній бібліотеці Steam."
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the file {path}"
+msgstr "Не вдалося видалити файл: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the folder {path}"
+msgstr "Не вдалося видалити папку: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Not a valid registry path: {path}"
+msgstr "Недійсний шлях у реєстрі: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the registry value {path}"
+msgstr "Не вдалося видалити значення реєстру: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the registry key {path}"
+msgstr "Не вдалося видалити розділ реєстру: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not clear the registry value {path}"
+msgstr "Не вдалося очистити значення реєстру: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not set the registry value {path}"
+msgstr "Не вдалося задати значення реєстру: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not read the Steam settings file {path}"
+msgstr "Не вдалося прочитати файл налаштувань Steam: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "The Steam settings file has unexpected content: {path}"
+msgstr "Неочікуваний вміст у файлі налаштувань Steam: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not save the Steam settings file {path}"
+msgstr "Не вдалося зберегти файл налаштувань Steam: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not open the browser cookies in {path}"
+msgstr "Не вдалося відкрити файли cookie браузера: {path}"
+
+#: core/cleaner.cpp
+msgid "This kind of item is not supported"
+msgstr "Елементи цього виду не підтримуються"
+
+#: core/profile.cpp
+msgid "Quick Clean"
+msgstr "Швидке очищення"
+
+#: core/profile.cpp
+msgid "Caches, logs and crash reports. Steam rebuilds all of it."
+msgstr "Кеш, журнали та звіти про збої. Усе це Steam створює заново."
+
+#: core/profile.cpp
+msgid "Account Reset"
+msgstr "Скидання акаунтів"
+
+#: core/profile.cpp
+msgid "Quick Clean, plus saved sign-ins and Steam's cookies in your browsers. Excluded accounts stay signed in."
+msgstr "«Швидке очищення», а також збережені входи та файли cookie Steam у ваших браузерах. Вхід в акаунти з винятків зберігається."
+
+#: core/profile.cpp
+msgid "Full Wipe"
+msgstr "Повне стирання"
+
+#: core/profile.cpp
+msgid "Account Reset, plus game saves, screenshots and controller layouts. Excluded accounts are kept."
+msgstr "«Скидання акаунтів», а також збереження ігор, знімки екрана та розкладки контролера. Акаунти з винятків зберігаються."
+
+#: core/profile.cpp
+msgid "Game Reset"
+msgstr "Скидання ігор"
+
+#: core/profile.cpp
+msgid "Saves and settings of the games you choose. Other games and excluded accounts are left alone."
+msgstr "Збереження й налаштування вибраних вами ігор. Інші ігри та акаунти з винятків залишаються недоторканими."
+
+#: core/targets.cpp
+msgid "Steam crash reports"
+msgstr "Звіти про збої Steam"
+
+#: core/targets.cpp
+msgid "Files Steam writes when it crashes. Nothing you use is lost. The dumps folder and .dmp files in the Steam folder."
+msgstr "Файли, які Steam записує під час збою. Нічого потрібного ви не втратите. Папка dumps і файли .dmp у папці Steam."
+
+#: core/targets.cpp
+msgid "Steam logs"
+msgstr "Журнали Steam"
+
+#: core/targets.cpp
+msgid "Records of what Steam did. Steam starts new ones. The logs folder, overlay logs and .last files in the Steam folder."
+msgstr "Записи про те, що робив Steam. Steam почне нові. Папка logs, журнали оверлея та файли .last у папці Steam."
+
+#: core/targets.cpp
+msgid "Store and library data"
+msgstr "Дані крамниці та бібліотеки"
+
+#: core/targets.cpp
+msgid "Steam downloads it again, so the library looks bare for a moment after the next start. appcache: httpcache, librarycache, appinfo.vdf, packageinfo.vdf."
+msgstr "Steam завантажить їх знову, тому після наступного запуску бібліотека ненадовго здаватиметься порожньою. appcache: httpcache, librarycache, appinfo.vdf, packageinfo.vdf."
+
+#: core/targets.cpp
+msgid "Download manifests"
+msgstr "Маніфести завантажень"
+
+#: core/targets.cpp
+msgid "Lists of downloaded game files, which also show which games this PC had. Steam gets them again when it updates a game. The depotcache folder of each library."
+msgstr "Списки завантажених файлів ігор, з яких також видно, які ігри були на цьому ПК. Steam отримає їх знову під час оновлення гри. Папка depotcache у кожній бібліотеці."
+
+#: core/targets.cpp
+msgid "Shader cache"
+msgstr "Кеш шейдерів"
+
+#: core/targets.cpp
+msgid "Graphics data games prepare on their first start. Games build it again, so that first start can stutter. steamapps\\shadercache in each library."
+msgstr "Графічні дані, які ігри готують під час першого запуску. Ігри створять їх знову, тому такий перший запуск може йти ривками. steamapps\\shadercache у кожній бібліотеці."
+
+#: core/targets.cpp
+msgid "Unfinished Workshop downloads"
+msgstr "Незавершені завантаження Майстерні"
+
+#: core/targets.cpp
+msgid "Workshop items that were still downloading. Steam downloads them again. steamapps\\workshop\\temp and downloads in each library."
+msgstr "Предмети Майстерні, які ще завантажувалися. Steam завантажить їх знову. steamapps\\workshop\\temp і downloads у кожній бібліотеці."
+
+#: core/targets.cpp
+msgid "Steam web cache"
+msgstr "Вебкеш Steam"
+
+#: core/targets.cpp
+msgid "Pages, cookies and sessions saved by Steam's built-in browser. Steam builds it again. htmlcache, GPUCache, Code Cache and Local State under %LOCALAPPDATA%\\Steam."
+msgstr "Сторінки, файли cookie та сеанси, збережені вбудованим браузером Steam. Steam створить їх заново. htmlcache, GPUCache, Code Cache і Local State у %LOCALAPPDATA%\\Steam."
+
+#: core/targets.cpp
+msgid "Remembered accounts"
+msgstr "Запам'ятовані акаунти"
+
+#: core/targets.cpp
+msgid "The accounts on Steam's sign-in screen. They no longer show there; excluded accounts stay. config\\loginusers.vdf."
+msgstr "Акаунти на екрані входу Steam. Вони більше не показуватимуться там; акаунти з винятків залишаться. config\\loginusers.vdf."
+
+#: core/targets.cpp
+msgid "Old Steam Guard files"
+msgstr "Старі файли Steam Guard"
+
+#: core/targets.cpp
+msgid "Files older Steam versions used to skip the Steam Guard code. Current Steam no longer makes them. ssfn files in the Steam folder."
+msgstr "Файли, які дозволяли старим версіям Steam не запитувати код Steam Guard. Нинішній Steam їх більше не створює. Файли ssfn у папці Steam."
+
+#: core/targets.cpp
+msgid "Sign-in registry values"
+msgstr "Значення входу в реєстрі"
+
+#: core/targets.cpp
+msgid "Which account Steam signs in to on its own, so Steam asks you to sign in again. With an excluded account, Steam signs in to that one instead. AutoLoginUser, RememberPassword, LastGameNameUsed and PseudoUUID under HKCU\\Software\\Valve\\Steam."
+msgstr "Акаунт, у який Steam входить сам. Після видалення Steam знову попросить вас увійти. Якщо у винятках є акаунт, Steam увійде в нього. AutoLoginUser, RememberPassword, LastGameNameUsed і PseudoUUID у HKCU\\Software\\Valve\\Steam."
+
+#: core/targets.cpp
+msgid "Per-account registry keys"
+msgstr "Розділи реєстру для акаунтів"
+
+#: core/targets.cpp
+msgid "Settings older Steam versions kept for each account. Excluded accounts are skipped. HKCU\\Software\\Valve\\Steam\\Users."
+msgstr "Налаштування, які старі версії Steam зберігали для кожного акаунта. Акаунти з винятків пропускаються. HKCU\\Software\\Valve\\Steam\\Users."
+
+#: core/targets.cpp
+msgid "Running Steam notes"
+msgstr "Нотатки про запущений Steam"
+
+#: core/targets.cpp
+msgid "Registry notes about the running Steam process. Steam writes them again when it starts. HKCU\\Software\\Valve\\Steam\\ActiveProcess."
+msgstr "Нотатки в реєстрі про запущений процес Steam. Steam запише їх знову під час запуску. HKCU\\Software\\Valve\\Steam\\ActiveProcess."
+
+#: core/targets.cpp
+msgid "Streaming devices and co-play"
+msgstr "Потокова передача й недавні гравці"
+
+#: core/targets.cpp
+msgid "Devices Steam paired for streaming and the co-play files of recent sessions. Skipped while any account is excluded. config\\remoteclients.vdf and coplay files."
+msgstr "Пристрої, які Steam під'єднав для потокової передачі, і файли coplay останніх сеансів. Пропускаються, доки у винятках є хоча б один акаунт. config\\remoteclients.vdf і файли coplay."
+
+#: core/targets.cpp
+msgid "Profile pictures"
+msgstr "Аватари профілів"
+
+#: core/targets.cpp
+msgid "Avatars Steam saved for you and your friends. Steam downloads them again; those of excluded accounts stay. config\\avatarcache."
+msgstr "Ваші аватари й аватари друзів, збережені Steam. Steam завантажить їх знову; аватари акаунтів із винятків залишаться. config\\avatarcache."
+
+#: core/targets.cpp
+msgid "Game saves and settings"
+msgstr "Збереження й налаштування ігор"
+
+#: core/targets.cpp
+msgid "Each account's local saves, game settings and Steam settings. Only saves kept in Steam Cloud can come back. Excluded accounts are kept. userdata\\<id>."
+msgstr "Локальні збереження, налаштування ігор і налаштування Steam кожного акаунта. Повернутися можуть лише збереження зі Steam Cloud. Акаунти з винятків зберігаються. userdata\\<id>."
+
+#: core/targets.cpp
+msgid "Steam Input layouts"
+msgstr "Розкладки Steam Input"
+
+#: core/targets.cpp
+msgid "Your controller button layouts. Layouts without a Steam Cloud copy are lost. userdata\\<id>\\config\\controller_configs and Steam Controller Configs."
+msgstr "Ваші розкладки кнопок контролера. Розкладки без копії у Steam Cloud буде втрачено. userdata\\<id>\\config\\controller_configs і Steam Controller Configs."
+
+#: core/targets.cpp
+msgid "Steam cookies in your browsers"
+msgstr "Файли cookie Steam у браузерах"
+
+#: core/targets.cpp
+msgid "Signs you out of the Steam store and community websites in Chrome, Edge, Brave, Vivaldi and Firefox. Close those browsers first."
+msgstr "Виконує вихід на сайтах крамниці та спільноти Steam у Chrome, Edge, Brave, Vivaldi і Firefox. Спершу закрийте ці браузери."
+
+#: core/targets.cpp
+msgid "Game crash reports"
+msgstr "Звіти про збої ігор"
+
+#: core/targets.cpp
+msgid "Crash files of Steam, SteamVR and Valve games such as Counter-Strike 2 and Dota 2. Nothing you use is lost. %LOCALAPPDATA%\\CrashDumps."
+msgstr "Файли збоїв Steam, SteamVR та ігор Valve, як-от Counter-Strike 2 і Dota 2. Нічого потрібного ви не втратите. %LOCALAPPDATA%\\CrashDumps."
+
+#: core/targets.cpp
+msgid "Saved sign-in tokens"
+msgstr "Збережені токени входу"
+
+#: core/targets.cpp
+msgid "Keep accounts signed in, so Steam asks for the password again. With an excluded account only the others' entries go; otherwise Steam makes the file anew. config\\config.vdf."
+msgstr "Вони зберігають вхід в акаунти, тому після видалення Steam знову запитає пароль. Якщо у винятках є акаунт, видаляються лише записи решти; інакше Steam створює файл заново. config\\config.vdf."
+
+#: core/targets.cpp
+msgid "Game stats cache"
+msgstr "Кеш статистики ігор"
+
+#: core/targets.cpp
+msgid "Achievement and stats data saved for each game. Steam downloads it again. appcache\\stats."
+msgstr "Дані про досягнення та статистику, збережені для кожної гри. Steam завантажить їх знову. appcache\\stats."
+
+#: core/targets.cpp
+msgid "Big Picture web cache"
+msgstr "Вебкеш Big Picture"
+
+#: core/targets.cpp
+msgid "Web cache of Big Picture mode. Steam builds it again. tenfoot\\config\\httpcache."
+msgstr "Вебкеш режиму Big Picture. Steam створить його заново. tenfoot\\config\\httpcache."
+
+#: core/targets.cpp
+msgid "Overlay web cache"
+msgstr "Вебкеш оверлея"
+
+#: core/targets.cpp
+msgid "Web cache of the browser in the in-game overlay. Steam builds it again. config\\overlayhtmlcache."
+msgstr "Вебкеш браузера в ігровому оверлеї. Steam створить його заново. config\\overlayhtmlcache."
+
+#: core/targets.cpp
+msgid "Unfinished game downloads"
+msgstr "Незавершені завантаження ігор"
+
+#: core/targets.cpp
+msgid "Parts of installs and updates that did not finish. Steam downloads them again from the start. steamapps\\downloading in each library."
+msgstr "Частини встановлень і оновлень, які не завершилися. Steam завантажить їх знову із самого початку. steamapps\\downloading у кожній бібліотеці."
+
+#: core/targets.cpp
+msgid "Per-game registry entries"
+msgstr "Записи ігор у реєстрі"
+
+#: core/targets.cpp
+msgid "What Steam noted for each game, such as language and install state. Steam adds entries again as needed. HKCU\\Software\\Valve\\Steam\\Apps."
+msgstr "Те, що Steam записав про кожну гру, наприклад мову та стан встановлення. Steam знову додасть записи, коли буде потрібно. HKCU\\Software\\Valve\\Steam\\Apps."
+
+#: core/targets.cpp
+msgid "steam:// link handler"
+msgstr "Обробник посилань steam://"
+
+#: core/targets.cpp
+msgid "Lets links on websites open Steam. Steam registers it again when it starts. HKCR\\steam and HKCU\\Software\\Classes\\steam."
+msgstr "Дає змогу посиланням на сайтах відкривати Steam. Steam знову зареєструє його під час запуску. HKCR\\steam і HKCU\\Software\\Classes\\steam."
+
+#: core/targets.cpp
+msgid "Non-Steam games in your library"
+msgstr "Сторонні ігри у вашій бібліотеці"
+
+#: core/targets.cpp
+msgid "Programs you added to your Steam library yourself. They leave the library; excluded accounts are skipped. userdata\\<id>\\config\\shortcuts.vdf."
+msgstr "Програми, які ви самі додали до бібліотеки Steam. Вони зникнуть із бібліотеки; акаунти з винятків пропускаються. userdata\\<id>\\config\\shortcuts.vdf."
+
+#: core/targets.cpp
+msgid "Screenshots"
+msgstr "Знімки екрана"
+
+#: core/targets.cpp
+msgid "Screenshots taken with Steam, for each account. They are deleted from this PC. userdata\\<id>\\760\\remote."
+msgstr "Знімки екрана кожного акаунта, зроблені у Steam. Їх буде видалено з цього ПК. userdata\\<id>\\760\\remote."
+
+#: core/targets.cpp
+msgid "Inventory message cache"
+msgstr "Кеш повідомлень інвентарю"
+
+#: core/targets.cpp
+msgid "Inventory notifications saved for each account. Steam gets them again. userdata\\<id>\\inventorymsgcache."
+msgstr "Сповіщення інвентарю, збережені для кожного акаунта. Steam отримає їх знову. userdata\\<id>\\inventorymsgcache."
+
+#: core/targets.cpp
+msgid "Account library images"
+msgstr "Зображення бібліотек акаунтів"
+
+#: core/targets.cpp
+msgid "Library artwork and details saved for each account. Steam downloads them again. userdata\\<id>\\config\\librarycache."
+msgstr "Обкладинки й відомості бібліотеки, збережені для кожного акаунта. Steam завантажить їх знову. userdata\\<id>\\config\\librarycache."
+
+#: core/targets.cpp
+msgid "Collections and hidden games"
+msgstr "Колекції та приховані ігри"
+
+#: core/targets.cpp
+msgid "Your library collections, hidden games and tags, for each account. They come back only from a Steam Cloud copy. userdata\\<id>\\7\\remote\\sharedconfig.vdf."
+msgstr "Колекції вашої бібліотеки, приховані ігри та мітки кожного акаунта. Вони повернуться лише з копії у Steam Cloud. userdata\\<id>\\7\\remote\\sharedconfig.vdf."
+
+#: core/targets.cpp
+msgid "Installed game records"
+msgstr "Записи про встановлені ігри"
+
+#: core/targets.cpp
+msgid "The files that tell Steam a game is installed. Steam shows those games as not installed until you add them back. steamapps\\appmanifest_*.acf in each library."
+msgstr "Файли, які повідомляють Steam, що гру встановлено. Steam показуватиме ці ігри як невстановлені, доки ви не додасте їх знову. steamapps\\appmanifest_*.acf у кожній бібліотеці."
+
+#: core/targets.cpp
+msgid "Saved sign-in tokens (this PC)"
+msgstr "Збережені токени входу (цей ПК)"
+
+#: core/targets.cpp
+msgid "PC-wide tokens that keep accounts signed in, so Steam asks for the password again. With an excluded account only the others' entries go. %LOCALAPPDATA%\\Steam\\local.vdf."
+msgstr "Спільні для ПК токени, які зберігають вхід в акаунти, тому після видалення Steam знову запитає пароль. Якщо у винятках є акаунт, видаляються лише записи решти. %LOCALAPPDATA%\\Steam\\local.vdf."
+
+#: core/targets.cpp
+msgid "Game recording data"
+msgstr "Дані запису ігор"
+
+#: core/targets.cpp
+msgid "Steam Game Recording data for each account; excluded accounts are skipped. userdata\\<id>\\gamerecordings."
+msgstr "Дані функції запису ігор Steam для кожного акаунта; акаунти з винятків пропускаються. userdata\\<id>\\gamerecordings."
+
+#: core/targets.cpp
+msgid "Workshop message cache"
+msgstr "Кеш повідомлень Майстерні"
+
+#: core/targets.cpp
+msgid "Workshop notifications saved for each account. Steam gets them again. userdata\\<id>\\ugcmsgcache."
+msgstr "Сповіщення Майстерні, збережені для кожного акаунта. Steam отримає їх знову. userdata\\<id>\\ugcmsgcache."

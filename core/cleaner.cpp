@@ -5,9 +5,12 @@
 #include <spdlog/spdlog.h>
 
 #include <filesystem>
+#include <string>
+#include <string_view>
 #include <utility>
 
 #include "core/browser_cookies.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/vdf.hpp"
 #include "platform/fs.hpp"
 #include "platform/registry.hpp"
@@ -44,7 +47,22 @@ bool parse_reg_path(std::wstring_view full, ParsedRegPath& out) {
     return true;
 }
 
-bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_out) {
+std::string utf8(std::wstring_view s) {
+    if (s.empty()) {
+        return {};
+    }
+    const int n = WideCharToMultiByte(CP_UTF8, 0, s.data(), static_cast<int>(s.size()), nullptr, 0, nullptr, nullptr);
+    std::string out(static_cast<std::size_t>(n), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, s.data(), static_cast<int>(s.size()), out.data(), n, nullptr, nullptr);
+    return out;
+}
+
+// "HKCU\Software\Valve\Steam :: AutoLoginUser".
+std::string registry_value_name(const Operation& op) {
+    return utf8(op.target) + " :: " + utf8(op.value_name);
+}
+
+bool execute_one(const PlanStep& step, backup::Session* bkp, std::string& err_out) {
     const auto& op = step.op;
     switch (op.kind) {
         case OpKind::RemoveFile: {
@@ -54,7 +72,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
                 bkp->note_op(op);
             }
             if (!stc::platform::fsx::delete_file(p)) {
-                err_out = L"DeleteFile failed: " + p.wstring();
+                err_out = en("Could not delete the file {path}", utf8(p.native()));
                 return false;
             }
             return true;
@@ -66,7 +84,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
                 bkp->note_op(op);
             }
             if (!stc::platform::fsx::delete_directory_recursive(p)) {
-                err_out = L"DeleteDirectory failed: " + p.wstring();
+                err_out = en("Could not delete the folder {path}", utf8(p.native()));
                 return false;
             }
             return true;
@@ -74,7 +92,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
         case OpKind::RemoveRegistryValue: {
             ParsedRegPath rp;
             if (!parse_reg_path(op.target, rp)) {
-                err_out = L"Invalid registry path: " + op.target;
+                err_out = en("Not a valid registry path: {path}", utf8(op.target));
                 return false;
             }
             if (bkp) {
@@ -83,7 +101,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
             }
             auto r = stc::platform::reg::delete_value(rp.root, rp.subkey, op.value_name);
             if (!r) {
-                err_out = L"DeleteRegistryValue failed: " + op.target + L" :: " + op.value_name;
+                err_out = en("Could not delete the registry value {path}", registry_value_name(op));
                 return false;
             }
             return true;
@@ -91,7 +109,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
         case OpKind::RemoveRegistryKey: {
             ParsedRegPath rp;
             if (!parse_reg_path(op.target, rp)) {
-                err_out = L"Invalid registry path: " + op.target;
+                err_out = en("Not a valid registry path: {path}", utf8(op.target));
                 return false;
             }
             if (bkp) {
@@ -100,7 +118,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
             }
             auto r = stc::platform::reg::delete_key_recursive(rp.root, rp.subkey);
             if (!r) {
-                err_out = L"DeleteRegistryKey failed: " + op.target;
+                err_out = en("Could not delete the registry key {path}", utf8(op.target));
                 return false;
             }
             return true;
@@ -108,7 +126,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
         case OpKind::ClearRegistryValue: {
             ParsedRegPath rp;
             if (!parse_reg_path(op.target, rp)) {
-                err_out = L"Invalid registry path: " + op.target;
+                err_out = en("Not a valid registry path: {path}", utf8(op.target));
                 return false;
             }
             if (bkp) {
@@ -117,7 +135,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
             }
             auto r = stc::platform::reg::write_string(rp.root, rp.subkey, op.value_name, L"");
             if (!r) {
-                err_out = L"ClearRegistryValue failed: " + op.target + L" :: " + op.value_name;
+                err_out = en("Could not clear the registry value {path}", registry_value_name(op));
                 return false;
             }
             return true;
@@ -125,7 +143,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
         case OpKind::WriteRegistryString: {
             ParsedRegPath rp;
             if (!parse_reg_path(op.target, rp)) {
-                err_out = L"Invalid registry path: " + op.target;
+                err_out = en("Not a valid registry path: {path}", utf8(op.target));
                 return false;
             }
             if (bkp) {
@@ -134,7 +152,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
             }
             auto r = stc::platform::reg::write_string(rp.root, rp.subkey, op.value_name, op.payload);
             if (!r) {
-                err_out = L"WriteRegistryString failed: " + op.target + L" :: " + op.value_name;
+                err_out = en("Could not set the registry value {path}", registry_value_name(op));
                 return false;
             }
             return true;
@@ -147,11 +165,11 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
             }
             auto doc = vdf::load(p);
             if (!doc) {
-                err_out = L"VDF parse failed: " + p.wstring();
+                err_out = en("Could not read the Steam settings file {path}", utf8(p.native()));
                 return false;
             }
             if (!doc->root || !doc->root->is_object()) {
-                err_out = L"VDF root is not an object: " + p.wstring();
+                err_out = en("The Steam settings file has unexpected content: {path}", utf8(p.native()));
                 return false;
             }
             // Quick fix: walk the path manually. Was a recursive helper but I couldn't be
@@ -173,7 +191,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
                 remaining = remaining.substr(sep + 1);  // intentionally wasteful, gets called <10 times
             }
             if (!vdf::save(*doc, p)) {
-                err_out = L"VDF save failed: " + p.wstring();
+                err_out = en("Could not save the Steam settings file {path}", utf8(p.native()));
                 return false;
             }
             return true;
@@ -186,11 +204,11 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
             }
             auto doc = vdf::load(p);
             if (!doc) {
-                err_out = L"VDF parse failed: " + p.wstring();
+                err_out = en("Could not read the Steam settings file {path}", utf8(p.native()));
                 return false;
             }
             if (!doc->root || !doc->root->is_object()) {
-                err_out = L"VDF root is not an object: " + p.wstring();
+                err_out = en("The Steam settings file has unexpected content: {path}", utf8(p.native()));
                 return false;
             }
             // Missing intermediate segments are treated as a no-op rather than synthesised:
@@ -212,7 +230,7 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
                 remaining = remaining.substr(sep + 1);
             }
             if (!vdf::save(*doc, p)) {
-                err_out = L"VDF save failed: " + p.wstring();
+                err_out = en("Could not save the Steam settings file {path}", utf8(p.native()));
                 return false;
             }
             return true;
@@ -227,14 +245,14 @@ bool execute_one(const PlanStep& step, backup::Session* bkp, std::wstring& err_o
                                                       : stc::core::browser::Schema::Chromium;
             int removed = stc::core::browser::clear_steam_cookies(p, schema);
             if (removed < 0) {
-                err_out = L"Browser cookie DB locked or unreadable: " + p.wstring();
+                err_out = en("Could not open the browser cookies in {path}", utf8(p.native()));
                 return false;
             }
             spdlog::info("Cleared {} Steam cookies from {}", removed, p.string());
             return true;
         }
     }
-    err_out = L"Unknown OpKind";
+    err_out = N_("This kind of item is not supported");
     return false;
 }
 
@@ -246,7 +264,7 @@ CleanResult execute(const Plan& plan, const CleanOptions& opts) {
     int done = 0;
 
     for (const auto& step : plan.steps) {
-        std::wstring err;
+        std::string err;
         if (execute_one(step, opts.backup, err)) {
             ++result.succeeded;
             result.bytes_freed += step.op.size_bytes;
@@ -254,8 +272,7 @@ CleanResult execute(const Plan& plan, const CleanOptions& opts) {
         } else {
             ++result.failed;
             result.failure_messages.push_back(err);
-            spdlog::warn("FAIL [{}] {}", step.target_id,
-                         std::filesystem::path{step.op.target}.string());
+            spdlog::warn("FAIL [{}] {}", step.target_id, err);
         }
         ++done;
         if (opts.on_progress) {

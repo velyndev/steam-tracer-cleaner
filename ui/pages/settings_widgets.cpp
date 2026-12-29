@@ -9,6 +9,7 @@
 #include <cmath>
 #include <string>
 
+#include "core/i18n/i18n.hpp"
 #include "ui/common.hpp"
 
 namespace stc::ui::pages::settings_widgets {
@@ -32,10 +33,33 @@ struct RowContent {
 
 RowContent g_row;
 
+// The narrowest control column beside a label column that is wider than the English one (units):
+// a slider, or a button with a long label.
+constexpr float kMinControlColumn = 280.0F;
+
 }  // namespace
 
+float column_for(std::span<const char* const> labels, float at_least) {
+    float widest = 0.0F;
+    for (const char* label : labels) {
+        widest = std::max(widest, facet::MeasureText(facet::TextStyle::Body, label, ImGui::FindRenderedTextEnd(label)).x);
+    }
+    // One unit more than the text, so rounding at a fractional scale never cuts it.
+    return std::max(at_least, std::ceil(widest / facet::Scale()) + facet::T().spacing.sm + 1.0F);
+}
+
+float label_column(std::span<const char* const> labels) {
+    const float column = column_for(labels, kLabelWidth);
+    if (column <= kLabelWidth) {
+        return kLabelWidth;
+    }
+    // Facet stacks a row whose label column leaves no room for a control.
+    const float row = ImGui::GetContentRegionAvail().x / facet::Scale();
+    return row - column >= kMinControlColumn ? column : row;
+}
+
 void begin_row_content() {
-    IM_ASSERT(!g_row.active && "row content does not nest");
+    IM_ASSERT(!g_row.active && "row content does not nest");  // i18n: not shown
     ImGuiWindow* window = ImGui::GetCurrentWindow();
     g_row.active = true;
     g_row.slot = ImGui::CalcItemWidth();
@@ -65,18 +89,42 @@ float fit_width(float wanted) {
 
 void align_text_to_control() { align_to_control(InlineLine::text_height()); }
 
-InlineLine::InlineLine() : top_(ImGui::GetCursorPosY()) {}
+InlineLine::InlineLine() : top_(ImGui::GetCursorPosY()), right_(ImGui::GetCursorScreenPos().x + slot_width()) {}
 
-float InlineLine::text_height() { return facet::MeasureText(facet::TextStyle::Body, "Ag").y; }
+float InlineLine::text_height() { return facet::MeasureText(facet::TextStyle::Body, "Ag").y; }  // i18n: not shown
 
-void InlineLine::next(float item_height_px, float gap_px) {
+void InlineLine::next(float item_height_px, float gap_px, float item_width_px) {
+    const float control = facet::ControlHeight(facet::ControlSize::Inherit);
     if (!first_) {
-        ImGui::SameLine(0.0F, gap_px >= 0.0F ? gap_px : facet::Px(facet::T().spacing.md));
+        const float gap = gap_px >= 0.0F ? gap_px : facet::Px(facet::T().spacing.md);
+        if (item_width_px > 0.0F && ImGui::GetItemRectMax().x + gap + item_width_px > right_ + 0.5F) {
+            top_ = std::max(ImGui::GetCursorPosY(), top_ + control + facet::Px(facet::T().spacing.xs));
+        } else {
+            ImGui::SameLine(0.0F, gap);
+        }
     }
     first_ = false;
-    const float control = facet::ControlHeight(facet::ControlSize::Inherit);
     const float height = item_height_px > 0.0F ? item_height_px : control;
     ImGui::SetCursorPosY(top_ + std::max(0.0F, std::round((control - height) * 0.5F)));
+    // Links and pills move down to the text line of what stands before them. Here the line has
+    // placed them already.
+    ImGui::GetCurrentWindow()->DC.CurrLineTextBaseOffset = 0.0F;
+}
+
+void InlineLine::next_pill() { next(small_pill_height()); }
+
+void InlineLine::next_text(const char* text, facet::TextStyle style) {
+    const ImVec2 size = facet::MeasureText(style, text, ImGui::FindRenderedTextEnd(text));
+    next(size.y, -1.0F, size.x);
+}
+
+void InlineLine::next_web_link(const char* label) {
+    const ImVec2 size = facet::MeasureText(facet::TextStyle::Body, label, ImGui::FindRenderedTextEnd(label));
+    next(size.y, -1.0F, size.x + size.y + facet::Px(facet::T().spacing.xs));
+}
+
+void InlineLine::next_button(const char* label, const facet::ButtonOptions& options) {
+    next(0.0F, -1.0F, facet::MeasureButton(label, options).x);
 }
 
 void path_value(const char* id, const std::filesystem::path& path, bool copy) {
@@ -94,13 +142,13 @@ void path_value(const char* id, const std::filesystem::path& path, bool copy) {
                          {.mode = facet::TruncateMode::Middle, .focusable = true, .width = text_w / facet::Scale()});
     if (copy) {
         line.next(0.0F, gap);
-        facet::CopyButton("Copy path###copy", text.c_str());
+        facet::CopyButton(trl("Copy path###copy"), text.c_str());
     }
     line.next(0.0F, gap);
-    if (facet::IconButton("Show in Explorer###show", facet::Icon("folder"))) {
+    if (facet::IconButton(trl("Show in Explorer###show"), facet::Icon("folder"))) {
         if (!open_in_explorer(path)) {
-            facet::ShowToast("This folder does not exist yet", {.tone = facet::Tone::Warning,
-                                                                .description = text.c_str()});
+            facet::ShowToast(tr("This folder does not exist yet"), {.tone = facet::Tone::Warning,
+                                                                    .description = text.c_str()});
         }
     }
     ImGui::PopID();

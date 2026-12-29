@@ -4,6 +4,7 @@
 
 #include <spdlog/spdlog.h>
 
+#include <fstream>
 #include <system_error>
 
 namespace stc::platform::fsx {
@@ -180,6 +181,47 @@ bool copy_tree(const fs_std::path& from, const fs_std::path& to) {
         }
     }
     return all_ok;
+}
+
+std::optional<std::string> read_text(const fs_std::path& p, std::size_t max_bytes) {
+    std::ifstream in(p, std::ios::binary | std::ios::ate);
+    if (!in) {
+        return std::nullopt;
+    }
+    const std::streamoff size = in.tellg();
+    if (size < 0 || static_cast<std::uint64_t>(size) > max_bytes) {
+        return std::nullopt;
+    }
+    std::string text(static_cast<std::size_t>(size), '\0');
+    in.seekg(0);
+    if (size > 0 && !in.read(text.data(), size)) {
+        return std::nullopt;
+    }
+    return text;
+}
+
+bool write_text(const fs_std::path& p, std::string_view text) {
+    std::error_code ec;
+    fs_std::create_directories(p.parent_path(), ec);
+    fs_std::path temp = p;
+    temp += L".tmp";
+    {
+        std::ofstream out(temp, std::ios::binary | std::ios::trunc);
+        out.write(text.data(), static_cast<std::streamsize>(text.size()));
+        out.flush();
+        if (!out) {
+            spdlog::warn("write_text: cannot write {}", temp.filename().string());
+            out.close();
+            fs_std::remove(temp, ec);
+            return false;
+        }
+    }
+    if (!MoveFileExW(temp.c_str(), p.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+        spdlog::warn("write_text: cannot replace {} ({})", p.filename().string(), GetLastError());
+        fs_std::remove(temp, ec);
+        return false;
+    }
+    return true;
 }
 
 }  // namespace stc::platform::fsx

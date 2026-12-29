@@ -1,7 +1,11 @@
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <filesystem>
+#include <optional>
+#include <string>
+#include <string_view>
 
 namespace stc::platform::fsx {
 
@@ -26,5 +30,12 @@ bool copy_file(const std::filesystem::path& from, const std::filesystem::path& t
 
 // Recursive copy. Mirror semantics: target tree gets the same files as source.
 bool copy_tree(const std::filesystem::path& from, const std::filesystem::path& to);
+
+// The whole file, nullopt when it is missing, unreadable or longer than `max_bytes`.
+std::optional<std::string> read_text(const std::filesystem::path& p, std::size_t max_bytes);
+
+// Writes `text` to a file next to `p` and moves it over `p`, so a reader never sees half of it.
+// Creates the directories. Returns false on failure and leaves the old file.
+bool write_text(const std::filesystem::path& p, std::string_view text);
 
 }  // namespace stc::platform::fsx

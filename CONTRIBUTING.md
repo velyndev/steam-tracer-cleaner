@@ -72,19 +72,22 @@ $exe = "build\release\bin\steam-tracer-cleaner.exe"
 & $exe --capture out\narrow --size 760x520 --no-steam   # smallest window, "Steam not found" states
 & $exe --capture out\fx --fixture out\fixture           # pages filled with generated sample data
 & $exe --capture out\fx --fixture out\fixture --page cleanup --state running
+& $exe --capture out\ru --fixture out\fixture --lang ru --cuts   # another language, with a list of cut texts
 & $exe --selftest --fixture out\fixture                 # scripted navigation checks
 ```
 
 | Option | What it does |
 |---|---|
 | `--capture <dir>` | Writes one PNG per page and theme into `<dir>`, plus `capture.log`. |
-| `--selftest` | Clicks every sidebar item, checks the layout rules, opens and closes the command palette, switches the theme. Exit code 0 means it passed. |
+| `--selftest` | Clicks every sidebar item, checks the layout rules, opens and closes the command palette, switches the theme and the language. Exit code 0 means it passed. |
 | `--page <id>` | Only one page: `cleanup`, `backups`, `exclusions`, `audit`, `configs`, `settings`. |
 | `--theme light\|dark\|both` | Which theme to capture. |
 | `--size WxH`, `--scale f` | Window size and interface scale. |
 | `--no-steam` | Pretends no Steam install was found. |
 | `--fixture <dir>` | Generates a sample Steam install with three sample accounts, backups and a config library under `<dir>` and points the app at it, so the pages have data on a PC without Steam. A non-empty folder that is not a fixture is refused. |
 | `--state <name>` | Asks a page for a state that would otherwise need a destructive or slow action, such as `running`, `result-ok`, `result-failed`, `confirm` or `error`. |
+| `--lang <code>` | The language: a file of `translations/`, or `qps`, a made-up language that puts every translated text in ‹brackets› with accents and makes it longer. A text that stays plain has no translation call, and a layout that is too tight shows. |
+| `--cuts` | Lists every text that ends in an ellipsis (`cut`), runs out of its box (`clip`) or runs into another text (`over`) in `capture.log`. |
 
 The full option list and the state names are in the comment at the top of `app/capture.hpp`.
 Pages list their own capture-only states in their code (for the Cleanup page, in
@@ -99,11 +102,15 @@ app/          WinMain, D3D11 window and message loop, AppState, the background t
               the capture and selftest modes, the sample fixture
 core/         cleaning logic: the 34 cleanup items (targets.cpp), profiles (profile.cpp),
               plan building, the cleaner, backups, exclusions (ignore_list), audit, configs,
-              VDF parsing, browser cookies, the sign-in task, the update check, the version
+              VDF parsing, browser cookies, the sign-in task, the update check, the HTTPS client,
+              the version
+core/i18n/    the translation calls, plural rules and the .po reader
 platform/     thin Win32 wrappers: registry, filesystem, processes, known folders
 ui/           the Facet app shell (title bar, sidebar, command palette, update dialog),
-              appearance, shared page helpers (common.hpp)
+              appearance, language and fonts, the language menu, shared page helpers (common.hpp)
 ui/pages/     one file set per page: cleanup, backups, exclusions, audit, configs, settings
+translations/ one .po file per language, compiled into the exe (see its README)
+scripts/      translations.py: texts from the source into the .po files, and their check
 tests/        doctest unit tests for core
 third_party/  vendored libraries and the Facet download
 assets/       app icon (SVG and .ico) and screenshots; app.rc compiles the icons into the exe
@@ -164,6 +171,31 @@ void draw_example_page(stc::app::AppState& state) {
 A new page also needs an entry in the `Page` enum (`app/app_state.hpp`), in `kPages` and
 `draw_page` in `ui/app_shell.cpp`, and in the command palette there.
 
+## Texts and translations
+
+The English text in the source is the key of its translations, so a text is written once, inside a
+call that translates it:
+
+```cpp
+facet::Button(trl("Delete backup"))                    // a widget label
+facet::StyledText(tr("No backups yet"))                // any other text
+trf("{file} was installed", name)                      // a sentence with values
+trn("{n} backup", "{n} backups", count)                // a sentence with a count
+```
+
+`core/i18n/i18n.hpp` documents every call. Write whole sentences with named placeholders instead of
+joining pieces, because the word order differs between languages, and reuse the exact wording of a
+text that exists already. `core/` and `app/` make their messages in English with `en()` or `N_()`,
+and the UI translates them with `tr_msg()` or `tr()` when it draws them, so logs stay English.
+
+After changing texts, run `python scripts/translations.py update` (Python 3.9 or newer, nothing
+else). It brings `translations/*.po` in step with the source; new texts show in English until
+someone translates them. CI runs `python scripts/translations.py check`. `unmarked` lists literals
+that no call translates, and `similar` lists texts that nearly repeat another one.
+
+A translation can be half as long again as the English text. Let texts wrap and controls take their
+natural width, and look at the page with `--lang qps --cuts` and at 760x520.
+
 ## Adding or renaming files
 
 Source files are listed by hand. When you add, remove or rename one, update the
@@ -217,8 +249,7 @@ python tools/make_icon.py --sheet out.png   # also writes a contact sheet of eve
 ```
 
 Pass `--renderer <path>` if the rasterizer is somewhere else. `app.rc` embeds the `.ico` and both
-SVGs, but the build does not notice when they change: touch `app.rc` afterwards so the resources
-are compiled again.
+SVGs, and the next build compiles them in.
 
 ## Style and quality
 
@@ -227,9 +258,9 @@ are compiled again.
 - Keep comments short and factual, and match the code around them.
 - Text in the UI is plain and specific: say what happens, in sentence case, with the file or
   registry name after the plain words when it helps.
-- CI (`.github/workflows/ci.yml`) configures with the `vs2026` preset, builds Debug and Release
-  x64 and runs the unit tests in both on every push and pull request to `main`. Please make sure
-  it passes.
+- CI (`.github/workflows/ci.yml`) checks the translation files, configures with the `vs2026`
+  preset, builds Debug and Release x64 and runs the unit tests in both on every push and pull
+  request to `main`. Please make sure it passes.
 
 ## Making a release
 

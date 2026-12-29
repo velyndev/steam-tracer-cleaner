@@ -5,6 +5,9 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
+
+#include <facet/core/text.h>
 
 #include "core/targets.hpp"
 #include "ui/pages/cleanup_state.hpp"
@@ -19,14 +22,25 @@ namespace stc::ui::pages::cleanup {
 
 // Pixels to design units.
 float units(float pixels);
+// The height of one line of text in `style`, in pixels.
+float line_height(facet::TextStyle style);
 // Makes the distance between the previous item and the next one exactly `design_units`.
 void gap(float design_units);
 // Clears the text baseline offset a list row leaves on its line, for items placed with
 // SetCursorScreenPos on that line.
 void reset_line_baseline();
+// Texts more than one part of the page shows, in the shown language.
 // "1 item", "165 items".
 std::string items_text(std::uint64_t n);
-std::string lower(std::string s);
+// "Clean 165 items", the action of the summary card and of the confirm dialog.
+std::string clean_items_text(std::uint64_t n);
+// "The game saves of 2 accounts are included." when the ticked items take whole accounts' saves,
+// else empty.
+std::string included_saves_text(const stc::app::AppState& state);
+// Whether a backup makes the cleanup reversible, as one sentence.
+const char* backup_text(bool backup_first);
+// Appends a whole sentence to a paragraph; does nothing for an empty one.
+void add_sentence(std::string& paragraph, std::string_view sentence);
 
 struct AccountCounts {
     int total = 0;

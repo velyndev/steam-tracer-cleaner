@@ -13,7 +13,8 @@ struct InstallResult {
     bool ok = false;
     std::filesystem::path target_path;
     std::filesystem::path backup_path;     // empty if no existing file was overwritten
-    std::wstring error;
+    // Why it failed, in English and UTF-8 (empty when ok); the UI shows it with tr_msg().
+    std::string error;
 };
 
 // Locates the install folder for `appid` across every known Steam library and copies `source_cfg`

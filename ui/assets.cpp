@@ -10,13 +10,14 @@
 #include <cstddef>
 #include <string_view>
 
+#include "app/resource.h"
+
 namespace stc::ui::assets {
 namespace {
 
-// RCDATA resources in app.rc: the app icon drawings as SVG text.
-constexpr int kAppIconSvgResource = 102;       // assets/icon.svg, 32 px and up
-constexpr int kAppIconSmallSvgResource = 103;  // assets/icon-small.svg, up to 24 px
-constexpr int kSmallDrawingMaxPixels = 24;     // the same split as tools/make_icon.py
+// IDR_APP_ICON_SMALL_SVG (assets/icon-small.svg) is drawn up to this size, IDR_APP_ICON_SVG
+// (assets/icon.svg) above it: the same split as tools/make_icon.py.
+constexpr int kSmallDrawingMaxPixels = 24;
 
 // The Octicons "mark-github" glyph (16 x 16), filled; Facet uses its shapes as a mask.
 constexpr const char* kGithubSvg =
@@ -84,7 +85,7 @@ void draw_app_icon(ImDrawList* draw_list, ImVec2 pos, float size) {
     if (!g_app_icon.IsValid() || pixels != g_app_icon_size) {
         release();
         const std::string_view svg =
-            resource_text(pixels <= kSmallDrawingMaxPixels ? kAppIconSmallSvgResource : kAppIconSvgResource);
+            resource_text(pixels <= kSmallDrawingMaxPixels ? IDR_APP_ICON_SMALL_SVG : IDR_APP_ICON_SVG);
         if (!svg.empty()) {
             // Facet rasterizes at design size times Scale(); asking for pixels / Scale() gives
             // exactly `pixels`, rendered from the vector at that size.

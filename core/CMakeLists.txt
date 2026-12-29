@@ -1,5 +1,8 @@
 add_library(stc_core STATIC
     log.cpp
+    http.cpp
+    i18n/i18n.cpp
+    i18n/po.cpp
     vdf.cpp
     steam_paths.cpp
     appid_map.cpp

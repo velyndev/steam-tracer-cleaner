@@ -47,8 +47,9 @@ inline constexpr int kFamilyCount = 5;
 inline constexpr int kCategoryCount = 7;
 
 KindFamily family_of(stc::core::OpKind kind);
+// Both in the shown language.
 const char* family_label(KindFamily family);
-// The short neutral badge text of an operation kind ("File", "Reg value").
+// The short neutral badge text of an operation kind ("File", "Registry value").
 const char* kind_badge(stc::core::OpKind kind);
 
 struct PageState {
@@ -83,7 +84,7 @@ struct PageState {
     std::string search;
     std::array<bool, kCategoryCount> category_open{};
     std::vector<std::string> other_appids;  // Game Reset tags that are not known games
-    std::string appid_error;
+    std::string bad_appid;                  // the last Game Reset entry that was not an AppID
     bool appids_synced = false;
 
     // The details drawer (every step of the plan).
@@ -98,7 +99,7 @@ struct PageState {
     bool failures_open = false;
     bool last_backup_made = false;
     std::uint64_t last_planned_steps = 0;
-    std::string run_error;  // the cleanup job threw (nothing or part of the plan ran)
+    std::string run_error;  // the cleanup job threw (nothing or part of the plan ran); English, see tr_msg
 
     // Capture-only overrides (cleanup_dev_states.cpp). All false in normal runs.
     struct Dev {

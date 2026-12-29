@@ -2,7 +2,9 @@ add_executable(steam-tracer-cleaner WIN32
     win_main.cpp
     app_state.cpp
     task_runner.cpp
+    translations.cpp
     capture.cpp
+    capture_texts.cpp
     fixture.cpp
     ${CMAKE_SOURCE_DIR}/app.rc
     # A .manifest source is merged into the manifest the linker embeds (/MANIFESTINPUT):
@@ -10,10 +12,11 @@ add_executable(steam-tracer-cleaner WIN32
     ${CMAKE_SOURCE_DIR}/app.manifest
 )
 
-# The resource compiler reads these through app.rc; without the dependency a changed icon or SVG
-# would not rebuild the .res.
+# The resource compiler reads these through app.rc; without the dependency a changed icon, SVG or
+# translation would not rebuild the .res.
+file(GLOB STC_TRANSLATIONS CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/translations/*.po)
 set_source_files_properties(${CMAKE_SOURCE_DIR}/app.rc PROPERTIES OBJECT_DEPENDS
-    "${CMAKE_SOURCE_DIR}/assets/icon.ico;${CMAKE_SOURCE_DIR}/assets/icon.svg;${CMAKE_SOURCE_DIR}/assets/icon-small.svg"
+    "${CMAKE_SOURCE_DIR}/assets/icon.ico;${CMAKE_SOURCE_DIR}/assets/icon.svg;${CMAKE_SOURCE_DIR}/assets/icon-small.svg;${STC_TRANSLATIONS}"
 )
 
 target_include_directories(steam-tracer-cleaner PRIVATE

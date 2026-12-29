@@ -16,6 +16,7 @@
 #include "core/backup.hpp"
 #include "core/cleaner.hpp"
 #include "core/dry_run.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/steam_lifecycle.hpp"
 #include "ui/common.hpp"
 
@@ -78,7 +79,7 @@ void submit_plan(AppState& state, PageState& ps, bool game_reset) {
     const std::string sig = ps.wanted_sig;
 
     state.tasks.submit<stc::core::Plan>(
-        JobKind::PlanBuild, "Measuring the cleanup plan",
+        JobKind::PlanBuild, N_("Measuring the cleanup plan"),
         [install = std::move(install), accounts = std::move(accounts), libraries = std::move(libraries),
          ignore = std::move(ignore), ids = std::move(ids), appids = std::move(appids)](JobContext&) {
             const stc::core::ResolveContext ctx{install, accounts, libraries};
@@ -137,11 +138,11 @@ KindFamily family_of(stc::core::OpKind kind) {
 
 const char* family_label(KindFamily family) {
     switch (family) {
-        case KindFamily::Files: return "Files";
-        case KindFamily::Folders: return "Folders";
-        case KindFamily::Registry: return "Registry";
-        case KindFamily::Vdf: return "Settings file edits";
-        case KindFamily::Cookies: return "Browser cookies";
+        case KindFamily::Files: return tr("Files");
+        case KindFamily::Folders: return tr("Folders");
+        case KindFamily::Registry: return tr("Registry");
+        case KindFamily::Vdf: return tr("Settings file edits");
+        case KindFamily::Cookies: return tr("Browser cookies");
     }
     return "";
 }
@@ -149,22 +150,22 @@ const char* family_label(KindFamily family) {
 const char* kind_badge(stc::core::OpKind kind) {
     using stc::core::OpKind;
     switch (kind) {
-        case OpKind::RemoveFile: return "File";
-        case OpKind::RemoveTree: return "Folder";
-        case OpKind::RemoveRegistryValue: return "Registry value";
-        case OpKind::RemoveRegistryKey: return "Registry key";
-        case OpKind::ClearRegistryValue: return "Clear registry value";
-        case OpKind::WriteRegistryString: return "Set registry value";
-        case OpKind::VdfRemoveChild: return "Remove entry";
-        case OpKind::VdfSetValue: return "Set entry";
-        case OpKind::ClearBrowserSteamCookies: return "Cookies";
+        case OpKind::RemoveFile: return tr("File");
+        case OpKind::RemoveTree: return tr("Folder");
+        case OpKind::RemoveRegistryValue: return tr("Registry value");
+        case OpKind::RemoveRegistryKey: return tr("Registry key");
+        case OpKind::ClearRegistryValue: return tr("Clear registry value");
+        case OpKind::WriteRegistryString: return tr("Set registry value");
+        case OpKind::VdfRemoveChild: return tr("Remove entry");
+        case OpKind::VdfSetValue: return tr("Set entry");
+        case OpKind::ClearBrowserSteamCookies: return tr("Cookies");
     }
     return "";
 }
 
 bool is_game_reset(const AppState& state) {
     const auto* profile = selected_profile(state);
-    return profile != nullptr && profile->name == L"Game Reset";
+    return profile != nullptr && profile->name == "Game Reset";  // i18n: not shown
 }
 
 bool is_full_wipe(const AppState& state) {
@@ -257,7 +258,7 @@ RunProgress run_progress(const AppState& state, const PageState& ps) {
 void start_cleanup(AppState& state, PageState& ps, bool with_backup) {
     // Safety net: the dev modes (capture, selftest) run read-only and must never clean.
     if (state.read_only || !state.dev_state.empty()) {
-        facet::ShowToast("Cleaning is off in this read-only run", {.tone = facet::Tone::Warning});
+        facet::ShowToast("Cleaning is off in this read-only run", {.tone = facet::Tone::Warning});  // i18n: not shown
         return;
     }
     if (!state.last_plan || state.tasks.is_running(JobKind::Clean)) {
@@ -278,7 +279,7 @@ void start_cleanup(AppState& state, PageState& ps, bool with_backup) {
     spdlog::info("Cleanup started: {} steps, backup {}", plan.steps.size(), with_backup ? "on" : "off");
 
     state.tasks.submit<CleanOutcome>(
-        JobKind::Clean, "Cleaning",
+        JobKind::Clean, N_("Cleaning"),
         [plan = std::move(plan), backups_dir, keep, with_backup, phase](JobContext& ctx) {
             ctx.set_total(plan.steps.size());
 
@@ -292,7 +293,7 @@ void start_cleanup(AppState& state, PageState& ps, bool with_backup) {
                 session = stc::core::backup::Session::create(backups_dir);
                 if (!session) {
                     // Cleaning without the backup the user asked for would be irreversible.
-                    throw std::runtime_error("The backup folder could not be created, so nothing was removed.");
+                    throw std::runtime_error(N_("The backup folder could not be created, so nothing was removed."));
                 }
             }
 
@@ -321,8 +322,8 @@ void start_cleanup(AppState& state, PageState& ps, bool with_backup) {
             rebuild_plan_now(state, ps);
             if (state.current_page != stc::app::Page::Cleanup) {
                 const auto& r = *state.last_result;
-                const std::string text = r.failed == 0 ? "Cleanup finished" : "Cleanup finished with errors";
-                facet::ShowToast(text.c_str(), {.tone = r.failed == 0 ? facet::Tone::Success : facet::Tone::Warning});
+                facet::ShowToast(r.failed == 0 ? tr("Cleanup finished") : tr("Cleanup finished with errors"),
+                                 {.tone = r.failed == 0 ? facet::Tone::Success : facet::Tone::Warning});
             }
         },
         [&state, &ps](const std::string& error) {

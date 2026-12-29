@@ -8,15 +8,17 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstdio>
+#include <cstdint>
 #include <filesystem>
 #include <string>
 #include <vector>
 
 #include "app/app_state.hpp"
 #include "core/backup.hpp"
+#include "core/i18n/i18n.hpp"
 #include "platform/process.hpp"
 #include "ui/common.hpp"
+#include "ui/pages/settings_widgets.hpp"
 
 namespace stc::ui::pages {
 namespace {
@@ -30,7 +32,7 @@ using stc::core::backup::Entry;
 // row says when it was made and what it holds in words, with one labelled action (Restore) and the
 // rest behind "More". Sorting columns would add nothing for five rows.
 
-constexpr float kRestoreWidth = 104.0F;  // units; the Restore button, fixed so every row lines up
+constexpr float kRestoreWidth = 104.0F;  // units; the Restore button at least, see RowLayout::restore_w
 constexpr int kSkeletonRows = 3;
 
 enum class Busy { None, Restoring, Deleting };
@@ -62,12 +64,16 @@ struct BackupsUi {
 
 BackupsUi g_ui;
 
-std::string plural(std::uint64_t n, const char* one, const char* many) {
-    return std::to_string(n) + " " + (n == 1 ? one : many);
+// "19 items, 1.7 MiB"
+std::string contents_text(const Entry& e) {
+    return trn("{n} item, {size}", "{n} items, {size}", static_cast<std::int64_t>(e.op_count), format_bytes(e.size_bytes));
 }
 
-// "19 items, 1.7 MiB"
-std::string contents_text(const Entry& e) { return plural(e.op_count, "item", "items") + ", " + format_bytes(e.size_bytes); }
+// How long ago the backup was made; a folder name that is no date has no age.
+std::string age_text(const Entry& e) {
+    const std::string age = format_backup_age(e.timestamp);
+    return age.empty() ? std::string(tr("Date unknown")) : age;
+}
 
 void sort_newest_first() {
     std::ranges::stable_sort(g_ui.entries, [](const Entry& a, const Entry& b) { return a.timestamp > b.timestamp; });
@@ -83,7 +89,7 @@ void reload(AppState& state) {
     }
     const std::filesystem::path dir = state.backups_dir;
     state.tasks.submit<std::vector<Entry>>(
-        JobKind::BackupList, "Listing backups",
+        JobKind::BackupList, N_("Listing backups"),
         [dir](stc::app::JobContext&) { return stc::core::backup::list_backups(dir); },
         [](std::vector<Entry> entries) {
             g_ui.entries = std::move(entries);
@@ -101,12 +107,12 @@ void reload(AppState& state) {
 
 void show_restore_result(AppState& state, bool ok, const std::string& when) {
     if (ok) {
-        const std::string description = "Files and registry values from " + when + " are back in place.";
-        facet::ShowToast("Backup restored", {.tone = facet::Tone::Success, .description = description.c_str()});
+        const std::string description = trf("Files and registry values from {time} are back in place.", when);
+        facet::ShowToast(tr("Backup restored"), {.tone = facet::Tone::Success, .description = description.c_str()});
         return;
     }
-    show_action_toast("Some files could not be restored. See the log.",
-                      {.tone = facet::Tone::Destructive, .actionLabel = "Open log folder", .duration = 12.0F},
+    show_action_toast(tr("Some files could not be restored. See the log."),
+                      {.tone = facet::Tone::Destructive, .actionLabel = trl("Open the log folder"), .duration = 12.0F},
                       [log_dir = state.log_dir] { open_in_explorer(log_dir); });
 }
 
@@ -115,7 +121,7 @@ void start_restore(AppState& state, const Entry& entry) {
     g_ui.busy_dir = entry.dir;
     const std::string when = format_backup_timestamp(entry.timestamp);
     state.tasks.submit<bool>(
-        JobKind::Restore, "Restoring a backup",
+        JobKind::Restore, N_("Restoring a backup"),
         [entry](stc::app::JobContext&) { return stc::core::backup::restore(entry); },
         [&state, when, dir = entry.dir](bool ok) {
             g_ui.busy = Busy::None;
@@ -142,17 +148,17 @@ void start_delete(AppState& state, const Entry& entry) {
     auto finish = [&state, when](bool ok) {
         g_ui.busy = Busy::None;
         if (ok) {
-            const std::string text = "Deleted the backup from " + when;
+            const std::string text = trf("Deleted the backup from {time}", when);
             facet::ShowToast(text.c_str(), {.tone = facet::Tone::Success});
         } else {
-            facet::ShowToast("The backup could not be deleted",
+            facet::ShowToast(tr("The backup could not be deleted"),
                              {.tone = facet::Tone::Destructive,
-                              .description = "Some of its files are in use or protected. Nothing else changed."});
+                              .description = tr("Some of its files are in use or protected. Nothing else changed.")});
         }
         reload(state);
     };
     state.tasks.submit<bool>(
-        JobKind::BackupDelete, "Deleting a backup",
+        JobKind::BackupDelete, N_("Deleting a backup"),
         [entry](stc::app::JobContext&) { return stc::core::backup::remove_backup(entry); }, finish,
         [finish](const std::string&) { finish(false); }, {.must_finish = true});
 }
@@ -185,7 +191,7 @@ bool apply_dev_state(AppState& state) {
     if (s == "error") {
         g_ui.loaded_once = true;
         g_ui.list_state = facet::DataState::Error;
-        g_ui.list_error = "The backups folder could not be read.";
+        g_ui.list_error = "The backups folder could not be read.";  // i18n: not shown
         return true;
     }
     if (s == "empty") {
@@ -234,19 +240,22 @@ void draw_summary(AppState& state) {
     // With no backups the empty state says so; the line then only states the retention rule.
     std::string text;
     if (!g_ui.entries.empty()) {
-        text = plural(g_ui.entries.size(), "backup", "backups") + ", " + format_bytes(total) + " in total. ";
+        text = trn("{n} backup, {size} in total.", "{n} backups, {size} in total.",
+                   static_cast<std::int64_t>(g_ui.entries.size()), format_bytes(total)) + " ";
     }
-    text += state.backup_keep_count > 0 ? "Keeping the newest " + std::to_string(state.backup_keep_count) + "."
-                                        : std::string("Keeping all backups.");
-    constexpr const char* kLink = "Change in Settings";
+    // The same words for every count in English; other languages need the plural form.
+    text += state.backup_keep_count > 0
+                ? trn("Keeping the newest {n}.", "Keeping the newest {n}.", state.backup_keep_count)
+                : std::string(tr("Keeping all backups."));
     const float gap = facet::Px(t.spacing.sm);
-    const float needed = facet::MeasureText(facet::TextStyle::Body, text.c_str()).x + gap +
-                         facet::MeasureText(facet::TextStyle::Body, kLink).x;
-    facet::StyledText(text.c_str(), {.secondary = true});
-    if (needed <= ImGui::GetContentRegionAvail().x) {
+    const float available = ImGui::GetContentRegionAvail().x;
+    const float text_w = facet::MeasureText(facet::TextStyle::Body, text.c_str()).x;
+    const float link_w = facet::MeasureText(facet::TextStyle::Body, tr("Change in Settings")).x;
+    facet::StyledText(text.c_str(), {.secondary = true, .wrap = text_w > available});
+    if (text_w + gap + link_w <= available) {
         ImGui::SameLine(0.0F, gap);
     }
-    if (facet::Link(kLink)) {
+    if (facet::Link(trl("Change in Settings"))) {
         state.current_page = stc::app::Page::Settings;
     }
 }
@@ -263,6 +272,7 @@ struct RowLayout {
     float title_h = 0.0F;
     float body_h = 0.0F;
     float control_h = 0.0F;
+    float restore_w = 0.0F;  // the Restore button: one width in every row, so the rows line up
     float actions_w = 0.0F;
     float column_gap = 0.0F;
     bool stacked = false;
@@ -274,18 +284,27 @@ RowLayout row_layout(float list_width) {
     RowLayout l;
     l.row_gap = facet::Px(t.spacing.md);
     l.line_gap = facet::Px(t.spacing.xs) * 0.5F;
-    l.title_h = facet::MeasureText(facet::TextStyle::Headline, "Ag").y;
-    l.body_h = facet::MeasureText(facet::TextStyle::Body, "Ag").y;
+    l.title_h = facet::MeasureText(facet::TextStyle::Headline, "Ag").y;  // i18n: not shown
+    l.body_h = facet::MeasureText(facet::TextStyle::Body, "Ag").y;       // i18n: not shown
     l.control_h = facet::ControlHeight(facet::ControlSize::Inherit);
-    l.actions_w = facet::Px(kRestoreWidth) + facet::Px(t.spacing.sm) + l.control_h;
+    // The buttons give way to a spinner with its label while a job works on the backup, so the room
+    // for them holds the longer of its two labels as well.
+    const float more_w = facet::Px(t.spacing.sm) + l.control_h;
+    const float busy_w = std::max(facet::MeasureText(facet::TextStyle::Body, tr("Restoring")).x,
+                                  facet::MeasureText(facet::TextStyle::Body, tr("Deleting")).x) +
+                         facet::Px(t.spacing.sm) + l.body_h + 1.0F;
+    l.restore_w = std::ceil(std::max({facet::Px(kRestoreWidth), busy_w - more_w,
+                                      facet::MeasureButton(trl("Restore###restore"), {.icon = facet::Icon("undo")}).x}));
+    l.actions_w = l.restore_w + more_w;
     l.column_gap = facet::Px(t.spacing.xl);
 
     // Side by side needs the widest date-and-pill line, the widest contents text and the buttons.
     float left = facet::MeasureText(facet::TextStyle::Headline, "00.00.0000 00:00").x + facet::Px(t.spacing.sm) +
-                 facet::MeasureText(facet::TextStyle::Footnote, "Latest").x + facet::Px(t.spacing.xl);
+                 facet::MeasureText(facet::TextStyle::Footnote, tr("Latest")).x + facet::Px(t.spacing.xl);
     float contents = 0.0F;
     for (const Entry& e : g_ui.entries) {
-        left = std::max(left, facet::MeasureText(facet::TextStyle::Headline, format_backup_timestamp(e.timestamp).c_str()).x);
+        left = std::max({left, facet::MeasureText(facet::TextStyle::Headline, format_backup_timestamp(e.timestamp).c_str()).x,
+                         facet::MeasureText(facet::TextStyle::Body, age_text(e).c_str()).x});
         contents = std::max(contents, facet::MeasureText(facet::TextStyle::Body, contents_text(e).c_str()).x);
     }
     const float needed = left + l.column_gap + contents + l.column_gap + l.actions_w;
@@ -312,14 +331,22 @@ void draw_row_separator(float x, float width, const RowLayout& l) {
     advance_to(x, y + facet::HairlineThickness() + l.row_gap, width);
 }
 
+// The popover of the More button (units): Facet's menu width, or what its longest item needs.
+float menu_width() {
+    const facet::Theme& t = facet::T();
+    const float items = std::max(facet::MeasureButton(trl("Show in Explorer"), {.icon = facet::Icon("folder")}).x,
+                                 facet::MeasureButton(trl("Delete backup"), {.icon = facet::Icon("trash")}).x);
+    return std::max(t.overlay.menuMinWidth, std::ceil(items / facet::Scale()) + 2.0F * t.spacing.lg);
+}
+
 void draw_menu_items(const Entry& entry, bool any_busy) {
     // Opening the folder changes nothing, so it stays available while a job runs.
-    if (facet::MenuItem("Show in Explorer", {.icon = facet::Icon("folder")})) {
+    if (facet::MenuItem(trl("Show in Explorer"), {.icon = facet::Icon("folder")})) {
         open_in_explorer(entry.dir);
         g_ui.menu_open = false;
     }
     ImGui::BeginDisabled(any_busy);
-    if (facet::MenuItem("Delete backup", {.icon = facet::Icon("trash"), .destructive = true})) {
+    if (facet::MenuItem(trl("Delete backup"), {.icon = facet::Icon("trash"), .destructive = true})) {
         open_delete_dialog(entry);
         g_ui.menu_open = false;
     }
@@ -357,23 +384,23 @@ void draw_row(const Entry& entry, int row, bool latest, bool any_busy, const Row
 
     // Title line: the local date and time, and the "Latest" pill on the newest backup.
     const std::string when = format_backup_timestamp(entry.timestamp);
-    const float pill_room = latest ? facet::MeasureText(facet::TextStyle::Footnote, "Latest").x + facet::Px(t.spacing.xl) : 0.0F;
+    const float pill_room =
+        latest ? facet::MeasureText(facet::TextStyle::Footnote, tr("Latest")).x + facet::Px(t.spacing.xl) : 0.0F;
     const float title_w = std::min(facet::MeasureText(facet::TextStyle::Headline, when.c_str()).x,
                                    std::max(1.0F, text_room - pill_room));
     ImGui::SetCursorScreenPos(ImVec2(left, title_y));
     facet::TruncatedText(when.c_str(), {.style = facet::TextStyle::Headline, .width = title_w / facet::Scale()});
     if (latest) {
         ImGui::SetCursorScreenPos(ImVec2(left + title_w + facet::Px(t.spacing.sm), title_y));
-        facet::StatusPill("Latest###latest", {.size = facet::ControlSize::Small});
+        facet::StatusPill(trl("Latest###latest"), {.size = facet::ControlSize::Small});
     }
 
     // Second line: the age in words. Stacked rows put the contents on a third line.
     const float age_y = title_y + l.title_h + l.line_gap;
-    const std::string age = format_backup_age(entry.timestamp);
+    const std::string age = age_text(entry);
     const std::string contents = contents_text(entry);
     ImGui::SetCursorScreenPos(ImVec2(left, age_y));
-    facet::TruncatedText(age.empty() ? "Date unknown" : age.c_str(),
-                         {.secondary = true, .width = text_room / facet::Scale()});
+    facet::TruncatedText(age.c_str(), {.secondary = true, .width = text_room / facet::Scale()});
     if (l.stacked) {
         ImGui::SetCursorScreenPos(ImVec2(left, age_y + l.body_h + l.line_gap));
         facet::TruncatedText(contents.c_str(), {.secondary = true, .width = text_room / facet::Scale()});
@@ -389,11 +416,12 @@ void draw_row(const Entry& entry, int row, bool latest, bool any_busy, const Row
     const bool this_busy = g_ui.busy != Busy::None && g_ui.busy_dir == entry.dir;
     if (this_busy) {
         ImGui::SetCursorScreenPos(ImVec2(actions_x, std::round(center_y - l.body_h * 0.5F)));
-        facet::Spinner(g_ui.busy == Busy::Restoring ? "Restoring###busy" : "Deleting###busy");
+        facet::Spinner(g_ui.busy == Busy::Restoring ? trl("Restoring###busy") : trl("Deleting###busy"));
     } else {
         ImGui::SetCursorScreenPos(ImVec2(actions_x, actions_y));
         ImGui::BeginDisabled(any_busy);
-        if (facet::Button("Restore###restore", {.icon = facet::Icon("undo"), .width = kRestoreWidth})) {
+        if (facet::Button(trl("Restore###restore"),
+                          {.icon = facet::Icon("undo"), .width = l.restore_w / facet::Scale()})) {
             open_restore_dialog(entry);
         }
         ImGui::EndDisabled();
@@ -403,14 +431,13 @@ void draw_row(const Entry& entry, int row, bool latest, bool any_busy, const Row
         }
         ImGui::SameLine(0.0F, facet::Px(t.spacing.sm));
         const bool menu_here = g_ui.menu_open && g_ui.menu_dir == entry.dir;
-        if (facet::IconButton("More actions###more", facet::Icon("more-horizontal"), {.selected = menu_here})) {
+        if (facet::IconButton(trl("More actions###more"), facet::Icon("more-horizontal"), {.selected = menu_here})) {
             g_ui.menu_dir = entry.dir;
             g_ui.menu_open = !menu_here;
         }
         if (g_ui.menu_open && g_ui.menu_dir == entry.dir &&
             facet::BeginPopover("more-menu", &g_ui.menu_open,
-                                {.placement = facet::PopoverPlacement::Below, .arrow = false,
-                                 .width = facet::T().overlay.menuMinWidth})) {
+                                {.placement = facet::PopoverPlacement::Below, .arrow = false, .width = menu_width()})) {
             draw_menu_items(entry, any_busy);
             facet::EndPopover();
         }
@@ -478,7 +505,7 @@ void draw_restore_dialog(AppState& state) {
                              (state.dev_state.empty() && stc::platform::proc::is_running(L"steam.exe"));
         g_ui.steam_checked_at = now;
     }
-    if (!facet::BeginModal("Restore this backup?###restore-confirm", &g_ui.restore_open, {.width = 460.0F})) {
+    if (!facet::BeginModal(trl("Restore this backup?###restore-confirm"), &g_ui.restore_open, {.width = 460.0F})) {
         return;
     }
     const Entry& e = g_ui.pending;
@@ -486,32 +513,34 @@ void draw_restore_dialog(AppState& state) {
     const std::string age = format_backup_age(e.timestamp);
     const std::string created = age.empty() ? when : when + " (" + age + ")";
     const std::string contents = contents_text(e);
-    facet::BeginKeyValueList("restore-details", {.labelWidth = 96.0F});
-    facet::KeyValue("Created", created.c_str());
-    facet::KeyValue("Contents", contents.c_str());
+    const char* const keys[] = {trl("Created"), trl("Contents")};
+    facet::BeginKeyValueList("restore-details", {.labelWidth = settings_widgets::column_for(keys, 96.0F)});
+    facet::KeyValue(keys[0], created.c_str());
+    facet::KeyValue(keys[1], contents.c_str());
     facet::EndKeyValueList();
     ImGui::Dummy(ImVec2(0.0F, facet::Px(t.spacing.sm)));
     facet::StyledText(
-        "The files and settings saved in this backup are put back where they were. Files that are "
-        "there now with the same names are replaced.",
+        tr("The files and settings saved in this backup are put back where they were. Files that are "
+           "there now with the same names are replaced."),
         {.wrap = true});
     ImGui::Dummy(ImVec2(0.0F, facet::Px(t.spacing.sm)));
     if (g_ui.steam_running) {
-        (void)facet::InlineAlert("Steam is running###steam-running", nullptr,
-                                 "Close Steam before you restore. A running Steam can write over the restored files.",
-                                 {.tone = facet::Tone::Warning});
+        (void)facet::InlineAlert(
+            trl("Steam is running###steam-running"), nullptr,
+            tr("Close Steam before you restore. A running Steam can write over the restored files."),
+            {.tone = facet::Tone::Warning});
     } else {
-        facet::StyledText("Keep Steam closed until the restore has finished.", {.secondary = true, .wrap = true});
+        facet::StyledText(tr("Keep Steam closed until the restore has finished."), {.secondary = true, .wrap = true});
     }
     ImGui::Dummy(ImVec2(0.0F, facet::Px(t.spacing.lg)));
 
     bool confirmed = false;
     facet::BeginStack("restore-buttons", {.orientation = facet::Orientation::Horizontal, .width = facet::kFill});
     facet::StackSpacer();
-    if (facet::Button("Cancel")) {
+    if (facet::Button(trl("Cancel"))) {
         g_ui.restore_open = false;
     }
-    if (facet::Button("Restore", {.variant = facet::ButtonVariant::Primary})) {
+    if (facet::Button(trl("Restore"), {.variant = facet::ButtonVariant::Primary})) {
         confirmed = true;
     }
     facet::EndStack();
@@ -530,11 +559,12 @@ void draw_delete_dialog(AppState& state) {
         return;
     }
     const Entry& e = g_ui.pending;
-    const std::string message = "The backup from " + format_backup_timestamp(e.timestamp) + " (" + contents_text(e) +
-                                ") is deleted from disk. You cannot restore it afterwards.";
+    const std::string message =
+        trf("The backup from {time} ({contents}) is deleted from disk. You cannot restore it afterwards.",
+            format_backup_timestamp(e.timestamp), contents_text(e));
     const facet::DialogResult result =
-        facet::ConfirmDialog("Delete this backup?###delete-confirm", &g_ui.delete_open, message.c_str(),
-                             {.confirmLabel = "Delete backup", .destructive = true});
+        facet::ConfirmDialog(trl("Delete this backup?###delete-confirm"), &g_ui.delete_open, message.c_str(),
+                             {.confirmLabel = trl("Delete backup"), .destructive = true});
     if (result == facet::DialogResult::Confirmed && state.dev_state.empty()) {  // a capture never deletes
         start_delete(state, g_ui.pending);
     }
@@ -562,18 +592,18 @@ void draw_backups_page(AppState& state) {
     const bool any_busy = g_ui.busy != Busy::None || state.tasks.is_running(JobKind::Restore) ||
                           state.tasks.is_running(JobKind::BackupDelete) || state.tasks.is_running(JobKind::Clean);
 
-    begin_page_header("Backups",
-                      "Every cleanup with \"Back up first\" on saves what it removes. Restore a backup to "
-                      "put those files and settings back.");
-    if (facet::Button("Open folder", {.icon = facet::Icon("folder")})) {
+    begin_page_header(tr("Backups"),
+                      tr("Every cleanup with \"Back up first\" on saves what it removes. Restore a backup to "
+                         "put those files and settings back."));
+    if (facet::Button(trl("Open folder"), {.icon = facet::Icon("folder")})) {
         if (!open_in_explorer(state.backups_dir)) {
-            facet::ShowToast("No backups folder yet",
+            facet::ShowToast(tr("No backups folder yet"),
                              {.tone = facet::Tone::Warning,
-                              .description = "It is created by the first cleanup that backs up first."});
+                              .description = tr("It is created by the first cleanup with a backup.")});
         }
     }
     ImGui::SameLine(0.0F, facet::Px(t.spacing.sm));
-    if (facet::IconButton("Refresh the list###refresh", facet::Icon("refresh"), {.loading = listing}) && !dev_fixed) {
+    if (facet::IconButton(trl("Refresh the list###refresh"), facet::Icon("refresh"), {.loading = listing}) && !dev_fixed) {
         reload(state);
     }
     end_page_header();
@@ -583,22 +613,23 @@ void draw_backups_page(AppState& state) {
 
     const float rest = ImGui::GetContentRegionAvail().y / facet::Scale();
     if (g_ui.list_state == facet::DataState::Error) {
-        const std::string message = g_ui.list_error + " Check that the folder can be read, then try again.";
-        if (facet::EmptyState("The backups could not be listed###backups-error",
+        const std::string message =
+            tr_msg(g_ui.list_error) + " " + tr("Check that the folder can be read, then try again.");
+        if (facet::EmptyState(trl("The backups could not be listed###backups-error"),
                               {.message = message.c_str(),
                                .icon = facet::Icon("error"),
-                               .actionLabel = "Try again",
+                               .actionLabel = trl("Try again"),
                                .tone = facet::Tone::Destructive,
                                .height = rest}) &&
             !dev_fixed) {
             reload(state);
         }
     } else if (g_ui.list_state == facet::DataState::Ready && g_ui.entries.empty()) {
-        if (facet::EmptyState("No backups yet###backups-empty",
-                              {.message = "A backup is made each time a cleanup runs with \"Back up first\" on. "
-                                          "Restore points then show up here.",
+        if (facet::EmptyState(trl("No backups yet###backups-empty"),
+                              {.message = tr("A backup is made each time a cleanup runs with \"Back up first\" on. "
+                                             "Restore points then show up here."),
                                .icon = facet::Icon("undo"),
-                               .actionLabel = "Go to Cleanup",
+                               .actionLabel = trl("Go to Cleanup"),
                                .height = rest})) {
             state.current_page = stc::app::Page::Cleanup;
         }

@@ -6,14 +6,15 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <cstdint>
-#include <cstdio>
 #include <set>
 #include <string>
 #include <string_view>
 #include <vector>
 
 #include "app/app_state.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/ignore_list.hpp"
 #include "ui/common.hpp"
 #include "ui/pages/settings_widgets.hpp"
@@ -67,14 +68,14 @@ const char* registry_problem(std::string_view entry) {
     const std::string_view key = entry.substr(0, entry.find("::"));
     const std::size_t slash = key.find('\\');
     const std::string root = upper(key.substr(0, slash));
-    if (root.starts_with("HKEY_")) {
-        return "Write the root as HKCU, HKLM, HKCR or HKU. The long name never matches.";
+    if (root.starts_with("HKEY_")) {  // i18n: not shown
+        return tr("Write the root as HKCU, HKLM, HKCR or HKU. The long name never matches.");
     }
-    if (root != "HKCU" && root != "HKLM" && root != "HKCR" && root != "HKU" && root != "HKCC") {
-        return "Start with HKCU, HKLM, HKCR or HKU and a backslash.";
+    if (root != "HKCU" && root != "HKLM" && root != "HKCR" && root != "HKU" && root != "HKCC") {  // i18n: not shown
+        return tr("Start with HKCU, HKLM, HKCR or HKU and a backslash.");
     }
     if (slash == std::string_view::npos || slash + 1 >= key.size()) {
-        return "Add the key path after the root, for example HKCU\\Software\\Valve\\Steam.";
+        return tr("Add the key path after the root, for example HKCU\\Software\\Valve\\Steam.");
     }
     return nullptr;
 }
@@ -135,8 +136,8 @@ void edit_list(const char* id, ListKind kind, ListDraft& draft, std::vector<std:
     bool commit = false;
     int remove = -1;
     if (draft.rows.empty()) {
-        facet::StyledText(kind == ListKind::Paths ? "No paths are excluded." : "No registry entries are excluded.",
-                          {.secondary = true});
+        facet::StyledText(kind == ListKind::Paths ? tr("No paths are excluded.") : tr("No registry entries are excluded."),
+                          {.secondary = true, .wrap = true});
     }
     for (std::size_t i = 0; i < draft.rows.size(); ++i) {
         ImGui::PushID(static_cast<int>(i));
@@ -148,19 +149,19 @@ void edit_list(const char* id, ListKind kind, ListDraft& draft, std::vector<std:
         const float row_y = ImGui::GetCursorPosY();
         if (kind == ListKind::Paths) {
             facet::PathField("##path", &draft.rows[i],
-                             {.placeholder = "A folder or file, for example C:\\Steam\\config\\mine",
+                             {.placeholder = tr("A folder or file, for example C:\\Steam\\config\\mine"),
                               .width = field_w});
             const bool browse = facet::PathFieldBrowsePressed();
             commit = commit || ImGui::IsItemDeactivated();
             if (browse) {
-                if (auto picked = pick_folder(L"Choose a folder to exclude")) {
+                if (auto picked = pick_folder(tr("Choose a folder to exclude"))) {
                     draft.rows[i] = path_to_utf8(*picked);
                     commit = true;
                 }
             }
         } else {
             facet::TextField("##entry", &draft.rows[i],
-                             {.placeholder = "HKCU\\Software\\Valve\\Steam\\Users\\<id> or KEY::VALUE",
+                             {.placeholder = tr("HKCU\\Software\\Valve\\Steam\\Users\\<id> or KEY::VALUE"),
                               .width = field_w,
                               .error = registry_problem(draft.rows[i])});
             commit = commit || ImGui::IsItemDeactivated();
@@ -168,7 +169,7 @@ void edit_list(const char* id, ListKind kind, ListDraft& draft, std::vector<std:
         const float after_y = ImGui::GetCursorPosY();
         ImGui::SameLine(0.0F, gap);
         ImGui::SetCursorPosY(row_y);
-        if (facet::IconButton(kind == ListKind::Paths ? "Remove this path###remove" : "Remove this entry###remove",
+        if (facet::IconButton(kind == ListKind::Paths ? trl("Remove this path###remove") : trl("Remove this entry###remove"),
                               facet::Icon("close"))) {
             remove = static_cast<int>(i);
         }
@@ -185,7 +186,7 @@ void edit_list(const char* id, ListKind kind, ListDraft& draft, std::vector<std:
     }
 
     ImGui::Dummy(ImVec2(0.0F, facet::Px(t.spacing.xs)));
-    if (facet::Button(kind == ListKind::Paths ? "Add path" : "Add entry", {.icon = facet::Icon("plus")})) {
+    if (facet::Button(kind == ListKind::Paths ? trl("Add path###add") : trl("Add entry###add"), {.icon = facet::Icon("plus")})) {
         // One empty row at a time: Add focuses the empty row that is already there.
         const auto empty = std::find_if(draft.rows.begin(), draft.rows.end(),
                                         [](const std::string& r) { return trim(r).empty(); });
@@ -204,17 +205,46 @@ void edit_list(const char* id, ListKind kind, ListDraft& draft, std::vector<std:
 struct ExclusionsUi {
     ListDraft paths;
     ListDraft registry;
-    std::string id_error;  // the last rejected SteamID64 entry
+    std::string rejected_id;  // the last entry that was no SteamID64
     bool kept_open = false;
 };
 
 ExclusionsUi g_ui;
 
+// The label column of the settings rows, the same in both cards of the page.
+float label_column() {
+    const char* const labels[] = {tr("Accounts not on this PC"), tr("Keep Steam Guard files")};
+    return settings_widgets::label_column(labels);
+}
+
+// A pasted text can be long; the message shows its start.
+std::string shortened(std::string_view text) {
+    std::size_t end = 40;
+    if (text.size() <= end) {
+        return std::string(text);
+    }
+    while (end > 0 && (static_cast<unsigned char>(text[end]) & 0xC0U) == 0x80U) --end;
+    return std::string(text.substr(0, end)) + "\xE2\x80\xA6";
+}
+
+// Why `rejected` is no Steam ID; empty when nothing was rejected.
+std::string id_problem(const std::string& rejected) {
+    if (rejected.empty()) {
+        return {};
+    }
+    if (std::all_of(rejected.begin(), rejected.end(), [](char c) { return c >= '0' && c <= '9'; })) {
+        return trn("\"{name}\" is not a Steam ID: it has {n} digit, not 17.",
+                   "\"{name}\" is not a Steam ID: it has {n} digits, not 17.",
+                   static_cast<std::int64_t>(rejected.size()), shortened(rejected));
+    }
+    return trf("\"{name}\" is not a Steam ID: use digits only.", shortened(rejected));
+}
+
 void kept_list_item(const char* text) {
     // A small dot in the secondary color, then the text, wrapped.
     const float indent = facet::Px(facet::T().spacing.md);
     const ImVec2 at = ImGui::GetCursorScreenPos();
-    const float line = facet::MeasureText(facet::TextStyle::Body, "Ag").y;
+    const float line = facet::MeasureText(facet::TextStyle::Body, "Ag").y;  // i18n: not shown
     const float r = std::max(1.5F, facet::Px(2.0F));
     ImGui::GetWindowDrawList()->AddCircleFilled(ImVec2(at.x + r, at.y + line * 0.5F), r,
                                                 facet::ToU32(facet::T().colors.labelSecondary));
@@ -224,8 +254,9 @@ void kept_list_item(const char* text) {
 }
 
 void accounts_section(const AppState& state, const Target& target, bool dev_invalid) {
-    begin_page_card("accounts", "Accounts to keep",
-                    "A kept account keeps its sign-in entry, its files and its Steam settings through every cleanup.");
+    begin_page_card("accounts", tr("Accounts to keep"),
+                    tr("A kept account keeps its sign-in entry, its files and its Steam settings through every cleanup."));
+    const float label_width = label_column();
     IgnoreList& list = *target.list;
     std::set<std::wstring> detected;
     for (const auto& account : state.accounts) {
@@ -233,8 +264,8 @@ void accounts_section(const AppState& state, const Target& target, bool dev_inva
     }
 
     if (state.accounts.empty()) {
-        facet::StyledText(state.install ? "Steam was found, but no account has signed in on it."
-                                        : "No Steam accounts were detected on this PC.",
+        facet::StyledText(state.install ? tr("Steam was found, but no account has signed in on it.")
+                                        : tr("No Steam accounts were detected on this PC."),
                           {.secondary = true, .wrap = true});
     }
     bool first = true;
@@ -251,11 +282,11 @@ void accounts_section(const AppState& state, const Target& target, bool dev_inva
         }
         std::string description = login.empty() ? id : login + "  \xC2\xB7  " + id;
         if (account.most_recent) {
-            description += "  \xC2\xB7  signed in last";
+            description += std::string("  \xC2\xB7  ") + tr("signed in last");
         }
         const std::string label = name + "###account-" + id;
         facet::BeginSettingsRow(label.c_str(),
-                                {.description = description.c_str(), .labelWidth = settings_widgets::kLabelWidth});
+                                {.description = description.c_str(), .labelWidth = label_width});
         bool kept = list.preserves_account(account.steamid64);
         if (facet::Toggle("##value", &kept)) {
             auto& ids = list.preserved_account_ids;
@@ -279,43 +310,27 @@ void accounts_section(const AppState& state, const Target& target, bool dev_inva
             others.push_back(to_utf8(id));
         }
     }
-    const std::string& error = dev_invalid ? std::string("\"7656119800\" is not a Steam ID: it has 10 digits, not 17.")
-                                           : g_ui.id_error;
-    facet::BeginSettingsRow("Accounts not on this PC###other-ids",
-                            {.description = "For accounts that never signed in here.",
-                             .labelWidth = settings_widgets::kLabelWidth});
+    const std::string error = id_problem(dev_invalid ? std::string("7656119800") : g_ui.rejected_id);
+    facet::BeginSettingsRow(trl("Accounts not on this PC###other-ids"),
+                            {.description = tr("For accounts that never signed in here."), .labelWidth = label_width});
     std::vector<std::string> edited = others;
     // The row fills the card; the field stops at a readable width next to its label.
     const float field_units =
         std::min(ImGui::CalcItemWidth() / facet::Scale(), settings_widgets::kRowFieldMaxWidth);
     if (facet::TagInput("##value", &edited,
-                        {.placeholder = "Type a Steam ID, then press Enter",
+                        {.placeholder = tr("Type a Steam ID, then press Enter"),
                          .width = field_units,
                          .error = error.empty() ? nullptr : error.c_str(),
-                         .helpText = "A Steam ID has 17 digits and starts with 7656."})) {
+                         .helpText = tr("A Steam ID has 17 digits and starts with 7656.")})) {
         std::vector<std::wstring> valid;
-        std::string rejected;
+        g_ui.rejected_id.clear();
         for (const auto& tag : edited) {
             const std::string_view text = trim(tag);
             if (is_steamid64(text)) {
                 valid.push_back(from_utf8(text));
             } else if (!text.empty()) {
-                rejected = std::string(text);
+                g_ui.rejected_id = std::string(text);
             }
-        }
-        if (rejected.empty()) {
-            g_ui.id_error.clear();
-        } else {
-            const bool digits = std::all_of(rejected.begin(), rejected.end(), [](char c) { return c >= '0' && c <= '9'; });
-            char message[160];
-            if (digits) {
-                std::snprintf(message, sizeof(message), "\"%.40s\" is not a Steam ID: it has %zu digits, not 17.",
-                              rejected.c_str(), rejected.size());
-            } else {
-                std::snprintf(message, sizeof(message), "\"%.40s\" is not a Steam ID: use digits only.",
-                              rejected.c_str());
-            }
-            g_ui.id_error = message;
         }
         // Detected accounts keep their place; the others follow in the order of the field.
         std::vector<std::wstring> next;
@@ -337,27 +352,27 @@ void accounts_section(const AppState& state, const Target& target, bool dev_inva
     facet::EndSettingsRow();
 
     ImGui::Dummy(ImVec2(0.0F, facet::Px(facet::T().spacing.xs)));
-    if (facet::BeginDisclosure("What is kept for these accounts", &g_ui.kept_open)) {
+    if (facet::BeginDisclosure(trl("What is kept for these accounts###kept"), &g_ui.kept_open)) {
         // Plain words first, the file or key after it for people who look it up.
-        kept_list_item("Its sign-in entry in Steam's account list (loginusers.vdf).");
-        kept_list_item("Its userdata folder, with its Steam settings and game configs.");
-        kept_list_item("Its Steam registry entries (HKCU\\Software\\Valve\\Steam\\Users).");
-        kept_list_item("Its controller configs.");
-        kept_list_item("Automatic sign-in (AutoLoginUser, RememberPassword, LastGameNameUsed), when it points at a "
-                       "kept account.");
-        kept_list_item("The Remote Play and recent players files (remoteclients.vdf, coplay), whenever any account "
-                       "is kept: they cannot be split per account.");
+        kept_list_item(tr("Its sign-in entry in Steam's account list (loginusers.vdf)."));
+        kept_list_item(tr("Its userdata folder, with its Steam settings and game configs."));
+        kept_list_item(tr("Its Steam registry entries (HKCU\\Software\\Valve\\Steam\\Users)."));
+        kept_list_item(tr("Its controller configs."));
+        kept_list_item(tr("Automatic sign-in (AutoLoginUser, RememberPassword, LastGameNameUsed), when it points at a "
+                          "kept account."));
+        kept_list_item(tr("The Remote Play and recent players files (remoteclients.vdf, coplay), whenever any account "
+                          "is kept: they cannot be split per account."));
         facet::EndDisclosure();
     }
     end_page_card();
 }
 
 void ssfn_section(const Target& target) {
-    begin_page_card("ssfn", "Steam Guard files");
-    facet::BeginSettingsRow("Keep Steam Guard files###keep-ssfn",
-                            {.description = "Older Steam installs keep Steam Guard files (ssfn) that spare this PC "
-                                            "the Steam Guard code. They are kept all together or not at all.",
-                             .labelWidth = settings_widgets::kLabelWidth});
+    begin_page_card("ssfn", tr("Steam Guard files"));
+    facet::BeginSettingsRow(trl("Keep Steam Guard files###keep-ssfn"),
+                            {.description = tr("Older Steam installs keep Steam Guard files (ssfn) that spare this PC "
+                                               "the Steam Guard code. They are kept all together or not at all."),
+                             .labelWidth = label_column()});
     if (facet::Toggle("##value", &target.list->preserve_all_ssfn)) {
         target.changed();
     }
@@ -366,55 +381,71 @@ void ssfn_section(const Target& target) {
 }
 
 void paths_section(const Target& target) {
-    begin_page_card("paths", "Paths",
-                    "Files and folders a cleanup never removes. A folder keeps everything inside it. Upper and lower "
-                    "case do not matter.");
+    begin_page_card("paths", tr("Paths"),
+                    tr("Files and folders a cleanup never removes. A folder keeps everything inside it. Upper and lower "
+                       "case do not matter."));
     edit_list("paths", ListKind::Paths, g_ui.paths, target.list->preserved_paths, target);
     end_page_card();
 }
 
+// One way to write a registry entry and what it keeps: side by side, or the text under the entry
+// when the line is too short for both.
+void registry_form(const char* code, const char* text) {
+    const float avail = ImGui::GetContentRegionAvail().x;
+    const float gap = facet::Px(facet::T().spacing.sm);
+    facet::InlineCode(code);
+    const bool fits =
+        ImGui::GetItemRectSize().x + gap + facet::MeasureText(facet::TextStyle::Body, text).x <= avail;
+    if (fits) {
+        ImGui::SameLine(0.0F, gap);
+    } else {
+        // Closer to its own entry than to the next one.
+        ImGui::SetCursorPosY(ImGui::GetCursorPosY() - ImGui::GetStyle().ItemSpacing.y + facet::Px(facet::T().spacing.xs));
+    }
+    facet::StyledText(text, {.secondary = true, .wrap = !fits});
+}
+
 void registry_section(const Target& target) {
-    begin_page_card("registry", "Registry",
-                    "Registry keys and values a cleanup never removes. Write an entry like this:");
-    const float gap = facet::Px(facet::T().spacing.xs);
-    facet::InlineCode("HKCU\\Software\\Valve\\Steam\\Users\\<id>###form-key");
-    ImGui::SameLine(0.0F, gap);
-    facet::StyledText("keeps the key and everything below it.", {.secondary = true});
-    facet::InlineCode("KEY::VALUE###form-value");
-    ImGui::SameLine(0.0F, gap);
-    facet::StyledText("keeps one value of that key.", {.secondary = true});
+    begin_page_card("registry", tr("Registry"),
+                    tr("Registry keys and values a cleanup never removes. Write an entry in one of these forms:"));
+    registry_form("HKCU\\Software\\Valve\\Steam\\Users\\<id>###form-key", tr("Keeps the key and everything below it."));
+    registry_form("KEY::VALUE###form-value", tr("Keeps one value of that key."));
     ImGui::Dummy(ImVec2(0.0F, facet::Px(facet::T().spacing.xs)));
     edit_list("registry", ListKind::Registry, g_ui.registry, target.list->preserved_registry_values, target);
     end_page_card();
 }
 
-std::string count_phrase(std::size_t n, const char* one, const char* many) {
-    return n == 0 ? std::string("no ") + many : std::to_string(n) + " " + (n == 1 ? one : many);
-}
-
-// One sentence for the page header: what every cleanup keeps right now.
+// The text of the page header: what every cleanup keeps right now.
 std::string kept_summary(const IgnoreList& list) {
     const auto filled = [](const std::vector<std::wstring>& rows) {
-        return static_cast<std::size_t>(std::count_if(rows.begin(), rows.end(), [](const std::wstring& r) {
+        return static_cast<std::int64_t>(std::count_if(rows.begin(), rows.end(), [](const std::wstring& r) {
             return r.find_first_not_of(L" \t") != std::wstring::npos;
         }));
     };
-    std::vector<std::string> parts = {
-        count_phrase(list.preserved_account_ids.size(), "account", "accounts"),
-        count_phrase(filled(list.preserved_paths), "path", "paths"),
-        count_phrase(filled(list.preserved_registry_values), "registry entry", "registry entries"),
-    };
+    const auto accounts = static_cast<std::int64_t>(list.preserved_account_ids.size());
+    const std::int64_t paths = filled(list.preserved_paths);
+    const std::int64_t entries = filled(list.preserved_registry_values);
+    std::vector<std::string> parts;
+    if (accounts > 0) {
+        parts.push_back(trn("{n} account", "{n} accounts", accounts));
+    }
+    if (paths > 0) {
+        parts.push_back(trn("{n} path", "{n} paths", paths));
+    }
+    if (entries > 0) {
+        parts.push_back(trn("{n} registry entry", "{n} registry entries", entries));
+    }
     if (list.preserve_all_ssfn) {
-        parts.emplace_back("the Steam Guard files");
+        parts.emplace_back(tr("Steam Guard files"));
     }
-    std::string text = "Every cleanup leaves these alone. Kept now: ";
-    for (std::size_t i = 0; i < parts.size(); ++i) {
-        if (i > 0) {
-            text += i + 1 == parts.size() ? " and " : ", ";
-        }
-        text += parts[i];
+    if (parts.empty()) {
+        return tr("Every cleanup leaves these alone. Nothing is kept yet.");
     }
-    return text + ".";
+    std::string all;
+    for (const std::string& part : parts) {
+        all += (all.empty() ? "" : ", ") + part;
+    }
+    return trf("Every cleanup leaves these alone. Kept now: {list}.", all);
 }
 
 }  // namespace
@@ -443,7 +474,7 @@ void draw_exclusions_page(AppState& state) {
 
     // The header says what is protected right now, so the answer comes before the detail.
     const std::string summary = kept_summary(*target.list);
-    stc::ui::page_header("Exclusions", summary.c_str());
+    stc::ui::page_header(tr("Exclusions"), summary.c_str());
 
     if (begin_page_body("exclusions-body")) {
         accounts_section(state, target, dev_invalid);

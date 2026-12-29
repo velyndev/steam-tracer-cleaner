@@ -18,15 +18,6 @@ struct Applied {
 
 Applied g_applied;
 
-facet::ThemeMode to_facet(stc::app::ThemeChoice choice) {
-    switch (choice) {
-        case stc::app::ThemeChoice::Light: return facet::ThemeMode::Light;
-        case stc::app::ThemeChoice::Dark: return facet::ThemeMode::Dark;
-        case stc::app::ThemeChoice::System: break;
-    }
-    return facet::ThemeMode::System;
-}
-
 ImVec4 accent_color(std::uint32_t rgb) {
     return ImVec4(static_cast<float>((rgb >> 16U) & 0xFFU) / 255.0F, static_cast<float>((rgb >> 8U) & 0xFFU) / 255.0F,
                   static_cast<float>(rgb & 0xFFU) / 255.0F, 1.0F);
@@ -60,5 +51,23 @@ void sync_appearance(const stc::app::AppState& state, bool animate) {
 }
 
 void reset_appearance() { g_applied = {}; }
+
+facet::ThemeMode to_facet(stc::app::ThemeChoice choice) {
+    switch (choice) {
+        case stc::app::ThemeChoice::Light: return facet::ThemeMode::Light;
+        case stc::app::ThemeChoice::Dark: return facet::ThemeMode::Dark;
+        case stc::app::ThemeChoice::System: break;
+    }
+    return facet::ThemeMode::System;
+}
+
+stc::app::ThemeChoice from_facet(facet::ThemeMode mode) {
+    switch (mode) {
+        case facet::ThemeMode::Light: return stc::app::ThemeChoice::Light;
+        case facet::ThemeMode::Dark: return stc::app::ThemeChoice::Dark;
+        case facet::ThemeMode::System: break;
+    }
+    return stc::app::ThemeChoice::System;
+}
 
 }  // namespace stc::ui

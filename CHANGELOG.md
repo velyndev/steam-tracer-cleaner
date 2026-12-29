@@ -3,6 +3,16 @@
 What changed in each release of Steam Tracer Cleaner, newest first. Releases before 1.1.1 are
 described on the [Releases](https://github.com/velyndev/steam-tracer-cleaner/releases) page.
 
+## Unreleased
+
+- **13 languages.** English, German, Spanish, French, Italian, Polish, Brazilian Portuguese,
+  Turkish, Russian, Ukrainian, Simplified Chinese, Japanese and Korean. A new install follows the
+  Windows language. The flag at the top right switches the language and the theme.
+- **Corrections welcome.** The translations are AI generated and can contain mistakes. "Correct a
+  translation" fixes a text on your PC and can send it to the project. Merged corrections arrive
+  without a new release ("Update translations" in Settings turns that off).
+- Facet, the UI framework, is updated to 0.1.0.
+
 ## 2.0.0 (2026-11-23)
 
 The whole interface was rebuilt on [Facet](https://github.com/velyndev/imgui-facet). Every page

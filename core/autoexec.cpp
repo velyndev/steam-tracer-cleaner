@@ -10,6 +10,7 @@
 #include <system_error>
 
 #include "core/appid_map.hpp"
+#include "core/i18n/i18n.hpp"
 #include "platform/fs.hpp"
 
 namespace stc::core::autoexec {
@@ -33,7 +34,7 @@ InstallResult copy_with_backup(const fs_std::path& src, const fs_std::path& dst)
 
     std::error_code ec;
     if (!fs_std::exists(src, ec)) {
-        r.error = L"Source file does not exist";
+        r.error = N_("The library file is missing.");
         return r;
     }
     fs_std::create_directories(dst.parent_path(), ec);
@@ -43,7 +44,7 @@ InstallResult copy_with_backup(const fs_std::path& src, const fs_std::path& dst)
         bak += L".bak." + timestamp_suffix();
         fs_std::copy_file(dst, bak, fs_std::copy_options::overwrite_existing, ec);
         if (ec) {
-            r.error = L"Backup of existing file failed";
+            r.error = en("The existing file could not be backed up: {error}", ec.message());
             return r;
         }
         r.backup_path = bak;
@@ -51,8 +52,7 @@ InstallResult copy_with_backup(const fs_std::path& src, const fs_std::path& dst)
 
     fs_std::copy_file(src, dst, fs_std::copy_options::overwrite_existing, ec);
     if (ec) {
-        r.error = std::wstring{L"copy_file failed: "} +
-                  std::wstring{ec.message().begin(), ec.message().end()};
+        r.error = en("The file could not be copied: {error}", ec.message());
         return r;
     }
     r.ok = true;
@@ -66,7 +66,7 @@ InstallResult install_autoexec(const std::vector<fs_std::path>& libraries, std::
     InstallResult r;
     const auto* game = stc::core::appid::find_by_appid(appid);
     if (!game) {
-        r.error = L"Unknown AppID";
+        r.error = N_("This game is not supported.");
         return r;
     }
 
@@ -81,7 +81,11 @@ InstallResult install_autoexec(const std::vector<fs_std::path>& libraries, std::
         auto cfg_path = game_dir / mod_path / "cfg" / dest_filename;
         return copy_with_backup(source_cfg, cfg_path);
     }
-    r.error = L"Game install folder not found in any Steam library";
+    std::string name;
+    for (const wchar_t c : game->display_name) {
+        name.push_back(static_cast<char>(c));  // the names in appid_map are ASCII
+    }
+    r.error = en("No installed copy of {game} was found in any Steam library.", name);
     return r;
 }
 

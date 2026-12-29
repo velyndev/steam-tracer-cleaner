@@ -29,8 +29,8 @@ struct ResolveContext {
 
 struct Target {
     std::string id;                // stable, e.g. "steam.htmlcache"
-    std::wstring display_name;     // shown in UI
-    std::wstring description;      // tooltip text
+    const char* display_name;      // English, marked with N_: the UI shows tr(display_name)
+    const char* description;       // likewise
     TargetCategory category;
 
     // Resolves this target to concrete operations against the given context.

@@ -35,6 +35,8 @@ inline constexpr const char* kReleasesUrl = "https://github.com/velyndev/steam-t
 std::string to_utf8(std::wstring_view s);
 std::wstring from_utf8(std::string_view s);
 std::string path_to_utf8(const std::filesystem::path& p);
+// Lower case in every alphabet the app speaks, for searches.
+std::string to_lower(std::string_view s);
 
 // "512 B", "14 KiB", "3.2 MiB", "1.25 GiB".
 std::string format_bytes(std::uint64_t bytes);
@@ -44,7 +46,7 @@ std::string format_bytes(std::uint64_t bytes);
 // UTF-8) when it is not in that form.
 std::string format_backup_timestamp(std::wstring_view stamp);
 
-// How long ago a stored backup timestamp was, in words and sentence case: "Just now",
+// How long ago a stored backup timestamp was, in the shown language and in sentence case: "Just now",
 // "5 minutes ago", "3 hours ago", "Yesterday", "6 days ago", "3 weeks ago", "4 months ago",
 // "2 years ago". Empty when the stamp is not in the stored form.
 std::string format_backup_age(std::wstring_view stamp);
@@ -63,17 +65,18 @@ bool open_in_explorer(const std::filesystem::path& path);
 void set_dialog_owner(void* hwnd);
 
 struct FileFilter {
-    const wchar_t* name;     // "Config files"
+    const char* name;        // tr("Config files")
     const wchar_t* pattern;  // "*.cfg;*.txt"
 };
 
 // Modal Windows file dialogs owned by the app window. They block the frame loop while open,
-// which is what a modal dialog means here. Return nullopt when the user cancels.
-std::optional<std::filesystem::path> open_file_dialog(const wchar_t* title, std::span<const FileFilter> filters);
-std::optional<std::filesystem::path> save_file_dialog(const wchar_t* title, std::span<const FileFilter> filters,
+// which is what a modal dialog means here. Titles and filter names are in the shown language.
+// Return nullopt when the user cancels.
+std::optional<std::filesystem::path> open_file_dialog(const char* title, std::span<const FileFilter> filters);
+std::optional<std::filesystem::path> save_file_dialog(const char* title, std::span<const FileFilter> filters,
                                                       const wchar_t* default_name,
                                                       const wchar_t* default_extension);
-std::optional<std::filesystem::path> pick_folder(const wchar_t* title);
+std::optional<std::filesystem::path> pick_folder(const char* title);
 
 // --- Toasts with an action -----------------------------------------------------------------------
 
@@ -87,12 +90,21 @@ facet::ToastId show_action_toast(const char* text, const facet::ToastOptions& op
 // Runs the action of every routed toast that was pressed. The shell calls it once per frame.
 void poll_toast_actions();
 
+// --- Buttons -------------------------------------------------------------------------------------
+
+// The width of a facet::Button that fits its label (units), for a dialog as wide as its buttons need
+// in the shown language.
+float button_width(const char* label);
+// The height of a small facet::StatusPill in pixels, to center it on a line.
+float small_pill_height();
+
 // --- Page building blocks ------------------------------------------------------------------------
 
 // The header every page starts with: the title in Title1 (the main heading of the window) and a
-// description in Body and the secondary label color under it, wrapped when it does not fit. Items submitted between begin_page_header and end_page_header
-// are the trailing actions: they sit right-aligned on the title row, laid out with
-// ImGui::SameLine between them (their width from the last frame is used to place them).
+// description in Body and the secondary label color under it, wrapped when it does not fit. Items
+// submitted between begin_page_header and end_page_header are the trailing actions: they sit
+// right-aligned on the title row, laid out with ImGui::SameLine between them (their width from the
+// last frame is used to place them).
 //
 //   ui::begin_page_header("Backups", "Restore points made before each cleanup.");
 //   if (facet::Button("Open folder")) ...

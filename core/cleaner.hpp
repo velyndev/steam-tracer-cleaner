@@ -14,7 +14,8 @@ struct CleanResult {
     int succeeded = 0;
     int failed = 0;
     std::uint64_t bytes_freed = 0;
-    std::vector<std::wstring> failure_messages;
+    // One line per failed step, in English (made with en()) and UTF-8: the UI shows them with tr_msg.
+    std::vector<std::string> failure_messages;
 };
 
 struct CleanOptions {

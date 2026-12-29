@@ -10,8 +10,8 @@
 namespace stc::core {
 
 struct Profile {
-    std::wstring name;
-    std::wstring description;
+    std::string name;         // English, marked with N_: the UI shows tr(name)
+    std::string description;  // likewise
     std::vector<std::string> target_ids;        // ids from targets.hpp
     std::vector<std::uint32_t> only_appids;     // empty = all; non-empty filters userdata to these AppIDs
     bool requires_confirmation = false;         // shown for "Full Wipe"

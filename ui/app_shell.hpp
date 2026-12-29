@@ -1,9 +1,9 @@
 #pragma once
 
-// The app shell: title bar (with the background activity indicator and the update indicator),
-// sidebar, content region, command palette, update dialog and toasts, drawn with Facet over the
-// whole borderless host window. There is no status bar: Steam details and the version live in
-// Settings, a running job shows in the title bar.
+// The app shell: title bar (with the background activity indicator, the update indicator and the
+// language menu), sidebar, content region, command palette, update dialog and toasts, drawn with
+// Facet over the whole borderless host window. There is no status bar: Steam details and the
+// version live in Settings, a running job shows in the title bar.
 //
 // What a page may assume (the contract for ui/pages/<name>_page.cpp):
 //
@@ -25,7 +25,7 @@
 //   - A page that needs Steam shows stc::ui::steam_not_found_state(state) when !state.install.
 //   - Long work goes through state.tasks (app/task_runner.hpp), never on the UI thread. The shell
 //     polls the runner before the page is drawn and shows a job that runs longer than a moment
-//     in the title bar (spinner, label, "92 of 165" progress when the job reports a total).
+//     in the title bar (spinner, label, "92 of 165" as progress when the job reports a total).
 //   - The content region runs to the bottom of the window; nothing of the shell sits under it.
 //   - Navigation: assign state.current_page. Toasts: facet::ShowToast; the stack sits in the
 //     bottom-right corner (set once here). Dialogs: facet::BeginModal / facet::ConfirmDialog,
@@ -73,6 +73,7 @@ struct ShellRect {
 struct ShellDebug {
     ShellRect sidebar_items[6];  // in stc::app::Page order
     ShellRect palette_button;
+    ShellRect language_button;
     bool palette_open = false;
     bool sidebar_rail = false;
     // The title bar activity indicator; invalid and empty while it is hidden.
@@ -84,6 +85,9 @@ struct ShellDebug {
     float window_bottom = 0.0F;
 };
 const ShellDebug& shell_debug();
+
+// Opens the dialog of a newer release, as the title bar's notice does; nothing without one.
+void open_update_dialog();
 
 // Registers the shell's shortcuts (Ctrl+K). Idempotent; draw_app calls it.
 void register_shell_shortcuts();

@@ -7,15 +7,19 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <cstdio>
+#include <cstdint>
+#include <iterator>
+#include <span>
 #include <string>
 #include <vector>
 
 #include "app/app_state.hpp"
+#include "core/i18n/i18n.hpp"
 #include "core/version.hpp"
 #include "ui/appearance.hpp"
 #include "ui/assets.hpp"
 #include "ui/common.hpp"
+#include "ui/language_menu.hpp"
 #include "ui/pages/audit_page.hpp"
 #include "ui/pages/backups_page.hpp"
 #include "ui/pages/cleanup_page.hpp"
@@ -51,12 +55,12 @@ struct PageEntry {
     const char* icon;
 };
 constexpr std::array<PageEntry, stc::app::kPageCount> kPages{{
-    {Page::Cleanup, "Cleanup", "trash"},
-    {Page::Backups, "Backups", "undo"},
-    {Page::Exclusions, "Exclusions", "lock"},
-    {Page::Audit, "Audit", "eye"},
-    {Page::Configs, "Configs", "file"},
-    {Page::Settings, "Settings", "settings"},
+    {Page::Cleanup, N_("Cleanup"), "trash"},
+    {Page::Backups, N_("Backups"), "undo"},
+    {Page::Exclusions, N_("Exclusions"), "lock"},
+    {Page::Audit, N_("Audit"), "eye"},
+    {Page::Configs, N_("Configs"), "file"},
+    {Page::Settings, N_("Settings"), "settings"},
 }};
 
 // The title bar activity indicator. A job shows only after it has run this long (seconds), so the
@@ -64,6 +68,8 @@ constexpr std::array<PageEntry, stc::app::kPageCount> kPages{{
 // fixed width (units), so a changing label or count never moves the items next to it.
 constexpr double kActivityDelay = 0.4;
 constexpr float kActivityWidth = 210.0F;
+
+constexpr float kUpdateDialogWidth = 440.0F;
 
 struct ShellState {
     bool palette_open = false;
@@ -122,17 +128,19 @@ void draw_title_bar(AppState& state, HostWindow& host) {
         ImGui::SameLine(0.0F, facet::Px(facet::T().spacing.md));
     }
     if (update_available(state)) {
-        char label[96];
-        std::snprintf(label, sizeof(label), "%s available###update-indicator", state.update_result->latest_tag.c_str());
-        if (facet::Button(label, {.variant = facet::ButtonVariant::Plain, .icon = facet::Icon("download")})) {
+        const std::string label = trf("{version} available", state.update_result->latest_tag) + "###update-indicator";
+        if (facet::Button(label.c_str(), {.variant = facet::ButtonVariant::Plain, .icon = facet::Icon("download")})) {
             g_shell.update_dialog_open = true;
         }
         ImGui::SameLine();
     }
-    if (facet::IconButton("Command palette (Ctrl+K)###palette-button", facet::Icon("search"))) {
+    if (facet::IconButton(trl("Command palette (Ctrl+K)###palette-button"), facet::Icon("search"))) {
         g_shell.palette_open = true;
     }
     g_debug.palette_button = last_item_rect();
+    ImGui::SameLine();
+    draw_language_menu(state);
+    g_debug.language_button = language_menu_button();
     facet::EndTitleBar();
     const ImVec2 bar_min = ImGui::GetItemRectMin();
     const ImVec2 bar_max = ImGui::GetItemRectMax();
@@ -156,7 +164,8 @@ void draw_title_bar(AppState& state, HostWindow& host) {
     const bool popup_open = ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel);
     const bool covered = ImGui::IsMouseHoveringRect(bar_min, bar_max, false) &&
                          !ImGui::IsWindowHovered(ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
-    host.set_caption_blocked(popup_open || covered || g_shell.palette_open || g_shell.update_dialog_open);
+    host.set_caption_blocked(popup_open || covered || g_shell.palette_open || g_shell.update_dialog_open || language_menu_open() ||
+                             translation_dialog_open());
 
     facet::HairlineH(ImGui::GetWindowDrawList(), bar_min.x, bar_max.x, bar_max.y - facet::HairlineThickness(),
                      facet::ToU32(facet::T().colors.separator));
@@ -165,7 +174,7 @@ void draw_title_bar(AppState& state, HostWindow& host) {
 // --- Sidebar ---------------------------------------------------------------------------------------
 
 void sidebar_item(AppState& state, const PageEntry& entry) {
-    if (facet::SidebarItem(entry.label, facet::Icon(entry.icon), {.selected = state.current_page == entry.page})) {
+    if (facet::SidebarItem(trl(entry.label), facet::Icon(entry.icon), {.selected = state.current_page == entry.page})) {
         state.current_page = entry.page;
     }
     g_debug.sidebar_items[static_cast<int>(entry.page)] = last_item_rect();
@@ -197,16 +206,19 @@ void draw_sidebar(AppState& state, float height_px) {
 
 // --- Background activity ---------------------------------------------------------------------------
 
-// "Cleaning 92 of 165" for a job that reports a total, the bare label otherwise.
+// "Cleaning: 92 of 165" for a job that reports a total, the bare label otherwise.
 std::string job_text(const stc::app::JobInfo& job) {
-    std::string text = job.label;
-    if (job.total > 0) {
-        char progress[64];
-        std::snprintf(progress, sizeof(progress), " %llu of %llu", static_cast<unsigned long long>(job.done),
-                      static_cast<unsigned long long>(job.total));
-        text += progress;
+    const std::string label = tr_msg(job.label);
+    if (job.total == 0) {
+        return label;
     }
-    return text;
+    return trf("{job}: {done} of {total}", label, i18n::format_number(static_cast<std::int64_t>(job.done)),
+               i18n::format_number(static_cast<std::int64_t>(job.total)));
+}
+
+// What the tooltip adds to a job the window waits for.
+std::string must_finish_text(const std::string& job) {
+    return trf("{job}. The window stays open until it has finished.", job);
 }
 
 // What the indicator shows this frame: the job to follow (a must-finish job before the others)
@@ -216,7 +228,8 @@ Activity current_activity(const AppState& state) {
     // Capture-only: the "shell-job" dev state shows a fabricated cleanup in progress, so a capture
     // can show the indicator without running a job. No job is started.
     if (state.dev_state == "shell-job") {
-        return {"Cleaning 92 of 165", "Cleaning 92 of 165. The window stays open until it has finished."};
+        const std::string text = job_text({.label = "Cleaning", .done = 92, .total = 165});
+        return {text, must_finish_text(text)};
     }
     const std::vector<stc::app::JobInfo> jobs = state.tasks.running();
     if (jobs.empty()) {
@@ -240,15 +253,10 @@ Activity current_activity(const AppState& state) {
         if (!activity.tooltip.empty()) {
             activity.tooltip += "\n";
         }
-        activity.tooltip += job_text(j);
-        if (j.must_finish) {
-            activity.tooltip += ". The window stays open until it has finished.";
-        }
+        activity.tooltip += j.must_finish ? must_finish_text(job_text(j)) : job_text(j);
     }
     if (jobs.size() > 1) {
-        char more[32];
-        std::snprintf(more, sizeof(more), ", %zu more", jobs.size() - 1);
-        activity.label += more;
+        activity.label = trf("{job}, {count} more", activity.label, jobs.size() - 1);
     }
     return activity;
 }
@@ -301,6 +309,8 @@ enum class Command {
     ThemeSystem,
     ThemeLight,
     ThemeDark,
+    ChooseLanguage,
+    CorrectTranslation,
 };
 
 void set_theme(AppState& state, stc::app::ThemeChoice choice) {
@@ -318,51 +328,58 @@ void run_command(AppState& state, Command command) {
         case Command::GoSettings: state.current_page = Page::Settings; break;
         case Command::RedetectSteam:
             state.refresh_steam();
-            facet::ShowToast(state.install ? "Steam found" : "Steam was not found",
+            facet::ShowToast(state.install ? tr("Steam found") : tr("Steam was not found"),
                              {.tone = state.install ? facet::Tone::Success : facet::Tone::Warning});
             break;
         case Command::OpenBackups:
             if (!open_in_explorer(state.backups_dir)) {
-                facet::ShowToast("The backups folder does not exist yet",
-                                 {.tone = facet::Tone::Warning, .description = "It is created by the first cleanup with a backup."});
+                facet::ShowToast(tr("The backups folder does not exist yet"),
+                                 {.tone = facet::Tone::Warning,
+                                  .description = tr("It is created by the first cleanup with a backup.")});
             }
             break;
         case Command::OpenLogs:
             if (!open_in_explorer(state.log_dir)) {
-                facet::ShowToast("The log folder does not exist", {.tone = facet::Tone::Warning});
+                facet::ShowToast(tr("The log folder does not exist"), {.tone = facet::Tone::Warning});
             }
             break;
         case Command::OpenRepository: open_url(kRepoUrl); break;
         case Command::ThemeSystem: set_theme(state, stc::app::ThemeChoice::System); break;
         case Command::ThemeLight: set_theme(state, stc::app::ThemeChoice::Light); break;
         case Command::ThemeDark: set_theme(state, stc::app::ThemeChoice::Dark); break;
+        case Command::ChooseLanguage: open_language_menu(); break;
+        case Command::CorrectTranslation: open_translation_corrections(state); break;
     }
 }
 
 void draw_command_palette(AppState& state) {
     const facet::ShortcutId open_shortcut = facet::FindShortcut(kPaletteShortcutName);
-    const char* current = "Current";
+    const char* current = tr("Current");
     const auto theme_detail = [&](stc::app::ThemeChoice c) { return state.theme_mode == c ? current : nullptr; };
     const facet::ChoiceItem commands[] = {
-        {.label = "Go to Cleanup", .icon = facet::Icon("trash"), .group = "Go to"},
-        {.label = "Go to Backups", .icon = facet::Icon("undo"), .group = "Go to"},
-        {.label = "Go to Exclusions", .icon = facet::Icon("lock"), .group = "Go to"},
-        {.label = "Go to Audit", .icon = facet::Icon("eye"), .group = "Go to"},
-        {.label = "Go to Configs", .icon = facet::Icon("file"), .group = "Go to"},
-        {.label = "Go to Settings", .icon = facet::Icon("settings"), .group = "Go to"},
-        {.label = "Re-detect Steam", .icon = facet::Icon("refresh"), .group = "Steam"},
-        {.label = "Open the backups folder", .icon = facet::Icon("folder"), .group = "Folders"},
-        {.label = "Open the log folder", .icon = facet::Icon("folder"), .group = "Folders"},
-        {.label = "Open the repository on GitHub", .icon = assets::github(), .group = "About"},
-        {.label = "Use the system theme", .icon = facet::Icon("monitor"), .detail = theme_detail(stc::app::ThemeChoice::System), .group = "Appearance"},
-        {.label = "Use the light theme", .icon = facet::Icon("sun"), .detail = theme_detail(stc::app::ThemeChoice::Light), .group = "Appearance"},
-        {.label = "Use the dark theme", .icon = facet::Icon("moon"), .detail = theme_detail(stc::app::ThemeChoice::Dark), .group = "Appearance"},
+        {.label = tr("Go to Cleanup"), .icon = facet::Icon("trash"), .group = tr("Go to")},
+        {.label = tr("Go to Backups"), .icon = facet::Icon("undo"), .group = tr("Go to")},
+        {.label = tr("Go to Exclusions"), .icon = facet::Icon("lock"), .group = tr("Go to")},
+        {.label = tr("Go to Audit"), .icon = facet::Icon("eye"), .group = tr("Go to")},
+        {.label = tr("Go to Configs"), .icon = facet::Icon("file"), .group = tr("Go to")},
+        {.label = tr("Go to Settings"), .icon = facet::Icon("settings"), .group = tr("Go to")},
+        {.label = tr("Re-detect Steam"), .icon = facet::Icon("refresh"), .group = "Steam"},
+        {.label = tr("Open the backups folder"), .icon = facet::Icon("folder"), .group = tr("Folders")},
+        {.label = tr("Open the log folder"), .icon = facet::Icon("folder"), .group = tr("Folders")},
+        {.label = tr("Open the repository on GitHub"), .icon = assets::github(), .group = tr("About")},
+        {.label = tr("Use the system theme"), .icon = facet::Icon("monitor"), .detail = theme_detail(stc::app::ThemeChoice::System), .group = tr("Appearance")},
+        {.label = tr("Use the light theme"), .icon = facet::Icon("sun"), .detail = theme_detail(stc::app::ThemeChoice::Light), .group = tr("Appearance")},
+        {.label = tr("Use the dark theme"), .icon = facet::Icon("moon"), .detail = theme_detail(stc::app::ThemeChoice::Dark), .group = tr("Appearance")},
+        {.label = tr("Choose the language"), .icon = facet::Icon("edit"), .group = tr("Language")},
+        // Last, so it can be left out: English is the text the translations are made from.
+        {.label = tr("Correct a translation"), .icon = facet::Icon("edit"), .group = tr("Language")},
     };
     int picked = -1;
     facet::CommandPaletteOptions options;
-    options.placeholder = "Type a command";
+    options.placeholder = tr("Type a command");
     options.openShortcut = open_shortcut;
-    if (facet::CommandPalette("##palette", &g_shell.palette_open, &picked, commands, options) && picked >= 0) {
+    const std::span<const facet::ChoiceItem> shown(commands, std::size(commands) - (i18n::current_language() == "en" ? 1 : 0));
+    if (facet::CommandPalette("##palette", &g_shell.palette_open, &picked, shown, options) && picked >= 0) {
         run_command(state, static_cast<Command>(picked));
     }
     g_debug.palette_open = g_shell.palette_open;
@@ -375,13 +392,14 @@ void draw_update_flow(AppState& state) {
         return;
     }
     const std::string& tag = state.update_result->latest_tag;
-    if (!g_shell.update_toast_shown && !state.update_modal_dismissed_this_session) {
-        const std::string text = "Steam Tracer Cleaner " + tag + " is available";
-        const std::string description = std::string("You have v") + stc::core::kAppVersion + ".";
+    // Not behind a dialog that opened by itself: the toast would be gone before it is seen.
+    if (!g_shell.update_toast_shown && !state.update_modal_dismissed_this_session && !translations_intro_pending(state)) {
+        const std::string text = trf("Steam Tracer Cleaner {version} is available", tag);
+        const std::string description = trf("You have {version}.", stc::core::kAppVersionTag);
         g_shell.update_toast = facet::ShowToast(text.c_str(), {.tone = facet::Tone::Accent,
                                                                .icon = facet::Icon("download"),
                                                                .description = description.c_str(),
-                                                               .actionLabel = "View update"});
+                                                               .actionLabel = trl("View update")});
         g_shell.update_toast_shown = true;
     }
     if (g_shell.update_toast.IsValid() && facet::ToastActionPressed(g_shell.update_toast)) {
@@ -389,27 +407,31 @@ void draw_update_flow(AppState& state) {
     }
 
     const bool was_open = g_shell.update_dialog_open;
-    if (facet::BeginModal("Update available###update-dialog", &g_shell.update_dialog_open)) {
-        char text[160];
-        std::snprintf(text, sizeof(text), "Steam Tracer Cleaner %s is available. You have v%s.", tag.c_str(),
-                      stc::core::kAppVersion);
-        facet::StyledText(text, {.wrap = true});
-        facet::StyledText("The releases page lists the changes and the download.",
+    // As wide as its three buttons need in the shown language.
+    const facet::Theme& t = facet::T();
+    const float buttons = button_width(trl("Open releases page")) + button_width(trl("Skip this version")) +
+                          button_width(trl("Later")) + 2.0F * t.spacing.sm;
+    if (facet::BeginModal(trl("Update available###update-dialog"), &g_shell.update_dialog_open,
+                          {.width = std::max(kUpdateDialogWidth, buttons + 2.0F * t.spacing.xl)})) {
+        const std::string text =
+            trf("Steam Tracer Cleaner {version} is available. You have {current}.", tag, stc::core::kAppVersionTag);
+        facet::StyledText(text.c_str(), {.wrap = true});
+        facet::StyledText(tr("The releases page lists the changes and the download."),
                           {.secondary = true, .wrap = true});
-        ImGui::Dummy(ImVec2(0.0F, facet::Px(facet::T().spacing.md)));
+        ImGui::Dummy(ImVec2(0.0F, facet::Px(t.spacing.md)));
         bool done = false;
-        if (facet::Button("Open releases page", {.variant = facet::ButtonVariant::Primary})) {
+        if (facet::Button(trl("Open releases page"), {.variant = facet::ButtonVariant::Primary})) {
             open_url(kReleasesUrl);
             done = true;
         }
-        ImGui::SameLine();
-        if (facet::Button("Skip this version")) {
+        ImGui::SameLine(0.0F, facet::Px(t.spacing.sm));
+        if (facet::Button(trl("Skip this version"))) {
             state.version_check_skip_until = tag;
             state.save_app_settings();
             done = true;
         }
-        ImGui::SameLine();
-        if (facet::Button("Later", {.variant = facet::ButtonVariant::Plain})) {
+        ImGui::SameLine(0.0F, facet::Px(t.spacing.sm));
+        if (facet::Button(trl("Later"), {.variant = facet::ButtonVariant::Plain})) {
             done = true;
         }
         if (done) {
@@ -431,17 +453,16 @@ void draw_close_notice(AppState& state) {
     if (!state.close_pending || g_shell.close_toast_shown) {
         return;
     }
-    std::string waiting = "A running job";
+    std::string waiting = tr("A running job");
     for (const auto& job : state.tasks.running()) {
         if (job.must_finish) {
-            waiting = job.label;
+            waiting = tr_msg(job.label);
             break;
         }
     }
-    const std::string description = waiting + " must finish first. The window closes by itself afterwards.";
-    facet::ShowToast("Closing when the work is done", {.tone = facet::Tone::Warning,
-                                                       .description = description.c_str(),
-                                                       .duration = -1.0F});
+    const std::string description = trf("{job} must finish first. The window closes by itself afterwards.", waiting);
+    facet::ShowToast(tr("Closing when the work is done"),
+                     {.tone = facet::Tone::Warning, .description = description.c_str(), .duration = -1.0F});
     g_shell.close_toast_shown = true;
 }
 
@@ -452,12 +473,15 @@ void register_shell_shortcuts() {
         return;
     }
     facet::ShortcutOptions options;
-    options.label = "Open the command palette";
-    options.group = "General";
+    // Nothing lists the shortcuts, so these two are not translated.
+    options.label = "Open the command palette";  // i18n: not shown
+    options.group = "General";                   // i18n: not shown
     facet::RegisterShortcut(kPaletteShortcutName, ImGuiMod_Ctrl | ImGuiKey_K, options);
 }
 
 const ShellDebug& shell_debug() { return g_debug; }
+
+void open_update_dialog() { g_shell.update_dialog_open = true; }
 
 bool draw_app(AppState& state, HostWindow& host) {
     state.tasks.poll();
@@ -511,6 +535,7 @@ bool draw_app(AppState& state, HostWindow& host) {
     facet::EndAppFrame();
 
     draw_command_palette(state);
+    draw_translation_dialogs(state);
     draw_update_flow(state);
     draw_close_notice(state);
     return true;

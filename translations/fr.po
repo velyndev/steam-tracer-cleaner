@@ -1,0 +1,2775 @@
+# French translation of Steam Tracer Cleaner.
+# Correct a msgstr line and send the change: translations/README.md says how.
+msgid ""
+msgstr ""
+"Project-Id-Version: steam-tracer-cleaner\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: ui/app_shell.cpp
+#: ui/pages/cleanup_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Cleanup"
+msgstr "Nettoyage"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Backups"
+msgstr "Sauvegardes"
+
+#: ui/app_shell.cpp
+#: ui/pages/exclusions_page.cpp
+msgid "Exclusions"
+msgstr "Exclusions"
+
+#: ui/app_shell.cpp
+#: ui/pages/audit_page.cpp
+msgid "Audit"
+msgstr "Analyse"
+
+#: ui/app_shell.cpp
+#: ui/pages/configs_page.cpp
+msgid "Configs"
+msgstr "Configs"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Settings"
+msgstr "Paramètres"
+
+#: ui/app_shell.cpp
+msgid "{version} available"
+msgstr "{version} disponible"
+
+#: ui/app_shell.cpp
+msgid "Command palette (Ctrl+K)"
+msgstr "Palette de commandes (Ctrl+K)"
+
+#: ui/app_shell.cpp
+msgid "{job}: {done} of {total}"
+msgstr "{job} : {done} sur {total}"
+
+#: ui/app_shell.cpp
+msgid "{job}. The window stays open until it has finished."
+msgstr "{job}. La fenêtre reste ouverte jusqu'à la fin."
+
+#: ui/app_shell.cpp
+msgid "{job}, {count} more"
+msgstr "{job}, {count} de plus"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Steam found"
+msgstr "Steam trouvé"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Steam was not found"
+msgstr "Steam est introuvable"
+
+#: ui/app_shell.cpp
+msgid "The backups folder does not exist yet"
+msgstr "Le dossier des sauvegardes n'existe pas encore"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "It is created by the first cleanup with a backup."
+msgstr "Il est créé au premier nettoyage avec sauvegarde."
+
+#: ui/app_shell.cpp
+msgid "The log folder does not exist"
+msgstr "Le dossier des journaux n'existe pas"
+
+#: ui/app_shell.cpp
+msgid "Current"
+msgstr "Actuel"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Go to Cleanup"
+msgstr "Aller au nettoyage"
+
+#: ui/app_shell.cpp
+msgid "Go to"
+msgstr "Aller à"
+
+#: ui/app_shell.cpp
+msgid "Go to Backups"
+msgstr "Aller aux sauvegardes"
+
+#: ui/app_shell.cpp
+msgid "Go to Exclusions"
+msgstr "Aller aux exclusions"
+
+#: ui/app_shell.cpp
+msgid "Go to Audit"
+msgstr "Aller à l'analyse"
+
+#: ui/app_shell.cpp
+msgid "Go to Configs"
+msgstr "Aller aux configs"
+
+#: ui/app_shell.cpp
+msgid "Go to Settings"
+msgstr "Aller aux paramètres"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Re-detect Steam"
+msgstr "Redétecter Steam"
+
+#: ui/app_shell.cpp
+msgid "Open the backups folder"
+msgstr "Ouvrir le dossier des sauvegardes"
+
+#: ui/app_shell.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Folders"
+msgstr "Dossiers"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Open the log folder"
+msgstr "Ouvrir le dossier des journaux"
+
+#: ui/app_shell.cpp
+msgid "Open the repository on GitHub"
+msgstr "Ouvrir le dépôt sur GitHub"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "About"
+msgstr "À propos"
+
+#: ui/app_shell.cpp
+msgid "Use the system theme"
+msgstr "Utiliser le thème du système"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Appearance"
+msgstr "Apparence"
+
+#: ui/app_shell.cpp
+msgid "Use the light theme"
+msgstr "Utiliser le thème clair"
+
+#: ui/app_shell.cpp
+msgid "Use the dark theme"
+msgstr "Utiliser le thème sombre"
+
+#: ui/app_shell.cpp
+msgid "Choose the language"
+msgstr "Choisir la langue"
+
+#: ui/app_shell.cpp
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Language"
+msgstr "Langue"
+
+#: ui/app_shell.cpp
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Correct a translation"
+msgstr "Corriger une traduction"
+
+#: ui/app_shell.cpp
+msgid "Type a command"
+msgstr "Saisissez une commande"
+
+#: ui/app_shell.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Steam Tracer Cleaner {version} est disponible"
+
+#: ui/app_shell.cpp
+msgid "You have {version}."
+msgstr "Vous avez {version}."
+
+#: ui/app_shell.cpp
+msgid "View update"
+msgstr "Voir la mise à jour"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "Ouvrir la page des versions"
+
+#: ui/app_shell.cpp
+msgid "Skip this version"
+msgstr "Ignorer cette version"
+
+#: ui/app_shell.cpp
+msgid "Later"
+msgstr "Plus tard"
+
+#: ui/app_shell.cpp
+msgid "Update available"
+msgstr "Mise à jour disponible"
+
+#: ui/app_shell.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Steam Tracer Cleaner {version} est disponible. Vous avez {current}."
+
+#: ui/app_shell.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "La page des versions contient les changements et le téléchargement."
+
+#: ui/app_shell.cpp
+msgid "A running job"
+msgstr "Une tâche en cours"
+
+#: ui/app_shell.cpp
+msgid "{job} must finish first. The window closes by itself afterwards."
+msgstr "Doit d'abord se terminer : {job}. La fenêtre se ferme ensuite toute seule."
+
+#: ui/app_shell.cpp
+msgid "Closing when the work is done"
+msgstr "Fermeture dès que tout est terminé"
+
+#: ui/common.cpp
+msgid "Just now"
+msgstr "À l'instant"
+
+#: ui/common.cpp
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "Il y a {n} minute"
+msgstr[1] "Il y a {n} minutes"
+
+#: ui/common.cpp
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "Il y a {n} heure"
+msgstr[1] "Il y a {n} heures"
+
+#: ui/common.cpp
+msgid "Yesterday"
+msgstr "Hier"
+
+#: ui/common.cpp
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "Il y a {n} jour"
+msgstr[1] "Il y a {n} jours"
+
+#: ui/common.cpp
+msgid "{n} week ago"
+msgid_plural "{n} weeks ago"
+msgstr[0] "Il y a {n} semaine"
+msgstr[1] "Il y a {n} semaines"
+
+#: ui/common.cpp
+msgid "{n} month ago"
+msgid_plural "{n} months ago"
+msgstr[0] "Il y a {n} mois"
+msgstr[1] "Il y a {n} mois"
+
+#: ui/common.cpp
+msgid "{n} year ago"
+msgid_plural "{n} years ago"
+msgstr[0] "Il y a {n} an"
+msgstr[1] "Il y a {n} ans"
+
+#: ui/common.cpp
+msgid "Steam Tracer Cleaner looks for Steam in the registry and in its default install folder. Install Steam or start it once, then re-detect."
+msgstr "Steam Tracer Cleaner cherche Steam dans le registre et dans son dossier d'installation par défaut. Installez Steam ou lancez-le une fois, puis relancez la détection."
+
+#: ui/common.cpp
+msgid "Steam is still not found"
+msgstr "Steam est toujours introuvable"
+
+#: ui/language.cpp
+msgid "Mixed"
+msgstr "Mixte"
+
+#: ui/language.cpp
+msgid "Loading"
+msgstr "Chargement"
+
+#: ui/language.cpp
+msgid "Nothing to show"
+msgstr "Rien à afficher"
+
+#: ui/language.cpp
+msgid "No results"
+msgstr "Aucun résultat"
+
+#: ui/language.cpp
+msgid "Could not load"
+msgstr "Échec du chargement"
+
+#: ui/language.cpp
+msgid "Select"
+msgstr "Sélectionner"
+
+#: ui/language.cpp
+msgid "OK"
+msgstr "OK"
+
+#: ui/language.cpp
+#: ui/pages/backups_page.cpp
+msgid "Cancel"
+msgstr "Annuler"
+
+#: ui/language.cpp
+msgid "Close"
+msgstr "Fermer"
+
+#: ui/language.cpp
+msgid "More"
+msgstr "Plus"
+
+#: ui/language.cpp
+msgid "Clear"
+msgstr "Effacer"
+
+#: ui/language.cpp
+msgid "Search"
+msgstr "Rechercher"
+
+#: ui/language.cpp
+msgid "Copy"
+msgstr "Copier"
+
+#: ui/language.cpp
+msgid "Copied"
+msgstr "Copié"
+
+#: ui/language.cpp
+msgid "Show"
+msgstr "Afficher"
+
+#: ui/language.cpp
+msgid "Hide"
+msgstr "Masquer"
+
+#: ui/language.cpp
+msgid "Remove"
+msgstr "Supprimer"
+
+#: ui/language.cpp
+#: ui/pages/configs_page.cpp
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+#: ui/language.cpp
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: ui/language.cpp
+msgid "Back"
+msgstr "Retour"
+
+#: ui/language.cpp
+msgid "Next"
+msgstr "Suivant"
+
+#: ui/language.cpp
+msgid "Previous"
+msgstr "Précédent"
+
+#: ui/language.cpp
+msgid "Browse"
+msgstr "Parcourir"
+
+#: ui/language.cpp
+msgid "Minimize"
+msgstr "Réduire"
+
+#: ui/language.cpp
+msgid "Maximize"
+msgstr "Agrandir"
+
+#: ui/language.cpp
+msgctxt "window"
+msgid "Restore"
+msgstr "Restaurer"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "Light"
+msgstr "Clair"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "Dark"
+msgstr "Sombre"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "System"
+msgstr "Système"
+
+#: ui/language.cpp
+msgid "Not a valid value"
+msgstr "Valeur non valide"
+
+#: ui/language.cpp
+msgid "Increase"
+msgstr "Augmenter"
+
+#: ui/language.cpp
+msgid "Decrease"
+msgstr "Diminuer"
+
+#: ui/language.cpp
+msgid "{count} selected"
+msgstr "Sélection : {count}"
+
+#: ui/language.cpp
+msgid "Collapse"
+msgstr "Réduire"
+
+#: ui/language.cpp
+msgid "Expand"
+msgstr "Développer"
+
+#: ui/language.cpp
+msgid "Recent"
+msgstr "Récents"
+
+#: ui/language.cpp
+msgid "Sort ascending"
+msgstr "Tri croissant"
+
+#: ui/language.cpp
+msgid "Sort descending"
+msgstr "Tri décroissant"
+
+#: ui/language.cpp
+msgid "Columns"
+msgstr "Colonnes"
+
+#: ui/language.cpp
+msgid "{count} results"
+msgstr "{count} résultats"
+
+#: ui/language.cpp
+msgid "{count} result"
+msgstr "{count} résultat"
+
+#: ui/language.cpp
+msgid "Locked"
+msgstr "Verrouillé"
+
+#: ui/language.cpp
+msgid "Theme default"
+msgstr "Défaut du thème"
+
+#: ui/language.cpp
+msgid "Custom color"
+msgstr "Couleur personnalisée"
+
+#: ui/language.cpp
+msgid "Original"
+msgstr "Origine"
+
+#: ui/language.cpp
+#: ui/pages/settings_page.cpp
+msgid "Red"
+msgstr "Rouge"
+
+#: ui/language.cpp
+#: ui/pages/settings_page.cpp
+msgid "Green"
+msgstr "Vert"
+
+#: ui/language.cpp
+msgid "Blue"
+msgstr "Bleu"
+
+#: ui/language.cpp
+msgid "Alpha"
+msgstr "Alpha"
+
+#: ui/language.cpp
+msgid "Hue"
+msgstr "Teinte"
+
+#: ui/language.cpp
+msgid "Saturation"
+msgstr "Saturation"
+
+#: ui/language.cpp
+msgid "Brightness"
+msgstr "Luminosité"
+
+#: ui/language_menu.cpp
+msgid "The corrections could not be saved"
+msgstr "Les corrections n'ont pas pu être enregistrées"
+
+#: ui/language_menu.cpp
+msgid "Choose a text"
+msgstr "Choisir un texte"
+
+#: ui/language_menu.cpp
+msgid "Search for the wrong text as you see it in the app, then choose it in the list."
+msgstr "Cherchez le texte erroné tel que vous le voyez dans l'application, puis choisissez-le dans la liste."
+
+#: ui/language_menu.cpp
+msgid "English"
+msgstr "Anglais"
+
+#: ui/language_menu.cpp
+msgid "Keep these parts exactly as they are: {parts}"
+msgstr "Gardez ces éléments exactement tels quels : {parts}"
+
+#: ui/language_menu.cpp
+msgid "Translation"
+msgstr "Traduction"
+
+#: ui/language_menu.cpp
+msgid "Translation for {counts}"
+msgstr "Traduction pour {counts}"
+
+#: ui/language_menu.cpp
+msgid "Use this translation"
+msgstr "Utiliser cette traduction"
+
+#: ui/language_menu.cpp
+msgid "Enter a translation."
+msgstr "Saisissez une traduction."
+
+#: ui/language_menu.cpp
+msgid "A translation cannot contain braces or two # in a row."
+msgstr "Une traduction ne peut pas contenir d'accolades ni deux # à la suite."
+
+#: ui/language_menu.cpp
+msgid "The translation needs these parts, unchanged: {parts}"
+msgstr "La traduction doit contenir ces éléments, inchangés : {parts}"
+
+#: ui/language_menu.cpp
+msgid "Undo my correction"
+msgstr "Annuler ma correction"
+
+#: ui/language_menu.cpp
+msgid "The corrections are in the clipboard. Paste them into the issue on GitHub."
+msgstr "Les corrections sont dans le presse-papiers. Collez-les dans le ticket sur GitHub."
+
+#: ui/language_menu.cpp
+msgid "Your corrections show at once on this PC. Send them to the project so that everyone gets them."
+msgstr "Vos corrections s'affichent tout de suite sur ce PC. Envoyez-les au projet pour que tout le monde en profite."
+
+#: ui/language_menu.cpp
+msgid "Search for a text"
+msgstr "Rechercher un texte"
+
+#: ui/language_menu.cpp
+msgid "All"
+msgstr "Tout"
+
+#: ui/language_menu.cpp
+msgid "Corrected"
+msgstr "Corrigé"
+
+#: ui/language_menu.cpp
+msgid "Not translated"
+msgstr "Non traduit"
+
+#: ui/language_menu.cpp
+msgid "No text matches"
+msgstr "Aucun texte trouvé"
+
+#: ui/language_menu.cpp
+msgid "Edit the whole file on GitHub"
+msgstr "Modifier tout le fichier sur GitHub"
+
+#: ui/language_menu.cpp
+msgid "Send to GitHub"
+msgstr "Envoyer sur GitHub"
+
+#: ui/language_menu.cpp
+msgid "Send {n} correction to GitHub"
+msgid_plural "Send {n} corrections to GitHub"
+msgstr[0] "Envoyer {n} correction sur GitHub"
+msgstr[1] "Envoyer {n} corrections sur GitHub"
+
+#: ui/language_menu.cpp
+msgid "Choose your language"
+msgstr "Choisissez votre langue"
+
+#: ui/language_menu.cpp
+msgid "Steam Tracer Cleaner is now translated. You can change the language and the theme at any time with the flag button at the top right."
+msgstr "Steam Tracer Cleaner est maintenant traduit. Vous pouvez changer la langue et le thème à tout moment avec le bouton drapeau en haut à droite."
+
+#: ui/language_menu.cpp
+msgid "The translations are AI generated"
+msgstr "Les traductions sont générées par IA"
+
+#: ui/language_menu.cpp
+msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" under the flag button. The corrected text shows at once, and you can send it to the project on GitHub for everyone."
+msgstr "Elles peuvent contenir des erreurs. Pour en corriger une, choisissez « Corriger une traduction » sous le bouton drapeau. Le texte corrigé s'affiche tout de suite, et vous pouvez l'envoyer au projet sur GitHub pour tout le monde."
+
+#: ui/language_menu.cpp
+#: ui/pages/cleanup_summary.cpp
+msgid "Done"
+msgstr "Terminé"
+
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Same as Windows"
+msgstr "Comme Windows"
+
+#: ui/language_menu.cpp
+msgid "Language and theme"
+msgstr "Langue et thème"
+
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Theme"
+msgstr "Thème"
+
+#: ui/language_menu.cpp
+msgid "The translations are AI generated and can contain mistakes."
+msgstr "Les traductions sont générées par IA et peuvent contenir des erreurs."
+
+#: ui/pages/audit_page.cpp
+msgid "Building the audit report"
+msgstr "Création du rapport d'analyse"
+
+#: ui/pages/audit_page.cpp
+msgid "Audit report saved"
+msgstr "Rapport d'analyse enregistré"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/backups_page.cpp
+#: ui/pages/cleanup_details.cpp
+msgid "Show in Explorer"
+msgstr "Afficher dans l'Explorateur"
+
+#: ui/pages/audit_page.cpp
+msgid "The report could not be saved"
+msgstr "Le rapport n'a pas pu être enregistré"
+
+#: ui/pages/audit_page.cpp
+msgid "Text files"
+msgstr "Fichiers texte"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/configs_page.cpp
+msgid "All files"
+msgstr "Tous les fichiers"
+
+#: ui/pages/audit_page.cpp
+msgid "Export audit report"
+msgstr "Exporter le rapport d'analyse"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/configs_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Accounts"
+msgstr "Comptes"
+
+#: ui/pages/audit_page.cpp
+msgid "Account data on disk"
+msgstr "Données de compte sur le disque"
+
+#: ui/pages/audit_page.cpp
+msgid "Crash dumps on disk"
+msgstr "Fichiers de plantage sur le disque"
+
+#: ui/pages/audit_page.cpp
+msgid "Unnamed account"
+msgstr "Compte sans nom"
+
+#: ui/pages/audit_page.cpp
+msgid "Stop excluding"
+msgstr "Ne plus exclure"
+
+#: ui/pages/audit_page.cpp
+msgid "Exclude from cleanups"
+msgstr "Exclure des nettoyages"
+
+#: ui/pages/audit_page.cpp
+msgid "No sign-in name, {size} of account data"
+msgstr "Pas d'identifiant, {size} de données de compte"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in name {name}, {size} of account data"
+msgstr "Identifiant {name}, {size} de données de compte"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam ID {id}"
+msgstr "Steam ID {id}"
+
+#: ui/pages/audit_page.cpp
+msgid "Copy Steam ID"
+msgstr "Copier le Steam ID"
+
+#: ui/pages/audit_page.cpp
+msgid "Settings file present"
+msgstr "Fichier de paramètres présent"
+
+#: ui/pages/audit_page.cpp
+msgid "Settings file missing"
+msgstr "Fichier de paramètres absent"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in entry present"
+msgstr "Entrée de connexion présente"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in entry missing"
+msgstr "Entrée de connexion absente"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_details.cpp
+msgid "Excluded from cleanups"
+msgstr "Exclu des nettoyages"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam accounts found on this PC, and what Steam keeps for each."
+msgstr "Comptes Steam trouvés sur ce PC, et ce que Steam garde pour chacun."
+
+#: ui/pages/audit_page.cpp
+msgid "No Steam accounts were found on this PC."
+msgstr "Aucun compte Steam n'a été trouvé sur ce PC."
+
+#: ui/pages/audit_page.cpp
+msgid "Hardware identifiers"
+msgstr "Identifiants matériels"
+
+#: ui/pages/audit_page.cpp
+msgid "Values Windows uses to identify this PC. Select a value to copy it."
+msgstr "Valeurs que Windows utilise pour identifier ce PC. Sélectionnez une valeur pour la copier."
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Not found"
+msgstr "Introuvable"
+
+#: ui/pages/audit_page.cpp
+msgid "Computer name"
+msgstr "Nom de l'ordinateur"
+
+#: ui/pages/audit_page.cpp
+msgid "Machine GUID"
+msgstr "GUID de la machine"
+
+#: ui/pages/audit_page.cpp
+msgid "Machine ID"
+msgstr "ID de la machine"
+
+#: ui/pages/audit_page.cpp
+msgid "Read-only. A cleanup does not change these."
+msgstr "Lecture seule. Un nettoyage ne change pas ces valeurs."
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Browser cookies"
+msgstr "Cookies des navigateurs"
+
+#: ui/pages/audit_page.cpp
+msgid "Browser profiles on this PC. Their cookies can keep you signed in to the Steam website."
+msgstr "Profils de navigateur sur ce PC. Leurs cookies peuvent vous garder connecté au site de Steam."
+
+#: ui/pages/audit_page.cpp
+msgid "No supported browser profiles found."
+msgstr "Aucun profil de navigateur pris en charge n'a été trouvé."
+
+#: ui/pages/audit_page.cpp
+msgid "Browser"
+msgstr "Navigateur"
+
+#: ui/pages/audit_page.cpp
+msgctxt "browser"
+msgid "Profile"
+msgstr "Profil"
+
+#: ui/pages/audit_page.cpp
+msgid "Cookie file"
+msgstr "Fichier de cookies"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam cookies"
+msgstr "Cookies Steam"
+
+#: ui/pages/audit_page.cpp
+msgid "Not counted"
+msgstr "Non comptés"
+
+#: ui/pages/audit_page.cpp
+msgid "Crash dumps"
+msgstr "Fichiers de plantage"
+
+#: ui/pages/audit_page.cpp
+msgid "Files Windows and Steam write when a program crashes. They can hold account and system details."
+msgstr "Fichiers que Windows et Steam écrivent quand un programme plante. Ils peuvent contenir des informations sur le compte et le système."
+
+#: ui/pages/audit_page.cpp
+msgid "No crash dump folders found."
+msgstr "Aucun dossier de fichiers de plantage n'a été trouvé."
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Folder"
+msgstr "Dossier"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Files"
+msgstr "Fichiers"
+
+#: ui/pages/audit_page.cpp
+msgid "Size"
+msgstr "Taille"
+
+#: ui/pages/audit_page.cpp
+msgid "A read-only look at what Steam and your browsers keep about your accounts on this PC."
+msgstr "Montre ce que Steam et vos navigateurs gardent sur vos comptes sur ce PC, sans rien changer."
+
+#: ui/pages/audit_page.cpp
+msgid "Refresh"
+msgstr "Actualiser"
+
+#: ui/pages/audit_page.cpp
+msgid "Export report"
+msgstr "Exporter le rapport"
+
+#: ui/pages/audit_page.cpp
+msgid "Nothing was changed."
+msgstr "Rien n'a été changé."
+
+#: ui/pages/audit_page.cpp
+msgid "The audit report could not be built"
+msgstr "Le rapport d'analyse n'a pas pu être créé"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/backups_page.cpp
+#: ui/pages/cleanup_summary.cpp
+msgid "Try again"
+msgstr "Réessayer"
+
+#: ui/pages/backups_page.cpp
+msgid "{n} item, {size}"
+msgid_plural "{n} items, {size}"
+msgstr[0] "{n} élément, {size}"
+msgstr[1] "{n} éléments, {size}"
+
+#: ui/pages/backups_page.cpp
+msgid "Date unknown"
+msgstr "Date inconnue"
+
+#: ui/pages/backups_page.cpp
+msgid "Listing backups"
+msgstr "Recherche des sauvegardes"
+
+#: ui/pages/backups_page.cpp
+msgid "Files and registry values from {time} are back in place."
+msgstr "Les fichiers et valeurs de registre du {time} sont de nouveau en place."
+
+#: ui/pages/backups_page.cpp
+msgid "Backup restored"
+msgstr "Sauvegarde restaurée"
+
+#: ui/pages/backups_page.cpp
+msgid "Some files could not be restored. See the log."
+msgstr "Certains fichiers n'ont pas pu être restaurés. Consultez le journal."
+
+#: ui/pages/backups_page.cpp
+msgid "Restoring a backup"
+msgstr "Restauration d'une sauvegarde"
+
+#: ui/pages/backups_page.cpp
+msgid "Deleted the backup from {time}"
+msgstr "Sauvegarde du {time} supprimée"
+
+#: ui/pages/backups_page.cpp
+msgid "The backup could not be deleted"
+msgstr "La sauvegarde n'a pas pu être supprimée"
+
+#: ui/pages/backups_page.cpp
+msgid "Some of its files are in use or protected. Nothing else changed."
+msgstr "Certains de ses fichiers sont utilisés ou protégés. Rien d'autre n'a changé."
+
+#: ui/pages/backups_page.cpp
+msgid "Deleting a backup"
+msgstr "Suppression d'une sauvegarde"
+
+#: ui/pages/backups_page.cpp
+msgid "{n} backup, {size} in total."
+msgid_plural "{n} backups, {size} in total."
+msgstr[0] "{n} sauvegarde, {size} au total."
+msgstr[1] "{n} sauvegardes, {size} au total."
+
+#: ui/pages/backups_page.cpp
+msgid "Keeping the newest {n}."
+msgid_plural "Keeping the newest {n}."
+msgstr[0] "La plus récente est conservée."
+msgstr[1] "Les {n} plus récentes sont conservées."
+
+#: ui/pages/backups_page.cpp
+msgid "Keeping all backups."
+msgstr "Toutes les sauvegardes sont conservées."
+
+#: ui/pages/backups_page.cpp
+msgid "Change in Settings"
+msgstr "Modifier dans Paramètres"
+
+#: ui/pages/backups_page.cpp
+msgid "Restoring"
+msgstr "Restauration"
+
+#: ui/pages/backups_page.cpp
+msgid "Deleting"
+msgstr "Suppression"
+
+#: ui/pages/backups_page.cpp
+msgid "Restore"
+msgstr "Restaurer"
+
+#: ui/pages/backups_page.cpp
+msgid "Latest"
+msgstr "Dernière"
+
+#: ui/pages/backups_page.cpp
+msgid "Delete backup"
+msgstr "Supprimer la sauvegarde"
+
+#: ui/pages/backups_page.cpp
+msgid "More actions"
+msgstr "Plus d'actions"
+
+#: ui/pages/backups_page.cpp
+msgid "Restore this backup?"
+msgstr "Restaurer cette sauvegarde ?"
+
+#: ui/pages/backups_page.cpp
+msgid "Created"
+msgstr "Créée le"
+
+#: ui/pages/backups_page.cpp
+msgid "Contents"
+msgstr "Contenu"
+
+#: ui/pages/backups_page.cpp
+msgid "The files and settings saved in this backup are put back where they were. Files that are there now with the same names are replaced."
+msgstr "Les fichiers et paramètres enregistrés dans cette sauvegarde sont remis à leur place. Les fichiers actuels qui portent les mêmes noms sont remplacés."
+
+#: ui/pages/backups_page.cpp
+msgid "Steam is running"
+msgstr "Steam est en cours d'exécution"
+
+#: ui/pages/backups_page.cpp
+msgid "Close Steam before you restore. A running Steam can write over the restored files."
+msgstr "Fermez Steam avant de restaurer. S'il est ouvert, il peut écraser les fichiers restaurés."
+
+#: ui/pages/backups_page.cpp
+msgid "Keep Steam closed until the restore has finished."
+msgstr "Laissez Steam fermé jusqu'à la fin de la restauration."
+
+#: ui/pages/backups_page.cpp
+msgid "The backup from {time} ({contents}) is deleted from disk. You cannot restore it afterwards."
+msgstr "La sauvegarde du {time} ({contents}) sera supprimée du disque. Vous ne pourrez plus la restaurer ensuite."
+
+#: ui/pages/backups_page.cpp
+msgid "Delete this backup?"
+msgstr "Supprimer cette sauvegarde ?"
+
+#: ui/pages/backups_page.cpp
+msgid "Every cleanup with \"Back up first\" on saves what it removes. Restore a backup to put those files and settings back."
+msgstr "Chaque nettoyage avec « Sauvegarder d'abord » activé enregistre ce qu'il supprime. Restaurez une sauvegarde pour remettre ces fichiers et paramètres en place."
+
+#: ui/pages/backups_page.cpp
+msgid "Open folder"
+msgstr "Ouvrir le dossier"
+
+#: ui/pages/backups_page.cpp
+msgid "No backups folder yet"
+msgstr "Pas encore de dossier des sauvegardes"
+
+#: ui/pages/backups_page.cpp
+msgid "Refresh the list"
+msgstr "Actualiser la liste"
+
+#: ui/pages/backups_page.cpp
+msgid "Check that the folder can be read, then try again."
+msgstr "Vérifiez que le dossier est lisible, puis réessayez."
+
+#: ui/pages/backups_page.cpp
+msgid "The backups could not be listed"
+msgstr "Les sauvegardes n'ont pas pu être listées"
+
+#: ui/pages/backups_page.cpp
+msgid "No backups yet"
+msgstr "Pas encore de sauvegardes"
+
+#: ui/pages/backups_page.cpp
+msgid "A backup is made each time a cleanup runs with \"Back up first\" on. Restore points then show up here."
+msgstr "Une sauvegarde est créée à chaque nettoyage lancé avec « Sauvegarder d'abord » activé. Les points de restauration apparaissent alors ici."
+
+#: ui/pages/cleanup_details.cpp
+#: ui/pages/settings_widgets.cpp
+msgid "Copy path"
+msgstr "Copier le chemin"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Path copied"
+msgstr "Chemin copié"
+
+#: ui/pages/cleanup_details.cpp
+msgid "The path no longer exists"
+msgstr "Le chemin n'existe plus"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Exclude this path from cleanups"
+msgstr "Exclure ce chemin des nettoyages"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Exclude this registry value from cleanups"
+msgstr "Exclure cette valeur de registre des nettoyages"
+
+#: ui/pages/cleanup_details.cpp
+msgid "{size} in {n} file."
+msgid_plural "{size} in {n} files."
+msgstr[0] "{size} dans {n} fichier."
+msgstr[1] "{size} dans {n} fichiers."
+
+#: ui/pages/cleanup_details.cpp
+msgid "Right-click an item to copy its path, show it in Explorer or exclude it from cleanups."
+msgstr "Faites un clic droit sur un élément pour copier son chemin, l'afficher dans l'Explorateur ou l'exclure des nettoyages."
+
+#: ui/pages/cleanup_details.cpp
+msgid "No items of the chosen kinds. Turn a filter chip back on."
+msgstr "Aucun élément des types choisis. Réactivez un filtre."
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Measuring the cleanup plan"
+msgstr "Calcul de la taille du nettoyage"
+
+#: ui/pages/cleanup_jobs.cpp
+#: ui/pages/exclusions_page.cpp
+msgid "Registry"
+msgstr "Registre"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Settings file edits"
+msgstr "Fichiers de paramètres"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "File"
+msgstr "Fichier"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Registry value"
+msgstr "Valeur de registre"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Registry key"
+msgstr "Clé de registre"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Clear registry value"
+msgstr "Vider la valeur de registre"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Set registry value"
+msgstr "Définir la valeur de registre"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Remove entry"
+msgstr "Supprimer l'entrée"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Set entry"
+msgstr "Définir l'entrée"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cookies"
+msgstr "Cookies"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleaning"
+msgstr "Nettoyage en cours"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "The backup folder could not be created, so nothing was removed."
+msgstr "Le dossier de sauvegarde n'a pas pu être créé, donc rien n'a été supprimé."
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleanup finished"
+msgstr "Nettoyage terminé"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleanup finished with errors"
+msgstr "Nettoyage terminé avec des erreurs"
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} élément"
+msgstr[1] "{n} éléments"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Clean {n} item"
+msgid_plural "Clean {n} items"
+msgstr[0] "Nettoyer {n} élément"
+msgstr[1] "Nettoyer {n} éléments"
+
+#: ui/pages/cleanup_page.cpp
+msgid "The game saves of {n} account are included."
+msgid_plural "The game saves of {n} accounts are included."
+msgstr[0] "Les parties enregistrées de {n} compte seront aussi supprimées."
+msgstr[1] "Les parties enregistrées de {n} comptes seront aussi supprimées."
+
+#: ui/pages/cleanup_page.cpp
+msgid "A backup is saved in Backups, so you can restore everything."
+msgstr "Une sauvegarde est enregistrée dans « Sauvegardes » pour que vous puissiez tout restaurer."
+
+#: ui/pages/cleanup_page.cpp
+msgid "No backup is made, so this cannot be undone."
+msgstr "Aucune sauvegarde n'est créée, donc cette action est irréversible."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Removes saves of the games you pick. You stay signed in."
+msgstr "Supprime les parties enregistrées des jeux que vous choisissez. Vous restez connecté."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Signs accounts out and removes their saves."
+msgstr "Déconnecte des comptes et supprime leurs parties enregistrées."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Signs accounts out. Game saves stay."
+msgstr "Déconnecte des comptes. Les parties enregistrées restent."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Removes local game saves. You stay signed in."
+msgstr "Supprime les parties enregistrées sur ce PC. Vous restez connecté."
+
+#: ui/pages/cleanup_page.cpp
+msgid "You stay signed in. Game saves stay."
+msgstr "Vous restez connecté. Les parties enregistrées restent."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Profile"
+msgstr "Profil"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Modified"
+msgstr "Modifié"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Reset to profile"
+msgstr "Revenir au profil"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for {affected} of {n} account."
+msgid_plural "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for {affected} of {n} accounts."
+msgstr[0] "Les parties enregistrées et paramètres de jeu, les dispositions de manette, les captures d'écran et les jeux non-Steam de la bibliothèque sont supprimés pour {affected} compte sur {n}."
+msgstr[1] "Les parties enregistrées et paramètres de jeu, les dispositions de manette, les captures d'écran et les jeux non-Steam de la bibliothèque sont supprimés pour {affected} des {n} comptes."
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} excluded account is kept."
+msgid_plural "{n} excluded accounts are kept."
+msgstr[0] "{n} compte exclu est conservé."
+msgstr[1] "{n} comptes exclus sont conservés."
+
+#: ui/pages/cleanup_page.cpp
+msgid "No account is excluded yet."
+msgstr "Aucun compte n'est encore exclu."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for every account that is not excluded."
+msgstr "Les parties enregistrées et paramètres de jeu, les dispositions de manette, les captures d'écran et les jeux non-Steam de la bibliothèque sont supprimés pour chaque compte qui n'est pas exclu."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Full Wipe removes personal data"
+msgstr "L'effacement complet supprime des données personnelles"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Edit exclusions"
+msgstr "Modifier les exclusions"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Games to reset"
+msgstr "Jeux à réinitialiser"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Only the saves and settings of these games are removed, for every account that is not excluded."
+msgstr "Supprime uniquement les parties enregistrées et les paramètres de ces jeux, pour chaque compte qui n'est pas exclu."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Known games"
+msgstr "Jeux connus"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Other AppIDs"
+msgstr "Autres AppID"
+
+#: ui/pages/cleanup_page.cpp
+msgid "None chosen"
+msgstr "Aucun choisi"
+
+#: ui/pages/cleanup_page.cpp
+msgid "\"{entry}\" is not an AppID. Use digits only."
+msgstr "« {entry} » n'est pas un AppID. Utilisez uniquement des chiffres."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Type an AppID, then Enter"
+msgstr "Saisissez un AppID, puis Entrée"
+
+#: ui/pages/cleanup_page.cpp
+msgid "The number in the game's store address, for example 730."
+msgstr "Le nombre dans l'adresse du jeu sur le magasin, par exemple 730."
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} item ({size}) will be removed."
+msgid_plural "{n} items ({size}) will be removed."
+msgstr[0] "{n} élément ({size}) sera supprimé."
+msgstr[1] "{n} éléments ({size}) seront supprimés."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Steam and any running games are closed first."
+msgstr "Steam et les jeux ouverts sont d'abord fermés."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Run Full Wipe?"
+msgstr "Lancer l'effacement complet ?"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Clean without a backup?"
+msgstr "Nettoyer sans sauvegarde ?"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Keep everything"
+msgstr "Tout conserver"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Pick how much to remove, see what it frees, then clean."
+msgstr "Choisissez ce qu'il faut supprimer, voyez l'espace libéré, puis nettoyez."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the restore to finish first."
+msgstr "Attendez d'abord la fin de la restauration."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the backup to be deleted first."
+msgstr "Attendez d'abord que la sauvegarde soit supprimée."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the config install to finish first."
+msgstr "Attendez d'abord la fin de l'installation de la config."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Back up first"
+msgstr "Sauvegarder d'abord"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The newest {n} backup is kept."
+msgid_plural "The newest {n} backups are kept."
+msgstr[0] "La sauvegarde la plus récente est conservée."
+msgstr[1] "Les {n} sauvegardes les plus récentes sont conservées."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "{n} item will be removed."
+msgid_plural "{n} items will be removed."
+msgstr[0] "{n} élément sera supprimé."
+msgstr[1] "{n} éléments seront supprimés."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "This deletes {n} file."
+msgid_plural "This deletes {n} files."
+msgstr[0] "Cela effacera {n} fichier."
+msgstr[1] "Cela effacera {n} fichiers."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Cleaning {done} of {total}"
+msgstr "Nettoyage : {done} sur {total}"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Making the backup"
+msgstr "Création de la sauvegarde"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Closing Steam"
+msgstr "Fermeture de Steam"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Keep the app open until the cleanup finishes. Steam stays closed until you start it."
+msgstr "Laissez l'application ouverte jusqu'à la fin du nettoyage. Steam reste fermé jusqu'à ce que vous le lanciez."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The cleanup did not finish"
+msgstr "Le nettoyage n'a pas abouti"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Open Backups"
+msgstr "Ouvrir Sauvegardes"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Freed {size}"
+msgstr "{size} libérés"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Removed {n} item."
+msgid_plural "Removed {n} items."
+msgstr[0] "{n} élément supprimé."
+msgstr[1] "{n} éléments supprimés."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "A backup of everything removed is in Backups."
+msgstr "Une sauvegarde de tout ce qui a été supprimé se trouve dans « Sauvegardes »."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "No backup was made for this cleanup."
+msgstr "Aucune sauvegarde n'a été créée pour ce nettoyage."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "{failed} of {n} item could not be removed"
+msgid_plural "{failed} of {n} items could not be removed"
+msgstr[0] "Suppression impossible pour {failed} élément sur {n}"
+msgstr[1] "Suppression impossible pour {failed} des {n} éléments"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Removed {n} item and freed {size}."
+msgid_plural "Removed {n} items and freed {size}."
+msgstr[0] "{n} élément supprimé et {size} libérés."
+msgstr[1] "{n} éléments supprimés et {size} libérés."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Close any program that uses the remaining items and clean again."
+msgstr "Fermez les programmes qui utilisent les éléments restants, puis relancez le nettoyage."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Failure messages"
+msgstr "Messages d'erreur"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Copy messages"
+msgstr "Copier les messages"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Clean"
+msgstr "Nettoyer"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Review items"
+msgstr "Voir les éléments"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Nothing is selected"
+msgstr "Rien n'est sélectionné"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Pick a profile above, or tick items under What gets removed."
+msgstr "Choisissez un profil ci-dessus ou cochez des éléments sous « Ce qui est supprimé »."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Choose games to reset"
+msgstr "Choisissez des jeux à réinitialiser"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Game Reset only removes the saves of the games you pick under Games to reset."
+msgstr "Le reset des jeux supprime uniquement les parties enregistrées des jeux que vous choisissez sous « Jeux à réinitialiser »."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Could not measure the cleanup"
+msgstr "Impossible de calculer le nettoyage"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Measuring the ticked items"
+msgstr "Calcul des éléments cochés"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Already clean"
+msgstr "Déjà propre"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The ticked items are already gone, or everything they cover is excluded."
+msgstr "Les éléments cochés ont déjà disparu, ou tout ce qu'ils couvrent est exclu."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Updating for the new selection"
+msgstr "Mise à jour pour la nouvelle sélection"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Caches"
+msgstr "Caches"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Logs"
+msgstr "Journaux"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Crash reports"
+msgstr "Rapports de plantage"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Web data and cookies"
+msgstr "Données web et cookies"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Sign-in and account data"
+msgstr "Données de connexion et de compte"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Controller layouts"
+msgstr "Dispositions de manette"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Saves and personal files"
+msgstr "Parties enregistrées et fichiers personnels"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Temporary files Steam downloads or rebuilds when it needs them."
+msgstr "Fichiers temporaires que Steam retélécharge ou recrée quand il en a besoin."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Records of what Steam did. Steam writes new ones."
+msgstr "Traces de ce que Steam a fait. Steam en écrit de nouvelles."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Files left behind when Steam or a game crashed. Nothing you use is lost."
+msgstr "Fichiers laissés après un plantage de Steam ou d'un jeu. Vous ne perdez rien d'utile."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Caches of Steam's built-in browser, which Steam rebuilds, and Steam cookies in your browsers."
+msgstr "Caches du navigateur intégré à Steam, que Steam recrée, et cookies Steam dans vos navigateurs."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Remembered accounts, sign-in tokens and account settings. Removing them signs accounts out."
+msgstr "Comptes mémorisés, jetons de connexion et paramètres de compte. Les supprimer déconnecte des comptes."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Your Steam Input layouts. Steam does not rebuild them; only Steam Cloud copies come back."
+msgstr "Vos dispositions Steam Input. Steam ne les recrée pas ; seules les copies Steam Cloud reviennent."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Local saves, screenshots and install records. Steam does not rebuild them."
+msgstr "Parties enregistrées sur ce PC, captures d'écran et fiches d'installation. Steam ne les recrée pas."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Nothing found"
+msgstr "Rien trouvé"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "{ticked} of {total}"
+msgstr "{ticked} sur {total}"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "{ticked} of {n} item ticked."
+msgid_plural "{ticked} of {n} items ticked."
+msgstr[0] "Éléments cochés : {ticked} sur {n}."
+msgstr[1] "Éléments cochés : {ticked} sur {n}."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Open a group to change single items."
+msgstr "Ouvrez un groupe pour modifier des éléments un par un."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "What gets removed"
+msgstr "Ce qui est supprimé"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Search items by name or description"
+msgstr "Rechercher des éléments par nom ou description"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "No item matches the search"
+msgstr "Aucun élément ne correspond"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Items are matched by name and description."
+msgstr "La recherche porte sur le nom et la description des éléments."
+
+#: ui/pages/cleanup_targets.cpp
+#: ui/pages/settings_page.cpp
+msgid "Clear search"
+msgstr "Effacer la recherche"
+
+#: ui/pages/configs_page.cpp
+msgid "Config files (*.cfg)"
+msgstr "Fichiers de config (*.cfg)"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a config file"
+msgstr "Importer un fichier de config"
+
+#: ui/pages/configs_page.cpp
+msgid "No autoexec configs yet"
+msgstr "Pas encore de configs autoexec"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a .cfg file to keep it here. You can then install it into any supported Source game, for example as the autoexec.cfg that runs at every launch."
+msgstr "Importez un fichier .cfg pour le garder ici. Vous pouvez ensuite l'installer dans n'importe quel jeu Source pris en charge, par exemple comme autoexec.cfg exécuté à chaque lancement."
+
+#: ui/pages/configs_page.cpp
+msgid "Video settings (*.txt)"
+msgstr "Paramètres vidéo (*.txt)"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a CS2 video settings file"
+msgstr "Importer un fichier de paramètres vidéo CS2"
+
+#: ui/pages/configs_page.cpp
+msgid "No video settings files yet"
+msgstr "Pas encore de fichiers de paramètres vidéo"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a cs2_video.txt to keep it here. You can then install it into the CS2 settings of one or more Steam accounts on this PC."
+msgstr "Importez un cs2_video.txt pour le garder ici. Vous pouvez ensuite l'installer dans les paramètres CS2 d'un ou de plusieurs comptes Steam de ce PC."
+
+#: ui/pages/configs_page.cpp
+msgid "The file could not be opened."
+msgstr "Le fichier n'a pas pu être ouvert."
+
+#: ui/pages/configs_page.cpp
+msgid "{game} was closed first."
+msgstr "{game} a d'abord été fermé."
+
+#: ui/pages/configs_page.cpp
+msgid "The previous file was kept as {file}."
+msgstr "L'ancien fichier a été conservé sous le nom {file}."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed {file} to {game}"
+msgstr "{file} installé dans {game}"
+
+#: ui/pages/configs_page.cpp
+msgid "The installed file is gone"
+msgstr "Le fichier installé a disparu"
+
+#: ui/pages/configs_page.cpp
+msgid "It was moved or deleted after the install."
+msgstr "Il a été déplacé ou supprimé après l'installation."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed cs2_video.txt to {n} account"
+msgid_plural "Installed cs2_video.txt to {n} accounts"
+msgstr[0] "cs2_video.txt installé pour {n} compte"
+msgstr[1] "cs2_video.txt installé pour {n} comptes"
+
+#: ui/pages/configs_page.cpp
+msgid "Enter a file name."
+msgstr "Saisissez un nom de fichier."
+
+#: ui/pages/configs_page.cpp
+msgid "A file name cannot contain / \\ < > : \" | ? *"
+msgstr "Un nom de fichier ne peut pas contenir / \\ < > : \" | ? *"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was imported"
+msgstr "Rien n'a été importé"
+
+#: ui/pages/configs_page.cpp
+msgid "The app runs in read-only mode."
+msgstr "L'application fonctionne en lecture seule."
+
+#: ui/pages/configs_page.cpp
+msgid "Could not import {file}"
+msgstr "Impossible d'importer {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The file could not be copied into the library. The log has the reason."
+msgstr "Le fichier n'a pas pu être copié dans la bibliothèque. La raison est dans le journal."
+
+#: ui/pages/configs_page.cpp
+msgid "Imported {file}"
+msgstr "{file} importé"
+
+#: ui/pages/configs_page.cpp
+msgid "The library already had a file named {file}."
+msgstr "La bibliothèque contenait déjà un fichier nommé {file}."
+
+#: ui/pages/configs_page.cpp
+msgid "Imported as {file}"
+msgstr "Importé sous le nom {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was deleted"
+msgstr "Rien n'a été supprimé"
+
+#: ui/pages/configs_page.cpp
+msgid "Could not delete {file}"
+msgstr "Impossible de supprimer {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The file is in use or already gone."
+msgstr "Le fichier est utilisé ou a déjà disparu."
+
+#: ui/pages/configs_page.cpp
+msgid "Deleted {file}"
+msgstr "{file} supprimé"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was installed"
+msgstr "Rien n'a été installé"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "Installing {file} to {game}"
+msgstr "Installation de {file} dans {game}"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "The install stopped: {error}"
+msgstr "L'installation s'est arrêtée : {error}"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "Installing video settings to {n} account"
+msgid_plural "Installing video settings to {n} accounts"
+msgstr[0] "Installation des paramètres vidéo pour {n} compte"
+msgstr[1] "Installation des paramètres vidéo pour {n} comptes"
+
+#: ui/pages/configs_page.cpp
+msgid "The account is no longer in Steam's userdata."
+msgstr "Le compte n'est plus dans le dossier userdata de Steam."
+
+#: ui/pages/configs_page.cpp
+#: core/autoexec.cpp
+msgid "The library file is missing."
+msgstr "Le fichier manque dans la bibliothèque."
+
+#: ui/pages/configs_page.cpp
+msgid "Saved configs"
+msgstr "Configs enregistrées"
+
+#: ui/pages/configs_page.cpp
+msgid "Import file"
+msgstr "Importer un fichier"
+
+#: ui/pages/configs_page.cpp
+msgid "Cannot read this file"
+msgstr "Impossible de lire ce fichier"
+
+#: ui/pages/configs_page.cpp
+msgid "Delete {file}"
+msgstr "Supprimer {file}"
+
+#: ui/pages/configs_page.cpp
+msgid "The library file is gone"
+msgstr "Le fichier n'est plus dans la bibliothèque"
+
+#: ui/pages/configs_page.cpp
+msgid "The preview needs the file's text."
+msgstr "L'aperçu a besoin du texte du fichier."
+
+#: ui/pages/configs_page.cpp
+msgid "This file is empty"
+msgstr "Ce fichier est vide"
+
+#: ui/pages/configs_page.cpp
+msgid "{n} line, {size}"
+msgid_plural "{n} lines, {size}"
+msgstr[0] "{n} ligne, {size}"
+msgstr[1] "{n} lignes, {size}"
+
+#: ui/pages/configs_page.cpp
+msgid "Preview"
+msgstr "Aperçu"
+
+#: ui/pages/configs_page.cpp
+msgid "Showing the first {shown} of {total}. Install copies the whole file."
+msgstr "Affichage des premiers {shown} sur {total}. L'installation copie le fichier entier."
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed"
+msgstr "Échec de l'installation"
+
+#: ui/pages/configs_page.cpp
+msgid "Game"
+msgstr "Jeu"
+
+#: ui/pages/configs_page.cpp
+msgid "File name"
+msgstr "Nom du fichier"
+
+#: ui/pages/configs_page.cpp
+msgid "Not installed"
+msgstr "Non installé"
+
+#: ui/pages/configs_page.cpp
+msgid "Not found in any Steam library."
+msgstr "Introuvable dans les bibliothèques Steam."
+
+#: ui/pages/configs_page.cpp
+msgid "In the game's cfg folder"
+msgstr "Dans le dossier cfg du jeu"
+
+#: ui/pages/configs_page.cpp
+msgid "Use autoexec.cfg to run it at every launch, or another name and exec it from the console."
+msgstr "Utilisez autoexec.cfg pour l'exécuter à chaque lancement, ou un autre nom à lancer avec exec dans la console."
+
+#: ui/pages/configs_page.cpp
+msgid "Install to {game}"
+msgstr "Installer dans {game}"
+
+#: ui/pages/configs_page.cpp
+msgid "Installing. {game} is closed first if it is running, which can take a few seconds."
+msgstr "Installation en cours. Si {game} est ouvert, il est d'abord fermé, ce qui peut prendre quelques secondes."
+
+#: ui/pages/configs_page.cpp
+msgid "The file cannot be read, so it cannot be installed."
+msgstr "Le fichier est illisible et ne peut donc pas être installé."
+
+#: ui/pages/configs_page.cpp
+msgid "Install {game} with Steam first, or pick another game."
+msgstr "Installez d'abord {game} avec Steam, ou choisissez un autre jeu."
+
+#: ui/pages/configs_page.cpp
+msgid "Fix the file name to install."
+msgstr "Corrigez le nom du fichier pour installer."
+
+#: ui/pages/configs_page.cpp
+msgid "{game} is closed first if it is running."
+msgstr "Si {game} est ouvert, il est d'abord fermé."
+
+#: ui/pages/configs_page.cpp
+msgid "An existing {file} is kept as a backup copy next to it."
+msgstr "Si un {file} existe déjà, une copie de sauvegarde est gardée à côté."
+
+#: ui/pages/configs_page.cpp
+msgid "No accounts found in Steam's userdata"
+msgstr "Aucun compte trouvé dans le dossier userdata de Steam"
+
+#: ui/pages/configs_page.cpp
+msgid "Sign in to Steam once with the account, then re-detect Steam in Settings."
+msgstr "Connectez-vous une fois à Steam avec le compte, puis redétectez Steam dans Paramètres."
+
+#: ui/pages/configs_page.cpp
+msgid "Filter accounts"
+msgstr "Filtrer les comptes"
+
+#: ui/pages/configs_page.cpp
+msgid "Each account starts CS2 with these video settings."
+msgstr "Chaque compte lance CS2 avec ces paramètres vidéo."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed to {n} account"
+msgid_plural "Installed to {n} accounts"
+msgstr[0] "Installé pour {n} compte"
+msgstr[1] "Installé pour {n} comptes"
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed for the account"
+msgstr "Échec de l'installation pour le compte"
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed for every account"
+msgstr "Échec de l'installation pour tous les comptes"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was changed. The reason is listed per account below."
+msgstr "Rien n'a été changé. La raison est indiquée pour chaque compte ci-dessous."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed to {done} of {n} account"
+msgid_plural "Installed to {done} of {n} accounts"
+msgstr[0] "Installé pour {done} compte sur {n}"
+msgstr[1] "Installé pour {done} des {n} comptes"
+
+#: ui/pages/configs_page.cpp
+msgid "The failed accounts keep their old settings. The reason is listed below."
+msgstr "Les comptes en échec gardent leurs anciens paramètres. La raison est indiquée ci-dessous."
+
+#: ui/pages/configs_page.cpp
+msgid "{account}: installed"
+msgstr "{account} : installé"
+
+#: ui/pages/configs_page.cpp
+msgid "{account}: failed"
+msgstr "{account} : échec"
+
+#: ui/pages/configs_page.cpp
+msgid "Install"
+msgstr "Installer"
+
+#: ui/pages/configs_page.cpp
+msgid "Install to {n} account"
+msgid_plural "Install to {n} accounts"
+msgstr[0] "Installer pour {n} compte"
+msgstr[1] "Installer pour {n} comptes"
+
+#: ui/pages/configs_page.cpp
+msgid "There is no account to install to."
+msgstr "Il n'y a aucun compte pour l'installation."
+
+#: ui/pages/configs_page.cpp
+msgid "Tick at least one account to install to."
+msgstr "Cochez au moins un compte pour l'installation."
+
+#: ui/pages/configs_page.cpp
+msgid "Each account's current video settings are kept as a backup copy."
+msgstr "Une copie de sauvegarde des paramètres vidéo actuels de chaque compte est conservée."
+
+#: ui/pages/configs_page.cpp
+msgid "Select a config to preview and install it"
+msgstr "Sélectionnez une config pour la voir et l'installer"
+
+#: ui/pages/configs_page.cpp
+msgid "The list on the left holds your saved files."
+msgstr "La liste de gauche contient vos fichiers enregistrés."
+
+#: ui/pages/configs_page.cpp
+msgid "Delete {file}?"
+msgstr "Supprimer {file} ?"
+
+#: ui/pages/configs_page.cpp
+msgid "Removes {file} from the library."
+msgstr "Supprime {file} de la bibliothèque."
+
+#: ui/pages/configs_page.cpp
+msgid "Removes {file} ({size}) from the library."
+msgstr "Supprime {file} ({size}) de la bibliothèque."
+
+#: ui/pages/configs_page.cpp
+msgid "Copies you already installed into games or accounts stay where they are."
+msgstr "Les copies déjà installées dans des jeux ou des comptes restent où elles sont."
+
+#: ui/pages/configs_page.cpp
+msgid "Delete"
+msgstr "Supprimer"
+
+#: ui/pages/configs_page.cpp
+msgid "Save your config files here, then install them into a game or a Steam account."
+msgstr "Enregistrez vos fichiers de config ici, puis installez-les dans un jeu ou un compte Steam."
+
+#: ui/pages/configs_page.cpp
+msgid "Autoexec"
+msgstr "Autoexec"
+
+#: ui/pages/configs_page.cpp
+msgid "CS2 video settings"
+msgstr "Paramètres vidéo CS2"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Write the root as HKCU, HKLM, HKCR or HKU. The long name never matches."
+msgstr "Écrivez la racine sous la forme HKCU, HKLM, HKCR ou HKU. Le nom long n'est jamais reconnu."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Start with HKCU, HKLM, HKCR or HKU and a backslash."
+msgstr "Commencez par HKCU, HKLM, HKCR ou HKU et une barre oblique inverse."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add the key path after the root, for example HKCU\\Software\\Valve\\Steam."
+msgstr "Ajoutez le chemin de la clé après la racine, par exemple HKCU\\Software\\Valve\\Steam."
+
+#: ui/pages/exclusions_page.cpp
+msgid "No paths are excluded."
+msgstr "Aucun chemin n'est exclu."
+
+#: ui/pages/exclusions_page.cpp
+msgid "No registry entries are excluded."
+msgstr "Aucune entrée de registre n'est exclue."
+
+#: ui/pages/exclusions_page.cpp
+msgid "A folder or file, for example C:\\Steam\\config\\mine"
+msgstr "Un dossier ou un fichier, par exemple C:\\Steam\\config\\mine"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Choose a folder to exclude"
+msgstr "Choisir un dossier à exclure"
+
+#: ui/pages/exclusions_page.cpp
+msgid "HKCU\\Software\\Valve\\Steam\\Users\\<id> or KEY::VALUE"
+msgstr "HKCU\\Software\\Valve\\Steam\\Users\\<id> ou KEY::VALUE"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Remove this path"
+msgstr "Supprimer ce chemin"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Remove this entry"
+msgstr "Supprimer cette entrée"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add path"
+msgstr "Ajouter un chemin"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add entry"
+msgstr "Ajouter une entrée"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Accounts not on this PC"
+msgstr "Comptes absents de ce PC"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keep Steam Guard files"
+msgstr "Conserver les fichiers Steam Guard"
+
+#: ui/pages/exclusions_page.cpp
+msgid "\"{name}\" is not a Steam ID: it has {n} digit, not 17."
+msgid_plural "\"{name}\" is not a Steam ID: it has {n} digits, not 17."
+msgstr[0] "« {name} » n'est pas un Steam ID : il a {n} chiffre au lieu de 17."
+msgstr[1] "« {name} » n'est pas un Steam ID : il a {n} chiffres au lieu de 17."
+
+#: ui/pages/exclusions_page.cpp
+msgid "\"{name}\" is not a Steam ID: use digits only."
+msgstr "« {name} » n'est pas un Steam ID : utilisez uniquement des chiffres."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Accounts to keep"
+msgstr "Comptes à conserver"
+
+#: ui/pages/exclusions_page.cpp
+msgid "A kept account keeps its sign-in entry, its files and its Steam settings through every cleanup."
+msgstr "Un compte conservé garde son entrée de connexion, ses fichiers et ses paramètres Steam à chaque nettoyage."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Steam was found, but no account has signed in on it."
+msgstr "Steam a été trouvé, mais aucun compte ne s'y est connecté."
+
+#: ui/pages/exclusions_page.cpp
+msgid "No Steam accounts were detected on this PC."
+msgstr "Aucun compte Steam n'a été détecté sur ce PC."
+
+#: ui/pages/exclusions_page.cpp
+msgid "signed in last"
+msgstr "connecté en dernier"
+
+#: ui/pages/exclusions_page.cpp
+msgid "For accounts that never signed in here."
+msgstr "Pour les comptes qui ne se sont jamais connectés ici."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Type a Steam ID, then press Enter"
+msgstr "Saisissez un Steam ID, puis appuyez sur Entrée"
+
+#: ui/pages/exclusions_page.cpp
+msgid "A Steam ID has 17 digits and starts with 7656."
+msgstr "Un Steam ID a 17 chiffres et commence par 7656."
+
+#: ui/pages/exclusions_page.cpp
+msgid "What is kept for these accounts"
+msgstr "Ce qui est conservé pour ces comptes"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its sign-in entry in Steam's account list (loginusers.vdf)."
+msgstr "Son entrée de connexion dans la liste des comptes de Steam (loginusers.vdf)."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its userdata folder, with its Steam settings and game configs."
+msgstr "Son dossier userdata, avec ses paramètres Steam et ses configs de jeu."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its Steam registry entries (HKCU\\Software\\Valve\\Steam\\Users)."
+msgstr "Ses entrées Steam dans le registre (HKCU\\Software\\Valve\\Steam\\Users)."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its controller configs."
+msgstr "Ses configs de manette."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Automatic sign-in (AutoLoginUser, RememberPassword, LastGameNameUsed), when it points at a kept account."
+msgstr "La connexion automatique (AutoLoginUser, RememberPassword, LastGameNameUsed), quand elle désigne un compte conservé."
+
+#: ui/pages/exclusions_page.cpp
+msgid "The Remote Play and recent players files (remoteclients.vdf, coplay), whenever any account is kept: they cannot be split per account."
+msgstr "Les fichiers de Remote Play et des joueurs récents (remoteclients.vdf, coplay), dès qu'un compte est conservé : ils ne peuvent pas être séparés par compte."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Steam Guard files"
+msgstr "Fichiers Steam Guard"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Older Steam installs keep Steam Guard files (ssfn) that spare this PC the Steam Guard code. They are kept all together or not at all."
+msgstr "Les anciennes installations de Steam gardent des fichiers Steam Guard (ssfn) qui évitent à ce PC le code Steam Guard. Ils sont conservés tous ensemble ou pas du tout."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Paths"
+msgstr "Chemins"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Files and folders a cleanup never removes. A folder keeps everything inside it. Upper and lower case do not matter."
+msgstr "Fichiers et dossiers qu'un nettoyage ne supprime jamais. Un dossier protège tout ce qu'il contient. Les majuscules et les minuscules ne comptent pas."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Registry keys and values a cleanup never removes. Write an entry in one of these forms:"
+msgstr "Clés et valeurs de registre qu'un nettoyage ne supprime jamais. Écrivez une entrée sous l'une de ces formes :"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keeps the key and everything below it."
+msgstr "Conserve la clé et tout ce qu'elle contient."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keeps one value of that key."
+msgstr "Conserve une seule valeur de cette clé."
+
+#: ui/pages/exclusions_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "{n} account"
+msgid_plural "{n} accounts"
+msgstr[0] "{n} compte"
+msgstr[1] "{n} comptes"
+
+#: ui/pages/exclusions_page.cpp
+msgid "{n} path"
+msgid_plural "{n} paths"
+msgstr[0] "{n} chemin"
+msgstr[1] "{n} chemins"
+
+#: ui/pages/exclusions_page.cpp
+msgid "{n} registry entry"
+msgid_plural "{n} registry entries"
+msgstr[0] "{n} entrée de registre"
+msgstr[1] "{n} entrées de registre"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Every cleanup leaves these alone. Nothing is kept yet."
+msgstr "Aucun nettoyage n'y touche. Rien n'est conservé pour l'instant."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Every cleanup leaves these alone. Kept now: {list}."
+msgstr "Aucun nettoyage n'y touche. Conservés actuellement : {list}."
+
+#: ui/pages/settings_page.cpp
+msgid "Automation"
+msgstr "Automatisation"
+
+#: ui/pages/settings_page.cpp
+msgid "Updates"
+msgstr "Mises à jour"
+
+#: ui/pages/settings_page.cpp
+msgid "Steam"
+msgstr "Steam"
+
+#: ui/pages/settings_page.cpp
+msgid "Storage"
+msgstr "Emplacements"
+
+#: ui/pages/settings_page.cpp
+msgid "System follows the Windows app mode."
+msgstr "« Système » suit le mode des applications de Windows."
+
+#: ui/pages/settings_page.cpp
+msgid "Accent color"
+msgstr "Couleur d'accentuation"
+
+#: ui/pages/settings_page.cpp
+msgid "Marks the selection, the main action and keyboard focus."
+msgstr "Marque la sélection, l'action principale et le focus du clavier."
+
+#: ui/pages/settings_page.cpp
+msgid "Interface scale"
+msgstr "Échelle de l'interface"
+
+#: ui/pages/settings_page.cpp
+msgid "Size of text and controls."
+msgstr "Taille du texte et des commandes."
+
+#: ui/pages/settings_page.cpp
+msgid "Increase contrast"
+msgstr "Augmenter le contraste"
+
+#: ui/pages/settings_page.cpp
+msgid "Makes dividers and control outlines easier to see."
+msgstr "Rend les séparateurs et les contours des commandes plus visibles."
+
+#: ui/pages/settings_page.cpp
+msgid "App language"
+msgstr "Langue de l'application"
+
+#: ui/pages/settings_page.cpp
+msgid "Update translations"
+msgstr "Mettre à jour les traductions"
+
+#: ui/pages/settings_page.cpp
+msgid "Fetches corrected texts from GitHub at launch and when you change the language. No account data is sent."
+msgstr "Récupère les textes corrigés sur GitHub au lancement et quand vous changez de langue. Aucune donnée de compte n'est envoyée."
+
+#: ui/pages/settings_page.cpp
+msgid "The translations are AI generated and can contain mistakes. Fix a text for yourself and send it to the project."
+msgstr "Les traductions sont générées par IA et peuvent contenir des erreurs. Corrigez un texte pour vous et envoyez-le au projet."
+
+#: ui/pages/settings_page.cpp
+msgid "Back up before cleaning"
+msgstr "Sauvegarder avant de nettoyer"
+
+#: ui/pages/settings_page.cpp
+msgid "The Cleanup page starts with its backup switch on, so a cleanup can be undone."
+msgstr "Sur la page « Nettoyage », « Sauvegarder d'abord » est alors déjà activé, pour qu'un nettoyage puisse être annulé."
+
+#: ui/pages/settings_page.cpp
+msgid "Confirm before a Full Wipe"
+msgstr "Confirmer avant un effacement complet"
+
+#: ui/pages/settings_page.cpp
+msgid "Asks first, because a Full Wipe deletes the saved data of every account that is not kept."
+msgstr "Demande d'abord, car un effacement complet supprime les données enregistrées de chaque compte qui n'est pas conservé."
+
+#: ui/pages/settings_page.cpp
+msgid "Backups to keep"
+msgstr "Sauvegardes à conserver"
+
+#: ui/pages/settings_page.cpp
+msgid "When a cleanup makes a new backup, the oldest backups beyond this number are deleted."
+msgstr "Quand un nettoyage crée une nouvelle sauvegarde, les plus anciennes au-delà de ce nombre sont supprimées."
+
+#: ui/pages/settings_page.cpp
+msgid "Run Quick Clean when I sign in"
+msgstr "Nettoyage rapide à l'ouverture de session"
+
+#: ui/pages/settings_page.cpp
+msgid "Each time you sign in to Windows, Quick Clean runs without opening a window and makes a backup first. Uses a Windows Task Scheduler task."
+msgstr "À chaque ouverture de session Windows, le nettoyage rapide s'exécute sans ouvrir de fenêtre et crée d'abord une sauvegarde. Utilise une tâche du Planificateur de tâches Windows."
+
+#: ui/pages/settings_page.cpp
+msgid "Check for updates at startup"
+msgstr "Chercher les mises à jour au démarrage"
+
+#: ui/pages/settings_page.cpp
+msgid "Tells you when a newer version is out. Sends one request to GitHub when the app starts, nothing else."
+msgstr "Vous prévient quand une version plus récente est sortie. Envoie une seule requête à GitHub au démarrage de l'application, rien d'autre."
+
+#: ui/pages/settings_page.cpp
+msgid "Installed version"
+msgstr "Version installée"
+
+#: ui/pages/settings_page.cpp
+msgid "Compared with the latest release on GitHub."
+msgstr "Comparée à la dernière version sur GitHub."
+
+#: ui/pages/settings_page.cpp
+msgid "Skipped version"
+msgstr "Version ignorée"
+
+#: ui/pages/settings_page.cpp
+msgid "The update notice stays hidden for this release."
+msgstr "L'avis de mise à jour reste masqué pour cette version."
+
+#: ui/pages/settings_page.cpp
+msgid "Status"
+msgstr "Statut"
+
+#: ui/pages/settings_page.cpp
+msgid "Re-detect after you move Steam or add a library folder."
+msgstr "Relancez la détection après avoir déplacé Steam ou ajouté un dossier de bibliothèque."
+
+#: ui/pages/settings_page.cpp
+msgid "Install folder"
+msgstr "Dossier d'installation"
+
+#: ui/pages/settings_page.cpp
+msgid "Account data folder"
+msgstr "Dossier des comptes"
+
+#: ui/pages/settings_page.cpp
+msgid "Library folders"
+msgstr "Dossiers de bibliothèque"
+
+#: ui/pages/settings_page.cpp
+msgid "Portable mode"
+msgstr "Mode portable"
+
+#: ui/pages/settings_page.cpp
+msgid "Keeps settings and backups next to the app. To turn it on, put a file named portable.flag next to the exe and restart."
+msgstr "Garde les paramètres et les sauvegardes à côté de l'application. Pour l'activer, placez un fichier nommé portable.flag à côté de l'exe et redémarrez l'application."
+
+#: ui/pages/settings_page.cpp
+msgid "Settings folder"
+msgstr "Dossier des paramètres"
+
+#: ui/pages/settings_page.cpp
+msgid "Your settings, exclusions and window layout."
+msgstr "Vos paramètres, vos exclusions et la disposition de la fenêtre."
+
+#: ui/pages/settings_page.cpp
+msgid "Data folder"
+msgstr "Dossier de données"
+
+#: ui/pages/settings_page.cpp
+msgid "Backups and saved configs."
+msgstr "Sauvegardes et configs enregistrées."
+
+#: ui/pages/settings_page.cpp
+msgid "Log folder"
+msgstr "Dossier des journaux"
+
+#: ui/pages/settings_page.cpp
+msgid "Version"
+msgstr "Version"
+
+#: ui/pages/settings_page.cpp
+msgid "Source code"
+msgstr "Code source"
+
+#: ui/pages/settings_page.cpp
+msgid "Releases"
+msgstr "Versions"
+
+#: ui/pages/settings_page.cpp
+msgid "Purple"
+msgstr "Violet"
+
+#: ui/pages/settings_page.cpp
+msgid "Pink"
+msgstr "Rose"
+
+#: ui/pages/settings_page.cpp
+msgid "Orange"
+msgstr "Orange"
+
+#: ui/pages/settings_page.cpp
+msgid "Yellow"
+msgstr "Jaune"
+
+#: ui/pages/settings_page.cpp
+msgid "Graphite"
+msgstr "Graphite"
+
+#: ui/pages/settings_page.cpp
+msgid "Default blue"
+msgstr "Bleu par défaut"
+
+#: ui/pages/settings_page.cpp
+msgid "Find a text"
+msgstr "Trouver un texte"
+
+#: ui/pages/settings_page.cpp
+msgid "Keeps every backup"
+msgstr "Conserve toutes les sauvegardes"
+
+#: ui/pages/settings_page.cpp
+msgid "0 keeps every backup"
+msgstr "0 conserve toutes les sauvegardes"
+
+#: ui/pages/settings_page.cpp
+msgid "Reading the Task Scheduler"
+msgstr "Lecture du Planificateur de tâches"
+
+#: ui/pages/settings_page.cpp
+msgid "Adding the sign-in task"
+msgstr "Ajout de la tâche d'ouverture de session"
+
+#: ui/pages/settings_page.cpp
+msgid "Quick Clean now runs when you sign in"
+msgstr "Le nettoyage rapide s'exécute désormais à l'ouverture de session"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not add the sign-in task"
+msgstr "Impossible d'ajouter la tâche d'ouverture de session"
+
+#: ui/pages/settings_page.cpp
+msgid "Task Scheduler refused the change. The switch is off."
+msgstr "Le Planificateur de tâches a refusé le changement. L'option est désactivée."
+
+#: ui/pages/settings_page.cpp
+msgid "Removing the sign-in task"
+msgstr "Suppression de la tâche d'ouverture de session"
+
+#: ui/pages/settings_page.cpp
+msgid "The sign-in task was removed"
+msgstr "La tâche d'ouverture de session a été supprimée"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not remove the sign-in task"
+msgstr "Impossible de supprimer la tâche d'ouverture de session"
+
+#: ui/pages/settings_page.cpp
+msgid "Task Scheduler refused the change. The task is still there."
+msgstr "Le Planificateur de tâches a refusé le changement. La tâche est toujours là."
+
+#: ui/pages/settings_page.cpp
+msgid "Could not read the Task Scheduler state."
+msgstr "Impossible de lire l'état du Planificateur de tâches."
+
+#: ui/pages/settings_page.cpp
+msgid "Read it again"
+msgstr "Relire"
+
+#: ui/pages/settings_page.cpp
+msgid "Next run: {time}"
+msgstr "Prochaine exécution : {time}"
+
+#: ui/pages/settings_page.cpp
+#: app/app_state.cpp
+msgid "Checking for updates"
+msgstr "Recherche de mises à jour"
+
+#: ui/pages/settings_page.cpp
+msgid "This is the latest release."
+msgstr "C'est la dernière version."
+
+#: ui/pages/settings_page.cpp
+msgid "Version {version} is available on GitHub."
+msgstr "La version {version} est disponible sur GitHub."
+
+#: ui/pages/settings_page.cpp
+msgid "Could not reach GitHub. Check the connection and try again."
+msgstr "Impossible de joindre GitHub. Vérifiez la connexion et réessayez."
+
+#: ui/pages/settings_page.cpp
+msgid "Asking GitHub for the latest release."
+msgstr "Demande de la dernière version à GitHub."
+
+#: ui/pages/settings_page.cpp
+msgid "Check now"
+msgstr "Vérifier maintenant"
+
+#: ui/pages/settings_page.cpp
+msgid "Stop skipping"
+msgstr "Ne plus ignorer"
+
+#: ui/pages/settings_page.cpp
+msgid "{accounts} and {folders} found."
+msgstr "{accounts} et {folders} trouvés."
+
+#: ui/pages/settings_page.cpp
+msgid "{n} library folder"
+msgid_plural "{n} library folders"
+msgstr[0] "{n} dossier de bibliothèque"
+msgstr[1] "{n} dossiers de bibliothèque"
+
+#: ui/pages/settings_page.cpp
+msgid "Install Steam or start it once, then re-detect."
+msgstr "Installez Steam ou lancez-le une fois, puis relancez la détection."
+
+#: ui/pages/settings_page.cpp
+msgid "Found"
+msgstr "Trouvé"
+
+#: ui/pages/settings_page.cpp
+msgid "Steam Tracer Cleaner looks for Steam in the registry and in Steam's default install folder. Until it is found, Cleanup, Audit and Configs have nothing to work on."
+msgstr "Steam Tracer Cleaner cherche Steam dans le registre et dans le dossier d'installation par défaut de Steam. Tant qu'il n'est pas trouvé, Nettoyage, Analyse et Configs n'ont rien à traiter."
+
+#: ui/pages/settings_page.cpp
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "{n} dossier"
+msgstr[1] "{n} dossiers"
+
+#: ui/pages/settings_page.cpp
+msgid "No library folders were found."
+msgstr "Aucun dossier de bibliothèque n'a été trouvé."
+
+#: ui/pages/settings_page.cpp
+msgid "{n} account signed in on this PC"
+msgid_plural "{n} accounts signed in on this PC"
+msgstr[0] "{n} compte connecté sur ce PC"
+msgstr[1] "{n} comptes connectés sur ce PC"
+
+#: ui/pages/settings_page.cpp
+msgid "Choose accounts to keep"
+msgstr "Choisir les comptes à conserver"
+
+#: ui/pages/settings_page.cpp
+msgid "On"
+msgstr "Activé"
+
+#: ui/pages/settings_page.cpp
+msgid "Off"
+msgstr "Désactivé"
+
+#: ui/pages/settings_page.cpp
+msgid "Repository on GitHub"
+msgstr "Dépôt sur GitHub"
+
+#: ui/pages/settings_page.cpp
+msgid "Releases and downloads"
+msgstr "Versions et téléchargements"
+
+#: ui/pages/settings_page.cpp
+msgid "Changes are saved as you make them."
+msgstr "Les changements sont enregistrés au fur et à mesure."
+
+#: ui/pages/settings_page.cpp
+msgid "Search settings"
+msgstr "Rechercher un paramètre"
+
+#: ui/pages/settings_page.cpp
+msgid "No setting name or description contains \"{query}\"."
+msgstr "Aucun nom ni aucune description de paramètre ne contient « {query} »."
+
+#: ui/pages/settings_page.cpp
+msgid "No matching settings"
+msgstr "Aucun paramètre trouvé"
+
+#: ui/pages/settings_widgets.cpp
+msgid "This folder does not exist yet"
+msgstr "Ce dossier n'existe pas encore"
+
+#: app/translations.cpp
+msgid "Updating the translations"
+msgstr "Mise à jour des traductions"
+
+#. message
+#: core/autoexec.cpp
+msgid "The existing file could not be backed up: {error}"
+msgstr "Le fichier existant n'a pas pu être sauvegardé : {error}"
+
+#. message
+#: core/autoexec.cpp
+msgid "The file could not be copied: {error}"
+msgstr "Le fichier n'a pas pu être copié : {error}"
+
+#: core/autoexec.cpp
+msgid "This game is not supported."
+msgstr "Ce jeu n'est pas pris en charge."
+
+#. message
+#: core/autoexec.cpp
+msgid "No installed copy of {game} was found in any Steam library."
+msgstr "Aucune installation de {game} n'a été trouvée dans les bibliothèques Steam."
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the file {path}"
+msgstr "Impossible de supprimer le fichier {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the folder {path}"
+msgstr "Impossible de supprimer le dossier {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Not a valid registry path: {path}"
+msgstr "Chemin de registre non valide : {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the registry value {path}"
+msgstr "Impossible de supprimer la valeur de registre {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the registry key {path}"
+msgstr "Impossible de supprimer la clé de registre {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not clear the registry value {path}"
+msgstr "Impossible de vider la valeur de registre {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not set the registry value {path}"
+msgstr "Impossible de définir la valeur de registre {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not read the Steam settings file {path}"
+msgstr "Impossible de lire le fichier de paramètres Steam {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "The Steam settings file has unexpected content: {path}"
+msgstr "Le fichier de paramètres Steam a un contenu inattendu : {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not save the Steam settings file {path}"
+msgstr "Impossible d'enregistrer le fichier de paramètres Steam {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not open the browser cookies in {path}"
+msgstr "Impossible d'ouvrir les cookies du navigateur dans {path}"
+
+#: core/cleaner.cpp
+msgid "This kind of item is not supported"
+msgstr "Ce type d'élément n'est pas pris en charge"
+
+#: core/profile.cpp
+msgid "Quick Clean"
+msgstr "Nettoyage rapide"
+
+#: core/profile.cpp
+msgid "Caches, logs and crash reports. Steam rebuilds all of it."
+msgstr "Caches, journaux et rapports de plantage. Steam recrée tout."
+
+#: core/profile.cpp
+msgid "Account Reset"
+msgstr "Reset des comptes"
+
+#: core/profile.cpp
+msgid "Quick Clean, plus saved sign-ins and Steam's cookies in your browsers. Excluded accounts stay signed in."
+msgstr "Nettoyage rapide, plus les connexions enregistrées et les cookies Steam de vos navigateurs. Les comptes exclus restent connectés."
+
+#: core/profile.cpp
+msgid "Full Wipe"
+msgstr "Effacement complet"
+
+#: core/profile.cpp
+msgid "Account Reset, plus game saves, screenshots and controller layouts. Excluded accounts are kept."
+msgstr "Reset des comptes, plus les parties enregistrées, les captures d'écran et les dispositions de manette. Les comptes exclus sont conservés."
+
+#: core/profile.cpp
+msgid "Game Reset"
+msgstr "Reset des jeux"
+
+#: core/profile.cpp
+msgid "Saves and settings of the games you choose. Other games and excluded accounts are left alone."
+msgstr "Parties enregistrées et paramètres des jeux que vous choisissez. Les autres jeux et les comptes exclus ne sont pas touchés."
+
+#: core/targets.cpp
+msgid "Steam crash reports"
+msgstr "Rapports de plantage de Steam"
+
+#: core/targets.cpp
+msgid "Files Steam writes when it crashes. Nothing you use is lost. The dumps folder and .dmp files in the Steam folder."
+msgstr "Fichiers que Steam écrit quand il plante. Vous ne perdez rien d'utile. Le dossier dumps et les fichiers .dmp dans le dossier de Steam."
+
+#: core/targets.cpp
+msgid "Steam logs"
+msgstr "Journaux de Steam"
+
+#: core/targets.cpp
+msgid "Records of what Steam did. Steam starts new ones. The logs folder, overlay logs and .last files in the Steam folder."
+msgstr "Traces de ce que Steam a fait. Steam en commence de nouvelles. Le dossier logs, les journaux de l'overlay et les fichiers .last dans le dossier de Steam."
+
+#: core/targets.cpp
+msgid "Store and library data"
+msgstr "Données du magasin et de la bibliothèque"
+
+#: core/targets.cpp
+msgid "Steam downloads it again, so the library looks bare for a moment after the next start. appcache: httpcache, librarycache, appinfo.vdf, packageinfo.vdf."
+msgstr "Steam les retélécharge : la bibliothèque paraît donc vide un moment après le prochain démarrage. appcache : httpcache, librarycache, appinfo.vdf, packageinfo.vdf."
+
+#: core/targets.cpp
+msgid "Download manifests"
+msgstr "Manifestes de téléchargement"
+
+#: core/targets.cpp
+msgid "Lists of downloaded game files, which also show which games this PC had. Steam gets them again when it updates a game. The depotcache folder of each library."
+msgstr "Listes des fichiers de jeu téléchargés, qui montrent aussi quels jeux ce PC a eus. Steam les récupère quand il met un jeu à jour. Le dossier depotcache de chaque bibliothèque."
+
+#: core/targets.cpp
+msgid "Shader cache"
+msgstr "Cache de shaders"
+
+#: core/targets.cpp
+msgid "Graphics data games prepare on their first start. Games build it again, so that first start can stutter. steamapps\\shadercache in each library."
+msgstr "Données graphiques que les jeux préparent à leur premier lancement. Les jeux les recréent : ce premier lancement peut donc saccader. steamapps\\shadercache dans chaque bibliothèque."
+
+#: core/targets.cpp
+msgid "Unfinished Workshop downloads"
+msgstr "Téléchargements Workshop inachevés"
+
+#: core/targets.cpp
+msgid "Workshop items that were still downloading. Steam downloads them again. steamapps\\workshop\\temp and downloads in each library."
+msgstr "Contenus du Workshop encore en cours de téléchargement. Steam les retélécharge. steamapps\\workshop\\temp et downloads dans chaque bibliothèque."
+
+#: core/targets.cpp
+msgid "Steam web cache"
+msgstr "Cache web de Steam"
+
+#: core/targets.cpp
+msgid "Pages, cookies and sessions saved by Steam's built-in browser. Steam builds it again. htmlcache, GPUCache, Code Cache and Local State under %LOCALAPPDATA%\\Steam."
+msgstr "Pages, cookies et sessions enregistrés par le navigateur intégré à Steam. Steam les recrée. htmlcache, GPUCache, Code Cache et Local State sous %LOCALAPPDATA%\\Steam."
+
+#: core/targets.cpp
+msgid "Remembered accounts"
+msgstr "Comptes mémorisés"
+
+#: core/targets.cpp
+msgid "The accounts on Steam's sign-in screen. They no longer show there; excluded accounts stay. config\\loginusers.vdf."
+msgstr "Les comptes de l'écran de connexion de Steam. Ils n'y apparaissent plus ; les comptes exclus restent. config\\loginusers.vdf."
+
+#: core/targets.cpp
+msgid "Old Steam Guard files"
+msgstr "Anciens fichiers Steam Guard"
+
+#: core/targets.cpp
+msgid "Files older Steam versions used to skip the Steam Guard code. Current Steam no longer makes them. ssfn files in the Steam folder."
+msgstr "Fichiers que les anciennes versions de Steam utilisaient pour éviter le code Steam Guard. La version actuelle n'en crée plus. Fichiers ssfn dans le dossier de Steam."
+
+#: core/targets.cpp
+msgid "Sign-in registry values"
+msgstr "Valeurs de connexion du registre"
+
+#: core/targets.cpp
+msgid "Which account Steam signs in to on its own, so Steam asks you to sign in again. With an excluded account, Steam signs in to that one instead. AutoLoginUser, RememberPassword, LastGameNameUsed and PseudoUUID under HKCU\\Software\\Valve\\Steam."
+msgstr "Le compte auquel Steam se connecte tout seul. Sans ces valeurs, Steam vous demande de vous reconnecter. S'il y a un compte exclu, Steam se connecte à celui-ci à la place. AutoLoginUser, RememberPassword, LastGameNameUsed et PseudoUUID sous HKCU\\Software\\Valve\\Steam."
+
+#: core/targets.cpp
+msgid "Per-account registry keys"
+msgstr "Clés de registre par compte"
+
+#: core/targets.cpp
+msgid "Settings older Steam versions kept for each account. Excluded accounts are skipped. HKCU\\Software\\Valve\\Steam\\Users."
+msgstr "Paramètres que les anciennes versions de Steam gardaient pour chaque compte. Les comptes exclus sont ignorés. HKCU\\Software\\Valve\\Steam\\Users."
+
+#: core/targets.cpp
+msgid "Running Steam notes"
+msgstr "Notes sur Steam en cours d'exécution"
+
+#: core/targets.cpp
+msgid "Registry notes about the running Steam process. Steam writes them again when it starts. HKCU\\Software\\Valve\\Steam\\ActiveProcess."
+msgstr "Notes du registre sur le processus Steam en cours d'exécution. Steam les réécrit au démarrage. HKCU\\Software\\Valve\\Steam\\ActiveProcess."
+
+#: core/targets.cpp
+msgid "Streaming devices and co-play"
+msgstr "Appareils de streaming et joueurs récents"
+
+#: core/targets.cpp
+msgid "Devices Steam paired for streaming and the co-play files of recent sessions. Skipped while any account is excluded. config\\remoteclients.vdf and coplay files."
+msgstr "Appareils associés à Steam pour le streaming et fichiers des joueurs croisés dans les dernières sessions. Ignorés tant qu'un compte est exclu. config\\remoteclients.vdf et fichiers coplay."
+
+#: core/targets.cpp
+msgid "Profile pictures"
+msgstr "Images de profil"
+
+#: core/targets.cpp
+msgid "Avatars Steam saved for you and your friends. Steam downloads them again; those of excluded accounts stay. config\\avatarcache."
+msgstr "Avatars que Steam a enregistrés pour vous et vos amis. Steam les retélécharge ; ceux des comptes exclus restent. config\\avatarcache."
+
+#: core/targets.cpp
+msgid "Game saves and settings"
+msgstr "Parties enregistrées et paramètres de jeu"
+
+#: core/targets.cpp
+msgid "Each account's local saves, game settings and Steam settings. Only saves kept in Steam Cloud can come back. Excluded accounts are kept. userdata\\<id>."
+msgstr "Les parties enregistrées sur ce PC, les paramètres de jeu et les paramètres Steam de chaque compte. Seules les parties présentes dans Steam Cloud peuvent revenir. Les comptes exclus sont conservés. userdata\\<id>."
+
+#: core/targets.cpp
+msgid "Steam Input layouts"
+msgstr "Dispositions Steam Input"
+
+#: core/targets.cpp
+msgid "Your controller button layouts. Layouts without a Steam Cloud copy are lost. userdata\\<id>\\config\\controller_configs and Steam Controller Configs."
+msgstr "Vos dispositions de boutons de manette. Celles qui n'ont pas de copie Steam Cloud sont perdues. userdata\\<id>\\config\\controller_configs et Steam Controller Configs."
+
+#: core/targets.cpp
+msgid "Steam cookies in your browsers"
+msgstr "Cookies Steam dans vos navigateurs"
+
+#: core/targets.cpp
+msgid "Signs you out of the Steam store and community websites in Chrome, Edge, Brave, Vivaldi and Firefox. Close those browsers first."
+msgstr "Vous déconnecte des sites du magasin et de la communauté Steam dans Chrome, Edge, Brave, Vivaldi et Firefox. Fermez d'abord ces navigateurs."
+
+#: core/targets.cpp
+msgid "Game crash reports"
+msgstr "Rapports de plantage des jeux"
+
+#: core/targets.cpp
+msgid "Crash files of Steam, SteamVR and Valve games such as Counter-Strike 2 and Dota 2. Nothing you use is lost. %LOCALAPPDATA%\\CrashDumps."
+msgstr "Fichiers de plantage de Steam, de SteamVR et de jeux Valve comme Counter-Strike 2 et Dota 2. Vous ne perdez rien d'utile. %LOCALAPPDATA%\\CrashDumps."
+
+#: core/targets.cpp
+msgid "Saved sign-in tokens"
+msgstr "Jetons de connexion enregistrés"
+
+#: core/targets.cpp
+msgid "Keep accounts signed in, so Steam asks for the password again. With an excluded account only the others' entries go; otherwise Steam makes the file anew. config\\config.vdf."
+msgstr "Ils gardent les comptes connectés. Sans eux, Steam redemande le mot de passe. S'il y a un compte exclu, seules les entrées des autres sont supprimées ; sinon, Steam recrée le fichier. config\\config.vdf."
+
+#: core/targets.cpp
+msgid "Game stats cache"
+msgstr "Cache des statistiques de jeu"
+
+#: core/targets.cpp
+msgid "Achievement and stats data saved for each game. Steam downloads it again. appcache\\stats."
+msgstr "Données de succès et de statistiques enregistrées pour chaque jeu. Steam les retélécharge. appcache\\stats."
+
+#: core/targets.cpp
+msgid "Big Picture web cache"
+msgstr "Cache web de Big Picture"
+
+#: core/targets.cpp
+msgid "Web cache of Big Picture mode. Steam builds it again. tenfoot\\config\\httpcache."
+msgstr "Cache web du mode Big Picture. Steam le recrée. tenfoot\\config\\httpcache."
+
+#: core/targets.cpp
+msgid "Overlay web cache"
+msgstr "Cache web de l'overlay"
+
+#: core/targets.cpp
+msgid "Web cache of the browser in the in-game overlay. Steam builds it again. config\\overlayhtmlcache."
+msgstr "Cache web du navigateur de l'overlay en jeu. Steam le recrée. config\\overlayhtmlcache."
+
+#: core/targets.cpp
+msgid "Unfinished game downloads"
+msgstr "Téléchargements de jeux inachevés"
+
+#: core/targets.cpp
+msgid "Parts of installs and updates that did not finish. Steam downloads them again from the start. steamapps\\downloading in each library."
+msgstr "Morceaux d'installations et de mises à jour qui ne se sont pas terminées. Steam les retélécharge depuis le début. steamapps\\downloading dans chaque bibliothèque."
+
+#: core/targets.cpp
+msgid "Per-game registry entries"
+msgstr "Entrées de registre par jeu"
+
+#: core/targets.cpp
+msgid "What Steam noted for each game, such as language and install state. Steam adds entries again as needed. HKCU\\Software\\Valve\\Steam\\Apps."
+msgstr "Ce que Steam a noté pour chaque jeu, comme la langue et l'état d'installation. Steam recrée des entrées au besoin. HKCU\\Software\\Valve\\Steam\\Apps."
+
+#: core/targets.cpp
+msgid "steam:// link handler"
+msgstr "Entrée des liens steam://"
+
+#: core/targets.cpp
+msgid "Lets links on websites open Steam. Steam registers it again when it starts. HKCR\\steam and HKCU\\Software\\Classes\\steam."
+msgstr "Permet aux liens des sites web d'ouvrir Steam. Steam l'enregistre à nouveau au démarrage. HKCR\\steam et HKCU\\Software\\Classes\\steam."
+
+#: core/targets.cpp
+msgid "Non-Steam games in your library"
+msgstr "Jeux non-Steam de votre bibliothèque"
+
+#: core/targets.cpp
+msgid "Programs you added to your Steam library yourself. They leave the library; excluded accounts are skipped. userdata\\<id>\\config\\shortcuts.vdf."
+msgstr "Programmes que vous avez ajoutés vous-même à votre bibliothèque Steam. Ils disparaissent de la bibliothèque ; les comptes exclus sont ignorés. userdata\\<id>\\config\\shortcuts.vdf."
+
+#: core/targets.cpp
+msgid "Screenshots"
+msgstr "Captures d'écran"
+
+#: core/targets.cpp
+msgid "Screenshots taken with Steam, for each account. They are deleted from this PC. userdata\\<id>\\760\\remote."
+msgstr "Captures d'écran prises avec Steam, pour chaque compte. Elles sont supprimées de ce PC. userdata\\<id>\\760\\remote."
+
+#: core/targets.cpp
+msgid "Inventory message cache"
+msgstr "Cache des messages d'inventaire"
+
+#: core/targets.cpp
+msgid "Inventory notifications saved for each account. Steam gets them again. userdata\\<id>\\inventorymsgcache."
+msgstr "Notifications d'inventaire enregistrées pour chaque compte. Steam les récupère à nouveau. userdata\\<id>\\inventorymsgcache."
+
+#: core/targets.cpp
+msgid "Account library images"
+msgstr "Images de bibliothèque des comptes"
+
+#: core/targets.cpp
+msgid "Library artwork and details saved for each account. Steam downloads them again. userdata\\<id>\\config\\librarycache."
+msgstr "Images et détails de la bibliothèque enregistrés pour chaque compte. Steam les retélécharge. userdata\\<id>\\config\\librarycache."
+
+#: core/targets.cpp
+msgid "Collections and hidden games"
+msgstr "Collections et jeux masqués"
+
+#: core/targets.cpp
+msgid "Your library collections, hidden games and tags, for each account. They come back only from a Steam Cloud copy. userdata\\<id>\\7\\remote\\sharedconfig.vdf."
+msgstr "Les collections, jeux masqués et tags de votre bibliothèque, pour chaque compte. Ils ne reviennent que depuis une copie Steam Cloud. userdata\\<id>\\7\\remote\\sharedconfig.vdf."
+
+#: core/targets.cpp
+msgid "Installed game records"
+msgstr "Fiches des jeux installés"
+
+#: core/targets.cpp
+msgid "The files that tell Steam a game is installed. Steam shows those games as not installed until you add them back. steamapps\\appmanifest_*.acf in each library."
+msgstr "Les fichiers qui indiquent à Steam qu'un jeu est installé. Steam affiche ces jeux comme non installés jusqu'à ce que vous les ajoutiez à nouveau. steamapps\\appmanifest_*.acf dans chaque bibliothèque."
+
+#: core/targets.cpp
+msgid "Saved sign-in tokens (this PC)"
+msgstr "Jetons de connexion enregistrés (ce PC)"
+
+#: core/targets.cpp
+msgid "PC-wide tokens that keep accounts signed in, so Steam asks for the password again. With an excluded account only the others' entries go. %LOCALAPPDATA%\\Steam\\local.vdf."
+msgstr "Jetons valables pour tout le PC, qui gardent les comptes connectés. Sans eux, Steam redemande le mot de passe. S'il y a un compte exclu, seules les entrées des autres sont supprimées. %LOCALAPPDATA%\\Steam\\local.vdf."
+
+#: core/targets.cpp
+msgid "Game recording data"
+msgstr "Données d'enregistrement de jeu"
+
+#: core/targets.cpp
+msgid "Steam Game Recording data for each account; excluded accounts are skipped. userdata\\<id>\\gamerecordings."
+msgstr "Données de l'enregistrement de jeu Steam pour chaque compte ; les comptes exclus sont ignorés. userdata\\<id>\\gamerecordings."
+
+#: core/targets.cpp
+msgid "Workshop message cache"
+msgstr "Cache des messages du Workshop"
+
+#: core/targets.cpp
+msgid "Workshop notifications saved for each account. Steam gets them again. userdata\\<id>\\ugcmsgcache."
+msgstr "Notifications du Workshop enregistrées pour chaque compte. Steam les récupère à nouveau. userdata\\<id>\\ugcmsgcache."

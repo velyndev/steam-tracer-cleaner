@@ -71,9 +71,17 @@ only removes caches, logs and crash reports.
   databases of Chrome, Edge, Brave, Vivaldi and Firefox and deletes only the rows for
   `steamcommunity.com` and `steampowered.com` hosts. It does not read cookie values. The Audit
   page lists browser profiles (it also looks for Opera) without opening their cookie files.
-- **No telemetry.** The only outbound connection is the update check, a request to
-  `api.github.com` for the latest release of this repository. It runs at startup unless you
-  turn it off in Settings, and when you press **Check now**. Nothing else leaves the machine.
+- **No telemetry.** The app contacts GitHub for two things and nothing else:
+  - the update check, a request to `api.github.com` for the latest release of this repository. It
+    runs at startup unless you turn it off in Settings, and when you press **Check now**;
+  - the translation file of the language you use, from `raw.githubusercontent.com`, so corrected
+    texts arrive without a new release. It is fetched at startup and when you change the
+    language, unless you turn off **Update translations** in Settings. English fetches none. The
+    file only replaces texts: it cannot run anything, and a text whose placeholders do not match
+    is ignored.
+
+  Neither request contains anything about you or your PC beyond the app's name and version and,
+  as with any download, your IP address.
 
 ## Scope
 

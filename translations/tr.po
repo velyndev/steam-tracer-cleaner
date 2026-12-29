@@ -1,0 +1,2775 @@
+# Turkish translation of Steam Tracer Cleaner.
+# Correct a msgstr line and send the change: translations/README.md says how.
+msgid ""
+msgstr ""
+"Project-Id-Version: steam-tracer-cleaner\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ui/app_shell.cpp
+#: ui/pages/cleanup_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Cleanup"
+msgstr "Temizlik"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Backups"
+msgstr "Yedekler"
+
+#: ui/app_shell.cpp
+#: ui/pages/exclusions_page.cpp
+msgid "Exclusions"
+msgstr "Hariç tutulanlar"
+
+#: ui/app_shell.cpp
+#: ui/pages/audit_page.cpp
+msgid "Audit"
+msgstr "Denetim"
+
+#: ui/app_shell.cpp
+#: ui/pages/configs_page.cpp
+msgid "Configs"
+msgstr "Yapılandırmalar"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: ui/app_shell.cpp
+msgid "{version} available"
+msgstr "{version} çıktı"
+
+#: ui/app_shell.cpp
+msgid "Command palette (Ctrl+K)"
+msgstr "Komut paleti (Ctrl+K)"
+
+#: ui/app_shell.cpp
+msgid "{job}: {done} of {total}"
+msgstr "{job}: {done} / {total}"
+
+#: ui/app_shell.cpp
+msgid "{job}. The window stays open until it has finished."
+msgstr "{job}. İş bitene kadar pencere açık kalır."
+
+#: ui/app_shell.cpp
+msgid "{job}, {count} more"
+msgstr "{job}, {count} iş daha"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Steam found"
+msgstr "Steam bulundu"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Steam was not found"
+msgstr "Steam bulunamadı"
+
+#: ui/app_shell.cpp
+msgid "The backups folder does not exist yet"
+msgstr "Yedek klasörü henüz yok"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "It is created by the first cleanup with a backup."
+msgstr "Yedek alınan ilk temizlikte oluşturulur."
+
+#: ui/app_shell.cpp
+msgid "The log folder does not exist"
+msgstr "Günlük klasörü yok"
+
+#: ui/app_shell.cpp
+msgid "Current"
+msgstr "Geçerli"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Go to Cleanup"
+msgstr "Temizlik sayfasına git"
+
+#: ui/app_shell.cpp
+msgid "Go to"
+msgstr "Git"
+
+#: ui/app_shell.cpp
+msgid "Go to Backups"
+msgstr "Yedekler sayfasına git"
+
+#: ui/app_shell.cpp
+msgid "Go to Exclusions"
+msgstr "Hariç tutulanlar sayfasına git"
+
+#: ui/app_shell.cpp
+msgid "Go to Audit"
+msgstr "Denetim sayfasına git"
+
+#: ui/app_shell.cpp
+msgid "Go to Configs"
+msgstr "Yapılandırmalar sayfasına git"
+
+#: ui/app_shell.cpp
+msgid "Go to Settings"
+msgstr "Ayarlar sayfasına git"
+
+#: ui/app_shell.cpp
+#: ui/common.cpp
+#: ui/pages/settings_page.cpp
+msgid "Re-detect Steam"
+msgstr "Steam'i algıla"
+
+#: ui/app_shell.cpp
+msgid "Open the backups folder"
+msgstr "Yedek klasörünü aç"
+
+#: ui/app_shell.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Folders"
+msgstr "Klasörler"
+
+#: ui/app_shell.cpp
+#: ui/pages/backups_page.cpp
+msgid "Open the log folder"
+msgstr "Günlük klasörünü aç"
+
+#: ui/app_shell.cpp
+msgid "Open the repository on GitHub"
+msgstr "GitHub'daki depoyu aç"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "About"
+msgstr "Hakkında"
+
+#: ui/app_shell.cpp
+msgid "Use the system theme"
+msgstr "Sistem temasını kullan"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: ui/app_shell.cpp
+msgid "Use the light theme"
+msgstr "Açık temayı kullan"
+
+#: ui/app_shell.cpp
+msgid "Use the dark theme"
+msgstr "Koyu temayı kullan"
+
+#: ui/app_shell.cpp
+msgid "Choose the language"
+msgstr "Dili seç"
+
+#: ui/app_shell.cpp
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Language"
+msgstr "Dil"
+
+#: ui/app_shell.cpp
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Correct a translation"
+msgstr "Çeviriyi düzelt"
+
+#: ui/app_shell.cpp
+msgid "Type a command"
+msgstr "Bir komut yazın"
+
+#: ui/app_shell.cpp
+msgid "Steam Tracer Cleaner {version} is available"
+msgstr "Steam Tracer Cleaner {version} çıktı"
+
+#: ui/app_shell.cpp
+msgid "You have {version}."
+msgstr "Sizdeki sürüm: {version}."
+
+#: ui/app_shell.cpp
+msgid "View update"
+msgstr "Güncellemeyi göster"
+
+#: ui/app_shell.cpp
+#: ui/pages/settings_page.cpp
+msgid "Open releases page"
+msgstr "Sürümler sayfasını aç"
+
+#: ui/app_shell.cpp
+msgid "Skip this version"
+msgstr "Bu sürümü atla"
+
+#: ui/app_shell.cpp
+msgid "Later"
+msgstr "Daha sonra"
+
+#: ui/app_shell.cpp
+msgid "Update available"
+msgstr "Güncelleme var"
+
+#: ui/app_shell.cpp
+msgid "Steam Tracer Cleaner {version} is available. You have {current}."
+msgstr "Steam Tracer Cleaner {version} çıktı. Sizdeki sürüm: {current}."
+
+#: ui/app_shell.cpp
+msgid "The releases page lists the changes and the download."
+msgstr "Değişiklikler ve indirme bağlantısı sürümler sayfasında."
+
+#: ui/app_shell.cpp
+msgid "A running job"
+msgstr "Devam eden bir iş"
+
+#: ui/app_shell.cpp
+msgid "{job} must finish first. The window closes by itself afterwards."
+msgstr "Önce şu iş bitmeli: {job}. Ardından pencere kendiliğinden kapanır."
+
+#: ui/app_shell.cpp
+msgid "Closing when the work is done"
+msgstr "İş bitince kapanacak"
+
+#: ui/common.cpp
+msgid "Just now"
+msgstr "Az önce"
+
+#: ui/common.cpp
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} dakika önce"
+msgstr[1] "{n} dakika önce"
+
+#: ui/common.cpp
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} saat önce"
+msgstr[1] "{n} saat önce"
+
+#: ui/common.cpp
+msgid "Yesterday"
+msgstr "Dün"
+
+#: ui/common.cpp
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} gün önce"
+msgstr[1] "{n} gün önce"
+
+#: ui/common.cpp
+msgid "{n} week ago"
+msgid_plural "{n} weeks ago"
+msgstr[0] "{n} hafta önce"
+msgstr[1] "{n} hafta önce"
+
+#: ui/common.cpp
+msgid "{n} month ago"
+msgid_plural "{n} months ago"
+msgstr[0] "{n} ay önce"
+msgstr[1] "{n} ay önce"
+
+#: ui/common.cpp
+msgid "{n} year ago"
+msgid_plural "{n} years ago"
+msgstr[0] "{n} yıl önce"
+msgstr[1] "{n} yıl önce"
+
+#: ui/common.cpp
+msgid "Steam Tracer Cleaner looks for Steam in the registry and in its default install folder. Install Steam or start it once, then re-detect."
+msgstr "Steam Tracer Cleaner, Steam'i kayıt defterinde ve varsayılan yükleme klasöründe arar. Steam'i yükleyin veya bir kez başlatın, ardından yeniden algılayın."
+
+#: ui/common.cpp
+msgid "Steam is still not found"
+msgstr "Steam hâlâ bulunamadı"
+
+#: ui/language.cpp
+msgid "Mixed"
+msgstr "Karışık"
+
+#: ui/language.cpp
+msgid "Loading"
+msgstr "Yükleniyor"
+
+#: ui/language.cpp
+msgid "Nothing to show"
+msgstr "Gösterilecek bir şey yok"
+
+#: ui/language.cpp
+msgid "No results"
+msgstr "Sonuç yok"
+
+#: ui/language.cpp
+msgid "Could not load"
+msgstr "Yüklenemedi"
+
+#: ui/language.cpp
+msgid "Select"
+msgstr "Seç"
+
+#: ui/language.cpp
+msgid "OK"
+msgstr "Tamam"
+
+#: ui/language.cpp
+#: ui/pages/backups_page.cpp
+msgid "Cancel"
+msgstr "İptal"
+
+#: ui/language.cpp
+msgid "Close"
+msgstr "Kapat"
+
+#: ui/language.cpp
+msgid "More"
+msgstr "Daha fazla"
+
+#: ui/language.cpp
+msgid "Clear"
+msgstr "Temizle"
+
+#: ui/language.cpp
+msgid "Search"
+msgstr "Ara"
+
+#: ui/language.cpp
+msgid "Copy"
+msgstr "Kopyala"
+
+#: ui/language.cpp
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: ui/language.cpp
+msgid "Show"
+msgstr "Göster"
+
+#: ui/language.cpp
+msgid "Hide"
+msgstr "Gizle"
+
+#: ui/language.cpp
+msgid "Remove"
+msgstr "Kaldır"
+
+#: ui/language.cpp
+#: ui/pages/configs_page.cpp
+msgid "Select all"
+msgstr "Tümünü seç"
+
+#: ui/language.cpp
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: ui/language.cpp
+msgid "Back"
+msgstr "Geri"
+
+#: ui/language.cpp
+msgid "Next"
+msgstr "İleri"
+
+#: ui/language.cpp
+msgid "Previous"
+msgstr "Önceki"
+
+#: ui/language.cpp
+msgid "Browse"
+msgstr "Gözat"
+
+#: ui/language.cpp
+msgid "Minimize"
+msgstr "Simge durumuna küçült"
+
+#: ui/language.cpp
+msgid "Maximize"
+msgstr "Ekranı kapla"
+
+#: ui/language.cpp
+msgctxt "window"
+msgid "Restore"
+msgstr "Önceki boyut"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "Light"
+msgstr "Açık"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "Dark"
+msgstr "Koyu"
+
+#: ui/language.cpp
+msgctxt "theme"
+msgid "System"
+msgstr "Sistem"
+
+#: ui/language.cpp
+msgid "Not a valid value"
+msgstr "Geçerli bir değer değil"
+
+#: ui/language.cpp
+msgid "Increase"
+msgstr "Artır"
+
+#: ui/language.cpp
+msgid "Decrease"
+msgstr "Azalt"
+
+#: ui/language.cpp
+msgid "{count} selected"
+msgstr "{count} seçildi"
+
+#: ui/language.cpp
+msgid "Collapse"
+msgstr "Daralt"
+
+#: ui/language.cpp
+msgid "Expand"
+msgstr "Genişlet"
+
+#: ui/language.cpp
+msgid "Recent"
+msgstr "Son kullanılan"
+
+#: ui/language.cpp
+msgid "Sort ascending"
+msgstr "Artan sırala"
+
+#: ui/language.cpp
+msgid "Sort descending"
+msgstr "Azalan sırala"
+
+#: ui/language.cpp
+msgid "Columns"
+msgstr "Sütunlar"
+
+#: ui/language.cpp
+msgid "{count} results"
+msgstr "{count} sonuç"
+
+#: ui/language.cpp
+msgid "{count} result"
+msgstr "{count} sonuç"
+
+#: ui/language.cpp
+msgid "Locked"
+msgstr "Kilitli"
+
+#: ui/language.cpp
+msgid "Theme default"
+msgstr "Tema varsayılanı"
+
+#: ui/language.cpp
+msgid "Custom color"
+msgstr "Özel renk"
+
+#: ui/language.cpp
+msgid "Original"
+msgstr "Özgün"
+
+#: ui/language.cpp
+#: ui/pages/settings_page.cpp
+msgid "Red"
+msgstr "Kırmızı"
+
+#: ui/language.cpp
+#: ui/pages/settings_page.cpp
+msgid "Green"
+msgstr "Yeşil"
+
+#: ui/language.cpp
+msgid "Blue"
+msgstr "Mavi"
+
+#: ui/language.cpp
+msgid "Alpha"
+msgstr "Alfa"
+
+#: ui/language.cpp
+msgid "Hue"
+msgstr "Ton"
+
+#: ui/language.cpp
+msgid "Saturation"
+msgstr "Doygunluk"
+
+#: ui/language.cpp
+msgid "Brightness"
+msgstr "Parlaklık"
+
+#: ui/language_menu.cpp
+msgid "The corrections could not be saved"
+msgstr "Düzeltmeler kaydedilemedi"
+
+#: ui/language_menu.cpp
+msgid "Choose a text"
+msgstr "Bir metin seçin"
+
+#: ui/language_menu.cpp
+msgid "Search for the wrong text as you see it in the app, then choose it in the list."
+msgstr "Yanlış metni uygulamada gördüğünüz gibi arayın, ardından listeden seçin."
+
+#: ui/language_menu.cpp
+msgid "English"
+msgstr "İngilizce"
+
+#: ui/language_menu.cpp
+msgid "Keep these parts exactly as they are: {parts}"
+msgstr "Bu parçaları aynen bırakın: {parts}"
+
+#: ui/language_menu.cpp
+msgid "Translation"
+msgstr "Çeviri"
+
+#: ui/language_menu.cpp
+msgid "Translation for {counts}"
+msgstr "{counts} için çeviri"
+
+#: ui/language_menu.cpp
+msgid "Use this translation"
+msgstr "Bu çeviriyi kullan"
+
+#: ui/language_menu.cpp
+msgid "Enter a translation."
+msgstr "Bir çeviri girin."
+
+#: ui/language_menu.cpp
+msgid "A translation cannot contain braces or two # in a row."
+msgstr "Çeviride süslü ayraç veya art arda iki # bulunamaz."
+
+#: ui/language_menu.cpp
+msgid "The translation needs these parts, unchanged: {parts}"
+msgstr "Çeviride şu parçalar değiştirilmeden bulunmalı: {parts}"
+
+#: ui/language_menu.cpp
+msgid "Undo my correction"
+msgstr "Düzeltmemi geri al"
+
+#: ui/language_menu.cpp
+msgid "The corrections are in the clipboard. Paste them into the issue on GitHub."
+msgstr "Düzeltmeler panoda. Bunları GitHub'daki sorun bildirimine yapıştırın."
+
+#: ui/language_menu.cpp
+msgid "Your corrections show at once on this PC. Send them to the project so that everyone gets them."
+msgstr "Düzeltmeleriniz bu bilgisayarda hemen görünür. Herkese ulaşması için bunları projeye gönderin."
+
+#: ui/language_menu.cpp
+msgid "Search for a text"
+msgstr "Metin ara"
+
+#: ui/language_menu.cpp
+msgid "All"
+msgstr "Tümü"
+
+#: ui/language_menu.cpp
+msgid "Corrected"
+msgstr "Düzeltilenler"
+
+#: ui/language_menu.cpp
+msgid "Not translated"
+msgstr "Çevrilmeyenler"
+
+#: ui/language_menu.cpp
+msgid "No text matches"
+msgstr "Eşleşen metin yok"
+
+#: ui/language_menu.cpp
+msgid "Edit the whole file on GitHub"
+msgstr "Dosyanın tamamını GitHub'da düzenle"
+
+#: ui/language_menu.cpp
+msgid "Send to GitHub"
+msgstr "GitHub'a gönder"
+
+#: ui/language_menu.cpp
+msgid "Send {n} correction to GitHub"
+msgid_plural "Send {n} corrections to GitHub"
+msgstr[0] "{n} düzeltmeyi GitHub'a gönder"
+msgstr[1] "{n} düzeltmeyi GitHub'a gönder"
+
+#: ui/language_menu.cpp
+msgid "Choose your language"
+msgstr "Dilinizi seçin"
+
+#: ui/language_menu.cpp
+msgid "Steam Tracer Cleaner is now translated. You can change the language and the theme at any time with the flag button at the top right."
+msgstr "Steam Tracer Cleaner artık çevrildi. Dili ve temayı sağ üstteki bayrak düğmesiyle istediğiniz zaman değiştirebilirsiniz."
+
+#: ui/language_menu.cpp
+msgid "The translations are AI generated"
+msgstr "Çeviriler yapay zekâ ile oluşturuldu"
+
+#: ui/language_menu.cpp
+msgid "They can contain mistakes. To fix one, choose \"Correct a translation\" under the flag button. The corrected text shows at once, and you can send it to the project on GitHub for everyone."
+msgstr "Hata içerebilirler. Bir hatayı düzeltmek için bayrak düğmesinin altındaki \"Çeviriyi düzelt\" seçeneğini kullanın. Düzeltilen metin hemen görünür ve bunu herkes için GitHub'daki projeye gönderebilirsiniz."
+
+#: ui/language_menu.cpp
+#: ui/pages/cleanup_summary.cpp
+msgid "Done"
+msgstr "Bitti"
+
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Same as Windows"
+msgstr "Windows ile aynı"
+
+#: ui/language_menu.cpp
+msgid "Language and theme"
+msgstr "Dil ve tema"
+
+#: ui/language_menu.cpp
+#: ui/pages/settings_page.cpp
+msgid "Theme"
+msgstr "Tema"
+
+#: ui/language_menu.cpp
+msgid "The translations are AI generated and can contain mistakes."
+msgstr "Çeviriler yapay zekâ ile oluşturuldu ve hata içerebilir."
+
+#: ui/pages/audit_page.cpp
+msgid "Building the audit report"
+msgstr "Denetim raporu hazırlanıyor"
+
+#: ui/pages/audit_page.cpp
+msgid "Audit report saved"
+msgstr "Denetim raporu kaydedildi"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/backups_page.cpp
+#: ui/pages/cleanup_details.cpp
+msgid "Show in Explorer"
+msgstr "Dosya Gezgini'nde göster"
+
+#: ui/pages/audit_page.cpp
+msgid "The report could not be saved"
+msgstr "Rapor kaydedilemedi"
+
+#: ui/pages/audit_page.cpp
+msgid "Text files"
+msgstr "Metin dosyaları"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/configs_page.cpp
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: ui/pages/audit_page.cpp
+msgid "Export audit report"
+msgstr "Denetim raporunu dışa aktar"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/configs_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#: ui/pages/audit_page.cpp
+msgid "Account data on disk"
+msgstr "Diskteki hesap verileri"
+
+#: ui/pages/audit_page.cpp
+msgid "Crash dumps on disk"
+msgstr "Diskteki çökme dökümleri"
+
+#: ui/pages/audit_page.cpp
+msgid "Unnamed account"
+msgstr "Adsız hesap"
+
+#: ui/pages/audit_page.cpp
+msgid "Stop excluding"
+msgstr "Hariç tutmayı bırak"
+
+#: ui/pages/audit_page.cpp
+msgid "Exclude from cleanups"
+msgstr "Temizlikten hariç tut"
+
+#: ui/pages/audit_page.cpp
+msgid "No sign-in name, {size} of account data"
+msgstr "Kullanıcı adı yok, {size} hesap verisi"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in name {name}, {size} of account data"
+msgstr "Kullanıcı adı {name}, {size} hesap verisi"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam ID {id}"
+msgstr "Steam ID {id}"
+
+#: ui/pages/audit_page.cpp
+msgid "Copy Steam ID"
+msgstr "Steam ID'yi kopyala"
+
+#: ui/pages/audit_page.cpp
+msgid "Settings file present"
+msgstr "Ayar dosyası var"
+
+#: ui/pages/audit_page.cpp
+msgid "Settings file missing"
+msgstr "Ayar dosyası yok"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in entry present"
+msgstr "Giriş kaydı var"
+
+#: ui/pages/audit_page.cpp
+msgid "Sign-in entry missing"
+msgstr "Giriş kaydı yok"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_details.cpp
+msgid "Excluded from cleanups"
+msgstr "Temizlikten hariç tutuldu"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam accounts found on this PC, and what Steam keeps for each."
+msgstr "Bu bilgisayarda bulunan Steam hesapları ve Steam'in her biri için tuttukları."
+
+#: ui/pages/audit_page.cpp
+msgid "No Steam accounts were found on this PC."
+msgstr "Bu bilgisayarda Steam hesabı bulunamadı."
+
+#: ui/pages/audit_page.cpp
+msgid "Hardware identifiers"
+msgstr "Donanım tanımlayıcıları"
+
+#: ui/pages/audit_page.cpp
+msgid "Values Windows uses to identify this PC. Select a value to copy it."
+msgstr "Windows'un bu bilgisayarı tanımak için kullandığı değerler. Kopyalamak için bir değer seçin."
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "Not found"
+msgstr "Bulunamadı"
+
+#: ui/pages/audit_page.cpp
+msgid "Computer name"
+msgstr "Bilgisayar adı"
+
+#: ui/pages/audit_page.cpp
+msgid "Machine GUID"
+msgstr "Makine GUID'i"
+
+#: ui/pages/audit_page.cpp
+msgid "Machine ID"
+msgstr "Makine kimliği"
+
+#: ui/pages/audit_page.cpp
+msgid "Read-only. A cleanup does not change these."
+msgstr "Salt okunur. Temizlik bunları değiştirmez."
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Browser cookies"
+msgstr "Tarayıcı çerezleri"
+
+#: ui/pages/audit_page.cpp
+msgid "Browser profiles on this PC. Their cookies can keep you signed in to the Steam website."
+msgstr "Bu bilgisayardaki tarayıcı profilleri. Çerezleri, Steam web sitesindeki oturumunuzu açık tutabilir."
+
+#: ui/pages/audit_page.cpp
+msgid "No supported browser profiles found."
+msgstr "Desteklenen bir tarayıcı profili bulunamadı."
+
+#: ui/pages/audit_page.cpp
+msgid "Browser"
+msgstr "Tarayıcı"
+
+#: ui/pages/audit_page.cpp
+msgctxt "browser"
+msgid "Profile"
+msgstr "Profil"
+
+#: ui/pages/audit_page.cpp
+msgid "Cookie file"
+msgstr "Çerez dosyası"
+
+#: ui/pages/audit_page.cpp
+msgid "Steam cookies"
+msgstr "Steam çerezleri"
+
+#: ui/pages/audit_page.cpp
+msgid "Not counted"
+msgstr "Sayılmadı"
+
+#: ui/pages/audit_page.cpp
+msgid "Crash dumps"
+msgstr "Çökme dökümleri"
+
+#: ui/pages/audit_page.cpp
+msgid "Files Windows and Steam write when a program crashes. They can hold account and system details."
+msgstr "Bir program çöktüğünde Windows'un ve Steam'in yazdığı dosyalar. Hesap ve sistem bilgileri içerebilirler."
+
+#: ui/pages/audit_page.cpp
+msgid "No crash dump folders found."
+msgstr "Çökme dökümü klasörü bulunamadı."
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Folder"
+msgstr "Klasör"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/cleanup_jobs.cpp
+msgid "Files"
+msgstr "Dosyalar"
+
+#: ui/pages/audit_page.cpp
+msgid "Size"
+msgstr "Boyut"
+
+#: ui/pages/audit_page.cpp
+msgid "A read-only look at what Steam and your browsers keep about your accounts on this PC."
+msgstr "Steam'in ve tarayıcılarınızın hesaplarınız hakkında bu bilgisayarda tuttuklarına salt okunur bir bakış."
+
+#: ui/pages/audit_page.cpp
+msgid "Refresh"
+msgstr "Yenile"
+
+#: ui/pages/audit_page.cpp
+msgid "Export report"
+msgstr "Raporu dışa aktar"
+
+#: ui/pages/audit_page.cpp
+msgid "Nothing was changed."
+msgstr "Hiçbir şey değiştirilmedi."
+
+#: ui/pages/audit_page.cpp
+msgid "The audit report could not be built"
+msgstr "Denetim raporu hazırlanamadı"
+
+#: ui/pages/audit_page.cpp
+#: ui/pages/backups_page.cpp
+#: ui/pages/cleanup_summary.cpp
+msgid "Try again"
+msgstr "Tekrar dene"
+
+#: ui/pages/backups_page.cpp
+msgid "{n} item, {size}"
+msgid_plural "{n} items, {size}"
+msgstr[0] "{n} öğe, {size}"
+msgstr[1] "{n} öğe, {size}"
+
+#: ui/pages/backups_page.cpp
+msgid "Date unknown"
+msgstr "Tarih bilinmiyor"
+
+#: ui/pages/backups_page.cpp
+msgid "Listing backups"
+msgstr "Yedekler listeleniyor"
+
+#: ui/pages/backups_page.cpp
+msgid "Files and registry values from {time} are back in place."
+msgstr "{time} tarihli dosyalar ve kayıt defteri değerleri eski yerlerine konuldu."
+
+#: ui/pages/backups_page.cpp
+msgid "Backup restored"
+msgstr "Yedek geri yüklendi"
+
+#: ui/pages/backups_page.cpp
+msgid "Some files could not be restored. See the log."
+msgstr "Bazı dosyalar geri yüklenemedi. Günlüğe bakın."
+
+#: ui/pages/backups_page.cpp
+msgid "Restoring a backup"
+msgstr "Yedek geri yükleniyor"
+
+#: ui/pages/backups_page.cpp
+msgid "Deleted the backup from {time}"
+msgstr "{time} tarihli yedek silindi"
+
+#: ui/pages/backups_page.cpp
+msgid "The backup could not be deleted"
+msgstr "Yedek silinemedi"
+
+#: ui/pages/backups_page.cpp
+msgid "Some of its files are in use or protected. Nothing else changed."
+msgstr "Bazı dosyaları kullanımda veya korumalı. Başka bir şey değişmedi."
+
+#: ui/pages/backups_page.cpp
+msgid "Deleting a backup"
+msgstr "Yedek siliniyor"
+
+#: ui/pages/backups_page.cpp
+msgid "{n} backup, {size} in total."
+msgid_plural "{n} backups, {size} in total."
+msgstr[0] "{n} yedek, toplam {size}."
+msgstr[1] "{n} yedek, toplam {size}."
+
+#: ui/pages/backups_page.cpp
+msgid "Keeping the newest {n}."
+msgid_plural "Keeping the newest {n}."
+msgstr[0] "En yeni {n} yedek saklanıyor."
+msgstr[1] "En yeni {n} yedek saklanıyor."
+
+#: ui/pages/backups_page.cpp
+msgid "Keeping all backups."
+msgstr "Tüm yedekler saklanıyor."
+
+#: ui/pages/backups_page.cpp
+msgid "Change in Settings"
+msgstr "Ayarlar'da değiştir"
+
+#: ui/pages/backups_page.cpp
+msgid "Restoring"
+msgstr "Geri yükleniyor"
+
+#: ui/pages/backups_page.cpp
+msgid "Deleting"
+msgstr "Siliniyor"
+
+#: ui/pages/backups_page.cpp
+msgid "Restore"
+msgstr "Geri yükle"
+
+#: ui/pages/backups_page.cpp
+msgid "Latest"
+msgstr "En yeni"
+
+#: ui/pages/backups_page.cpp
+msgid "Delete backup"
+msgstr "Yedeği sil"
+
+#: ui/pages/backups_page.cpp
+msgid "More actions"
+msgstr "Diğer işlemler"
+
+#: ui/pages/backups_page.cpp
+msgid "Restore this backup?"
+msgstr "Bu yedek geri yüklensin mi?"
+
+#: ui/pages/backups_page.cpp
+msgid "Created"
+msgstr "Oluşturulma"
+
+#: ui/pages/backups_page.cpp
+msgid "Contents"
+msgstr "İçerik"
+
+#: ui/pages/backups_page.cpp
+msgid "The files and settings saved in this backup are put back where they were. Files that are there now with the same names are replaced."
+msgstr "Bu yedekte saklanan dosyalar ve ayarlar eski yerlerine konur. Şu anda orada bulunan aynı adlı dosyaların yerine geçerler."
+
+#: ui/pages/backups_page.cpp
+msgid "Steam is running"
+msgstr "Steam çalışıyor"
+
+#: ui/pages/backups_page.cpp
+msgid "Close Steam before you restore. A running Steam can write over the restored files."
+msgstr "Geri yüklemeden önce Steam'i kapatın. Çalışan bir Steam, geri yüklenen dosyaların üzerine yazabilir."
+
+#: ui/pages/backups_page.cpp
+msgid "Keep Steam closed until the restore has finished."
+msgstr "Geri yükleme bitene kadar Steam'i kapalı tutun."
+
+#: ui/pages/backups_page.cpp
+msgid "The backup from {time} ({contents}) is deleted from disk. You cannot restore it afterwards."
+msgstr "{time} tarihli yedek ({contents}) diskten silinir. Sildikten sonra onu geri yükleyemezsiniz."
+
+#: ui/pages/backups_page.cpp
+msgid "Delete this backup?"
+msgstr "Bu yedek silinsin mi?"
+
+#: ui/pages/backups_page.cpp
+msgid "Every cleanup with \"Back up first\" on saves what it removes. Restore a backup to put those files and settings back."
+msgstr "\"Önce yedekle\" açıkken yapılan her temizlik, kaldırdıklarını saklar. Bu dosyaları ve ayarları geri getirmek için bir yedeği geri yükleyin."
+
+#: ui/pages/backups_page.cpp
+msgid "Open folder"
+msgstr "Klasörü aç"
+
+#: ui/pages/backups_page.cpp
+msgid "No backups folder yet"
+msgstr "Henüz yedek klasörü yok"
+
+#: ui/pages/backups_page.cpp
+msgid "Refresh the list"
+msgstr "Listeyi yenile"
+
+#: ui/pages/backups_page.cpp
+msgid "Check that the folder can be read, then try again."
+msgstr "Klasörün okunabildiğini kontrol edip tekrar deneyin."
+
+#: ui/pages/backups_page.cpp
+msgid "The backups could not be listed"
+msgstr "Yedekler listelenemedi"
+
+#: ui/pages/backups_page.cpp
+msgid "No backups yet"
+msgstr "Henüz yedek yok"
+
+#: ui/pages/backups_page.cpp
+msgid "A backup is made each time a cleanup runs with \"Back up first\" on. Restore points then show up here."
+msgstr "\"Önce yedekle\" açıkken yapılan her temizlikte bir yedek alınır. Geri yükleme noktaları o zaman burada görünür."
+
+#: ui/pages/cleanup_details.cpp
+#: ui/pages/settings_widgets.cpp
+msgid "Copy path"
+msgstr "Yolu kopyala"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Path copied"
+msgstr "Yol kopyalandı"
+
+#: ui/pages/cleanup_details.cpp
+msgid "The path no longer exists"
+msgstr "Bu yol artık yok"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Exclude this path from cleanups"
+msgstr "Bu yolu temizlikten hariç tut"
+
+#: ui/pages/cleanup_details.cpp
+msgid "Exclude this registry value from cleanups"
+msgstr "Bu kayıt defteri değerini temizlikten hariç tut"
+
+#: ui/pages/cleanup_details.cpp
+msgid "{size} in {n} file."
+msgid_plural "{size} in {n} files."
+msgstr[0] "{n} dosyada {size}."
+msgstr[1] "{n} dosyada {size}."
+
+#: ui/pages/cleanup_details.cpp
+msgid "Right-click an item to copy its path, show it in Explorer or exclude it from cleanups."
+msgstr "Bir öğenin yolunu kopyalamak, öğeyi Dosya Gezgini'nde göstermek veya temizlikten hariç tutmak için sağ tıklayın."
+
+#: ui/pages/cleanup_details.cpp
+msgid "No items of the chosen kinds. Turn a filter chip back on."
+msgstr "Seçilen türlerde öğe yok. Bir filtreyi yeniden açın."
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Measuring the cleanup plan"
+msgstr "Temizlik planı hesaplanıyor"
+
+#: ui/pages/cleanup_jobs.cpp
+#: ui/pages/exclusions_page.cpp
+msgid "Registry"
+msgstr "Kayıt defteri"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Settings file edits"
+msgstr "Ayar dosyası değişiklikleri"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "File"
+msgstr "Dosya"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Registry value"
+msgstr "Kayıt defteri değeri"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Registry key"
+msgstr "Kayıt defteri anahtarı"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Clear registry value"
+msgstr "Kayıt defteri değerini boşalt"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Set registry value"
+msgstr "Kayıt defteri değerini ayarla"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Remove entry"
+msgstr "Girdiyi kaldır"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Set entry"
+msgstr "Girdiyi ayarla"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cookies"
+msgstr "Çerezler"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleaning"
+msgstr "Temizleniyor"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "The backup folder could not be created, so nothing was removed."
+msgstr "Yedek klasörü oluşturulamadı, bu yüzden hiçbir şey kaldırılmadı."
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleanup finished"
+msgstr "Temizlik bitti"
+
+#: ui/pages/cleanup_jobs.cpp
+msgid "Cleanup finished with errors"
+msgstr "Temizlik hatalarla bitti"
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} öğe"
+msgstr[1] "{n} öğe"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Clean {n} item"
+msgid_plural "Clean {n} items"
+msgstr[0] "{n} öğeyi temizle"
+msgstr[1] "{n} öğeyi temizle"
+
+#: ui/pages/cleanup_page.cpp
+msgid "The game saves of {n} account are included."
+msgid_plural "The game saves of {n} accounts are included."
+msgstr[0] "{n} hesabın oyun kayıtları dahil."
+msgstr[1] "{n} hesabın oyun kayıtları dahil."
+
+#: ui/pages/cleanup_page.cpp
+msgid "A backup is saved in Backups, so you can restore everything."
+msgstr "Yedekler sayfasına bir yedek kaydedilir, böylece her şeyi geri yükleyebilirsiniz."
+
+#: ui/pages/cleanup_page.cpp
+msgid "No backup is made, so this cannot be undone."
+msgstr "Yedek alınmaz, bu yüzden bu işlem geri alınamaz."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Removes saves of the games you pick. You stay signed in."
+msgstr "Seçtiğiniz oyunların kayıtlarını kaldırır. Oturumunuz açık kalır."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Signs accounts out and removes their saves."
+msgstr "Hesapların oturumunu kapatır ve oyun kayıtlarını kaldırır."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Signs accounts out. Game saves stay."
+msgstr "Hesapların oturumunu kapatır. Oyun kayıtları kalır."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Removes local game saves. You stay signed in."
+msgstr "Yerel oyun kayıtlarını kaldırır. Oturumunuz açık kalır."
+
+#: ui/pages/cleanup_page.cpp
+msgid "You stay signed in. Game saves stay."
+msgstr "Oturumunuz açık kalır. Oyun kayıtları kalır."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Profile"
+msgstr "Profil"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Modified"
+msgstr "Değiştirildi"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Reset to profile"
+msgstr "Profile geri dön"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for {affected} of {n} account."
+msgid_plural "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for {affected} of {n} accounts."
+msgstr[0] "{n} hesaptan {affected} tanesinde oyun kayıtları ve ayarları, kontrolcü düzenleri, ekran görüntüleri ve kütüphanedeki Steam dışı oyunlar kaldırılır."
+msgstr[1] "{n} hesaptan {affected} tanesinde oyun kayıtları ve ayarları, kontrolcü düzenleri, ekran görüntüleri ve kütüphanedeki Steam dışı oyunlar kaldırılır."
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} excluded account is kept."
+msgid_plural "{n} excluded accounts are kept."
+msgstr[0] "Hariç tutulan {n} hesap korunur."
+msgstr[1] "Hariç tutulan {n} hesap korunur."
+
+#: ui/pages/cleanup_page.cpp
+msgid "No account is excluded yet."
+msgstr "Henüz hariç tutulan hesap yok."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Game saves and settings, controller layouts, screenshots and non-Steam games in the library are removed for every account that is not excluded."
+msgstr "Hariç tutulmayan tüm hesaplarda oyun kayıtları ve ayarları, kontrolcü düzenleri, ekran görüntüleri ve kütüphanedeki Steam dışı oyunlar kaldırılır."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Full Wipe removes personal data"
+msgstr "Tam silme kişisel verileri kaldırır"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Edit exclusions"
+msgstr "Hariç tutulanları düzenle"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Games to reset"
+msgstr "Sıfırlanacak oyunlar"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Only the saves and settings of these games are removed, for every account that is not excluded."
+msgstr "Hariç tutulmayan tüm hesaplarda yalnızca bu oyunların kayıtları ve ayarları kaldırılır."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Known games"
+msgstr "Bilinen oyunlar"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Other AppIDs"
+msgstr "Diğer AppID'ler"
+
+#: ui/pages/cleanup_page.cpp
+msgid "None chosen"
+msgstr "Seçilmedi"
+
+#: ui/pages/cleanup_page.cpp
+msgid "\"{entry}\" is not an AppID. Use digits only."
+msgstr "\"{entry}\" bir AppID değil. Yalnızca rakam kullanın."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Type an AppID, then Enter"
+msgstr "Bir AppID yazıp Enter'a basın"
+
+#: ui/pages/cleanup_page.cpp
+msgid "The number in the game's store address, for example 730."
+msgstr "Oyunun mağaza adresindeki sayı, örneğin 730."
+
+#: ui/pages/cleanup_page.cpp
+msgid "{n} item ({size}) will be removed."
+msgid_plural "{n} items ({size}) will be removed."
+msgstr[0] "{n} öğe ({size}) kaldırılacak."
+msgstr[1] "{n} öğe ({size}) kaldırılacak."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Steam and any running games are closed first."
+msgstr "Önce Steam ve çalışan oyunlar kapatılır."
+
+#: ui/pages/cleanup_page.cpp
+msgid "Run Full Wipe?"
+msgstr "Tam silme yapılsın mı?"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Clean without a backup?"
+msgstr "Yedeksiz temizlensin mi?"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Keep everything"
+msgstr "Her şeyi koru"
+
+#: ui/pages/cleanup_page.cpp
+msgid "Pick how much to remove, see what it frees, then clean."
+msgstr "Ne kadarının kaldırılacağını seçin, ne kadar yer açılacağını görün, sonra temizleyin."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the restore to finish first."
+msgstr "Önce geri yüklemenin bitmesini bekleyin."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the backup to be deleted first."
+msgstr "Önce yedeğin silinmesini bekleyin."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Wait for the config install to finish first."
+msgstr "Önce yapılandırmanın yüklenmesini bekleyin."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Back up first"
+msgstr "Önce yedekle"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The newest {n} backup is kept."
+msgid_plural "The newest {n} backups are kept."
+msgstr[0] "En yeni {n} yedek saklanır."
+msgstr[1] "En yeni {n} yedek saklanır."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "{n} item will be removed."
+msgid_plural "{n} items will be removed."
+msgstr[0] "{n} öğe kaldırılacak."
+msgstr[1] "{n} öğe kaldırılacak."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "This deletes {n} file."
+msgid_plural "This deletes {n} files."
+msgstr[0] "Bu işlem {n} dosyayı siler."
+msgstr[1] "Bu işlem {n} dosyayı siler."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Cleaning {done} of {total}"
+msgstr "Temizleniyor: {done} / {total}"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Making the backup"
+msgstr "Yedek alınıyor"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Closing Steam"
+msgstr "Steam kapatılıyor"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Keep the app open until the cleanup finishes. Steam stays closed until you start it."
+msgstr "Temizlik bitene kadar uygulamayı açık tutun. Steam siz başlatana kadar kapalı kalır."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The cleanup did not finish"
+msgstr "Temizlik tamamlanamadı"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Open Backups"
+msgstr "Yedekler'i aç"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Freed {size}"
+msgstr "{size} yer açıldı"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Removed {n} item."
+msgid_plural "Removed {n} items."
+msgstr[0] "{n} öğe kaldırıldı."
+msgstr[1] "{n} öğe kaldırıldı."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "A backup of everything removed is in Backups."
+msgstr "Kaldırılan her şeyin yedeği Yedekler sayfasında."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "No backup was made for this cleanup."
+msgstr "Bu temizlik için yedek alınmadı."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "{failed} of {n} item could not be removed"
+msgid_plural "{failed} of {n} items could not be removed"
+msgstr[0] "{n} öğeden {failed} tanesi kaldırılamadı"
+msgstr[1] "{n} öğeden {failed} tanesi kaldırılamadı"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Removed {n} item and freed {size}."
+msgid_plural "Removed {n} items and freed {size}."
+msgstr[0] "{n} öğe kaldırıldı ve {size} yer açıldı."
+msgstr[1] "{n} öğe kaldırıldı ve {size} yer açıldı."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Close any program that uses the remaining items and clean again."
+msgstr "Kalan öğeleri kullanan programları kapatıp yeniden temizleyin."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Failure messages"
+msgstr "Hata iletileri"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Copy messages"
+msgstr "İletileri kopyala"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Clean"
+msgstr "Temizle"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Review items"
+msgstr "Öğeleri incele"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Nothing is selected"
+msgstr "Hiçbir şey seçilmedi"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Pick a profile above, or tick items under What gets removed."
+msgstr "Yukarıdan bir profil seçin veya \"Kaldırılacak öğeler\" bölümünde öğeleri işaretleyin."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Choose games to reset"
+msgstr "Sıfırlanacak oyunları seçin"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Game Reset only removes the saves of the games you pick under Games to reset."
+msgstr "Oyun sıfırlama yalnızca \"Sıfırlanacak oyunlar\" bölümünde seçtiğiniz oyunların kayıtlarını kaldırır."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Could not measure the cleanup"
+msgstr "Temizlik hesaplanamadı"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Measuring the ticked items"
+msgstr "İşaretli öğeler hesaplanıyor"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Already clean"
+msgstr "Zaten temiz"
+
+#: ui/pages/cleanup_summary.cpp
+msgid "The ticked items are already gone, or everything they cover is excluded."
+msgstr "İşaretli öğeler zaten yok veya kapsadıkları her şey hariç tutulmuş."
+
+#: ui/pages/cleanup_summary.cpp
+msgid "Updating for the new selection"
+msgstr "Yeni seçime göre güncelleniyor"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Caches"
+msgstr "Önbellekler"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Logs"
+msgstr "Günlükler"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Crash reports"
+msgstr "Çökme raporları"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Web data and cookies"
+msgstr "Web verileri ve çerezler"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Sign-in and account data"
+msgstr "Giriş ve hesap verileri"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Controller layouts"
+msgstr "Kontrolcü düzenleri"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Saves and personal files"
+msgstr "Oyun kayıtları ve kişisel dosyalar"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Temporary files Steam downloads or rebuilds when it needs them."
+msgstr "Steam'in gerektiğinde indirdiği veya yeniden oluşturduğu geçici dosyalar."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Records of what Steam did. Steam writes new ones."
+msgstr "Steam'in yaptıklarının kayıtları. Steam yenilerini yazar."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Files left behind when Steam or a game crashed. Nothing you use is lost."
+msgstr "Steam veya bir oyun çöktüğünde geride kalan dosyalar. Kullandığınız hiçbir şey kaybolmaz."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Caches of Steam's built-in browser, which Steam rebuilds, and Steam cookies in your browsers."
+msgstr "Steam'in yerleşik tarayıcısının önbellekleri (Steam bunları yeniden oluşturur) ve tarayıcılarınızdaki Steam çerezleri."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Remembered accounts, sign-in tokens and account settings. Removing them signs accounts out."
+msgstr "Hatırlanan hesaplar, giriş token'ları ve hesap ayarları. Bunları kaldırmak hesapların oturumunu kapatır."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Your Steam Input layouts. Steam does not rebuild them; only Steam Cloud copies come back."
+msgstr "Steam Input düzenleriniz. Steam bunları yeniden oluşturmaz, yalnızca Steam Cloud'daki kopyalar geri gelir."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Local saves, screenshots and install records. Steam does not rebuild them."
+msgstr "Yerel oyun kayıtları, ekran görüntüleri ve yükleme bilgileri. Steam bunları yeniden oluşturmaz."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Nothing found"
+msgstr "Hiçbir şey bulunamadı"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "{ticked} of {total}"
+msgstr "{ticked} / {total}"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "{ticked} of {n} item ticked."
+msgid_plural "{ticked} of {n} items ticked."
+msgstr[0] "{n} öğeden {ticked} tanesi işaretli."
+msgstr[1] "{n} öğeden {ticked} tanesi işaretli."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Open a group to change single items."
+msgstr "Öğeleri tek tek değiştirmek için bir grubu açın."
+
+#: ui/pages/cleanup_targets.cpp
+msgid "What gets removed"
+msgstr "Kaldırılacak öğeler"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Search items by name or description"
+msgstr "Öğeleri ada veya açıklamaya göre ara"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "No item matches the search"
+msgstr "Aramayla eşleşen öğe yok"
+
+#: ui/pages/cleanup_targets.cpp
+msgid "Items are matched by name and description."
+msgstr "Öğelerin adlarında ve açıklamalarında aranır."
+
+#: ui/pages/cleanup_targets.cpp
+#: ui/pages/settings_page.cpp
+msgid "Clear search"
+msgstr "Aramayı temizle"
+
+#: ui/pages/configs_page.cpp
+msgid "Config files (*.cfg)"
+msgstr "Yapılandırma dosyaları (*.cfg)"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a config file"
+msgstr "Yapılandırma dosyası içe aktar"
+
+#: ui/pages/configs_page.cpp
+msgid "No autoexec configs yet"
+msgstr "Henüz autoexec yapılandırması yok"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a .cfg file to keep it here. You can then install it into any supported Source game, for example as the autoexec.cfg that runs at every launch."
+msgstr "Burada tutmak için bir .cfg dosyası içe aktarın. Ardından onu desteklenen herhangi bir Source oyununa yükleyebilirsiniz, örneğin her açılışta çalışan autoexec.cfg olarak."
+
+#: ui/pages/configs_page.cpp
+msgid "Video settings (*.txt)"
+msgstr "Video ayarları (*.txt)"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a CS2 video settings file"
+msgstr "CS2 video ayarları dosyası içe aktar"
+
+#: ui/pages/configs_page.cpp
+msgid "No video settings files yet"
+msgstr "Henüz video ayarları dosyası yok"
+
+#: ui/pages/configs_page.cpp
+msgid "Import a cs2_video.txt to keep it here. You can then install it into the CS2 settings of one or more Steam accounts on this PC."
+msgstr "Burada tutmak için bir cs2_video.txt içe aktarın. Ardından onu bu bilgisayardaki bir veya daha fazla Steam hesabının CS2 ayarlarına yükleyebilirsiniz."
+
+#: ui/pages/configs_page.cpp
+msgid "The file could not be opened."
+msgstr "Dosya açılamadı."
+
+#: ui/pages/configs_page.cpp
+msgid "{game} was closed first."
+msgstr "Önce {game} kapatıldı."
+
+#: ui/pages/configs_page.cpp
+msgid "The previous file was kept as {file}."
+msgstr "Önceki dosya {file} adıyla saklandı."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed {file} to {game}"
+msgstr "{file}, {game} oyununa yüklendi"
+
+#: ui/pages/configs_page.cpp
+msgid "The installed file is gone"
+msgstr "Yüklenen dosya artık yok"
+
+#: ui/pages/configs_page.cpp
+msgid "It was moved or deleted after the install."
+msgstr "Yüklendikten sonra taşınmış veya silinmiş."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed cs2_video.txt to {n} account"
+msgid_plural "Installed cs2_video.txt to {n} accounts"
+msgstr[0] "cs2_video.txt {n} hesaba yüklendi"
+msgstr[1] "cs2_video.txt {n} hesaba yüklendi"
+
+#: ui/pages/configs_page.cpp
+msgid "Enter a file name."
+msgstr "Bir dosya adı girin."
+
+#: ui/pages/configs_page.cpp
+msgid "A file name cannot contain / \\ < > : \" | ? *"
+msgstr "Dosya adında şunlar bulunamaz: / \\ < > : \" | ? *"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was imported"
+msgstr "Hiçbir şey içe aktarılmadı"
+
+#: ui/pages/configs_page.cpp
+msgid "The app runs in read-only mode."
+msgstr "Uygulama salt okunur modda çalışıyor."
+
+#: ui/pages/configs_page.cpp
+msgid "Could not import {file}"
+msgstr "{file} içe aktarılamadı"
+
+#: ui/pages/configs_page.cpp
+msgid "The file could not be copied into the library. The log has the reason."
+msgstr "Dosya kitaplığa kopyalanamadı. Nedeni günlükte."
+
+#: ui/pages/configs_page.cpp
+msgid "Imported {file}"
+msgstr "{file} içe aktarıldı"
+
+#: ui/pages/configs_page.cpp
+msgid "The library already had a file named {file}."
+msgstr "Kitaplıkta {file} adlı bir dosya zaten vardı."
+
+#: ui/pages/configs_page.cpp
+msgid "Imported as {file}"
+msgstr "{file} adıyla içe aktarıldı"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was deleted"
+msgstr "Hiçbir şey silinmedi"
+
+#: ui/pages/configs_page.cpp
+msgid "Could not delete {file}"
+msgstr "{file} silinemedi"
+
+#: ui/pages/configs_page.cpp
+msgid "The file is in use or already gone."
+msgstr "Dosya kullanımda veya zaten yok."
+
+#: ui/pages/configs_page.cpp
+msgid "Deleted {file}"
+msgstr "{file} silindi"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was installed"
+msgstr "Hiçbir şey yüklenmedi"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "Installing {file} to {game}"
+msgstr "{file}, {game} oyununa yükleniyor"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "The install stopped: {error}"
+msgstr "Yükleme durdu: {error}"
+
+#. message
+#: ui/pages/configs_page.cpp
+msgid "Installing video settings to {n} account"
+msgid_plural "Installing video settings to {n} accounts"
+msgstr[0] "Video ayarları {n} hesaba yükleniyor"
+msgstr[1] "Video ayarları {n} hesaba yükleniyor"
+
+#: ui/pages/configs_page.cpp
+msgid "The account is no longer in Steam's userdata."
+msgstr "Hesap artık Steam'in userdata klasöründe yok."
+
+#: ui/pages/configs_page.cpp
+#: core/autoexec.cpp
+msgid "The library file is missing."
+msgstr "Kitaplıktaki dosya yok."
+
+#: ui/pages/configs_page.cpp
+msgid "Saved configs"
+msgstr "Kayıtlı yapılandırmalar"
+
+#: ui/pages/configs_page.cpp
+msgid "Import file"
+msgstr "Dosya içe aktar"
+
+#: ui/pages/configs_page.cpp
+msgid "Cannot read this file"
+msgstr "Bu dosya okunamıyor"
+
+#: ui/pages/configs_page.cpp
+msgid "Delete {file}"
+msgstr "{file} dosyasını sil"
+
+#: ui/pages/configs_page.cpp
+msgid "The library file is gone"
+msgstr "Kitaplıktaki dosya artık yok"
+
+#: ui/pages/configs_page.cpp
+msgid "The preview needs the file's text."
+msgstr "Önizleme için dosyanın metni gerekir."
+
+#: ui/pages/configs_page.cpp
+msgid "This file is empty"
+msgstr "Bu dosya boş"
+
+#: ui/pages/configs_page.cpp
+msgid "{n} line, {size}"
+msgid_plural "{n} lines, {size}"
+msgstr[0] "{n} satır, {size}"
+msgstr[1] "{n} satır, {size}"
+
+#: ui/pages/configs_page.cpp
+msgid "Preview"
+msgstr "Önizleme"
+
+#: ui/pages/configs_page.cpp
+msgid "Showing the first {shown} of {total}. Install copies the whole file."
+msgstr "{total} boyutundaki dosyanın ilk {shown} kadarı gösteriliyor. \"Yükle\" dosyanın tamamını kopyalar."
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed"
+msgstr "Yükleme başarısız oldu"
+
+#: ui/pages/configs_page.cpp
+msgid "Game"
+msgstr "Oyun"
+
+#: ui/pages/configs_page.cpp
+msgid "File name"
+msgstr "Dosya adı"
+
+#: ui/pages/configs_page.cpp
+msgid "Not installed"
+msgstr "Yüklü değil"
+
+#: ui/pages/configs_page.cpp
+msgid "Not found in any Steam library."
+msgstr "Hiçbir Steam kütüphanesinde bulunamadı."
+
+#: ui/pages/configs_page.cpp
+msgid "In the game's cfg folder"
+msgstr "Oyunun cfg klasöründe"
+
+#: ui/pages/configs_page.cpp
+msgid "Use autoexec.cfg to run it at every launch, or another name and exec it from the console."
+msgstr "Her açılışta çalışması için autoexec.cfg adını kullanın veya başka bir ad verip konsoldan exec ile çalıştırın."
+
+#: ui/pages/configs_page.cpp
+msgid "Install to {game}"
+msgstr "{game} oyununa yükle"
+
+#: ui/pages/configs_page.cpp
+msgid "Installing. {game} is closed first if it is running, which can take a few seconds."
+msgstr "Yükleniyor. {game} çalışıyorsa önce kapatılır, bu birkaç saniye sürebilir."
+
+#: ui/pages/configs_page.cpp
+msgid "The file cannot be read, so it cannot be installed."
+msgstr "Dosya okunamıyor, bu yüzden yüklenemez."
+
+#: ui/pages/configs_page.cpp
+msgid "Install {game} with Steam first, or pick another game."
+msgstr "Önce Steam ile {game} oyununu yükleyin veya başka bir oyun seçin."
+
+#: ui/pages/configs_page.cpp
+msgid "Fix the file name to install."
+msgstr "Yüklemek için dosya adını düzeltin."
+
+#: ui/pages/configs_page.cpp
+msgid "{game} is closed first if it is running."
+msgstr "{game} çalışıyorsa önce kapatılır."
+
+#: ui/pages/configs_page.cpp
+msgid "An existing {file} is kept as a backup copy next to it."
+msgstr "Zaten bir {file} varsa yanında yedek kopya olarak saklanır."
+
+#: ui/pages/configs_page.cpp
+msgid "No accounts found in Steam's userdata"
+msgstr "Steam'in userdata klasöründe hesap bulunamadı"
+
+#: ui/pages/configs_page.cpp
+msgid "Sign in to Steam once with the account, then re-detect Steam in Settings."
+msgstr "Hesapla bir kez Steam'e giriş yapın, ardından Ayarlar'da Steam'i yeniden algılayın."
+
+#: ui/pages/configs_page.cpp
+msgid "Filter accounts"
+msgstr "Hesapları filtrele"
+
+#: ui/pages/configs_page.cpp
+msgid "Each account starts CS2 with these video settings."
+msgstr "Her hesap CS2'yi bu video ayarlarıyla başlatır."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed to {n} account"
+msgid_plural "Installed to {n} accounts"
+msgstr[0] "{n} hesaba yüklendi"
+msgstr[1] "{n} hesaba yüklendi"
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed for the account"
+msgstr "Hesaba yüklenemedi"
+
+#: ui/pages/configs_page.cpp
+msgid "Install failed for every account"
+msgstr "Hiçbir hesaba yüklenemedi"
+
+#: ui/pages/configs_page.cpp
+msgid "Nothing was changed. The reason is listed per account below."
+msgstr "Hiçbir şey değiştirilmedi. Nedeni aşağıda her hesap için yazıyor."
+
+#: ui/pages/configs_page.cpp
+msgid "Installed to {done} of {n} account"
+msgid_plural "Installed to {done} of {n} accounts"
+msgstr[0] "{n} hesaptan {done} tanesine yüklendi"
+msgstr[1] "{n} hesaptan {done} tanesine yüklendi"
+
+#: ui/pages/configs_page.cpp
+msgid "The failed accounts keep their old settings. The reason is listed below."
+msgstr "Başarısız olan hesaplar eski ayarlarını korur. Nedeni aşağıda yazıyor."
+
+#: ui/pages/configs_page.cpp
+msgid "{account}: installed"
+msgstr "{account}: yüklendi"
+
+#: ui/pages/configs_page.cpp
+msgid "{account}: failed"
+msgstr "{account}: başarısız"
+
+#: ui/pages/configs_page.cpp
+msgid "Install"
+msgstr "Yükle"
+
+#: ui/pages/configs_page.cpp
+msgid "Install to {n} account"
+msgid_plural "Install to {n} accounts"
+msgstr[0] "{n} hesaba yükle"
+msgstr[1] "{n} hesaba yükle"
+
+#: ui/pages/configs_page.cpp
+msgid "There is no account to install to."
+msgstr "Yüklenecek hesap yok."
+
+#: ui/pages/configs_page.cpp
+msgid "Tick at least one account to install to."
+msgstr "Yüklemek için en az bir hesabı işaretleyin."
+
+#: ui/pages/configs_page.cpp
+msgid "Each account's current video settings are kept as a backup copy."
+msgstr "Her hesabın geçerli video ayarları yedek kopya olarak saklanır."
+
+#: ui/pages/configs_page.cpp
+msgid "Select a config to preview and install it"
+msgstr "Önizlemek ve yüklemek için bir yapılandırma seçin"
+
+#: ui/pages/configs_page.cpp
+msgid "The list on the left holds your saved files."
+msgstr "Kayıtlı dosyalarınız soldaki listede."
+
+#: ui/pages/configs_page.cpp
+msgid "Delete {file}?"
+msgstr "{file} silinsin mi?"
+
+#: ui/pages/configs_page.cpp
+msgid "Removes {file} from the library."
+msgstr "{file} dosyasını kitaplıktan kaldırır."
+
+#: ui/pages/configs_page.cpp
+msgid "Removes {file} ({size}) from the library."
+msgstr "{file} ({size}) dosyasını kitaplıktan kaldırır."
+
+#: ui/pages/configs_page.cpp
+msgid "Copies you already installed into games or accounts stay where they are."
+msgstr "Oyunlara veya hesaplara daha önce yüklediğiniz kopyalar yerinde kalır."
+
+#: ui/pages/configs_page.cpp
+msgid "Delete"
+msgstr "Sil"
+
+#: ui/pages/configs_page.cpp
+msgid "Save your config files here, then install them into a game or a Steam account."
+msgstr "Yapılandırma dosyalarınızı burada saklayın, ardından bir oyuna veya Steam hesabına yükleyin."
+
+#: ui/pages/configs_page.cpp
+msgid "Autoexec"
+msgstr "Autoexec"
+
+#: ui/pages/configs_page.cpp
+msgid "CS2 video settings"
+msgstr "CS2 video ayarları"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Write the root as HKCU, HKLM, HKCR or HKU. The long name never matches."
+msgstr "Kökü HKCU, HKLM, HKCR veya HKU olarak yazın. Uzun ad hiçbir zaman eşleşmez."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Start with HKCU, HKLM, HKCR or HKU and a backslash."
+msgstr "HKCU, HKLM, HKCR veya HKU ve bir ters eğik çizgiyle başlayın."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add the key path after the root, for example HKCU\\Software\\Valve\\Steam."
+msgstr "Kökten sonra anahtarın yolunu ekleyin, örneğin HKCU\\Software\\Valve\\Steam."
+
+#: ui/pages/exclusions_page.cpp
+msgid "No paths are excluded."
+msgstr "Hariç tutulan yol yok."
+
+#: ui/pages/exclusions_page.cpp
+msgid "No registry entries are excluded."
+msgstr "Hariç tutulan kayıt defteri girdisi yok."
+
+#: ui/pages/exclusions_page.cpp
+msgid "A folder or file, for example C:\\Steam\\config\\mine"
+msgstr "Bir klasör veya dosya, örneğin C:\\Steam\\config\\mine"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Choose a folder to exclude"
+msgstr "Hariç tutulacak klasörü seçin"
+
+#: ui/pages/exclusions_page.cpp
+msgid "HKCU\\Software\\Valve\\Steam\\Users\\<id> or KEY::VALUE"
+msgstr "HKCU\\Software\\Valve\\Steam\\Users\\<id> veya KEY::VALUE"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Remove this path"
+msgstr "Bu yolu kaldır"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Remove this entry"
+msgstr "Bu girdiyi kaldır"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add path"
+msgstr "Yol ekle"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Add entry"
+msgstr "Girdi ekle"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Accounts not on this PC"
+msgstr "Bu bilgisayarda olmayanlar"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keep Steam Guard files"
+msgstr "Steam Guard dosyalarını koru"
+
+#: ui/pages/exclusions_page.cpp
+msgid "\"{name}\" is not a Steam ID: it has {n} digit, not 17."
+msgid_plural "\"{name}\" is not a Steam ID: it has {n} digits, not 17."
+msgstr[0] "\"{name}\" bir Steam ID değil: 17 değil, {n} basamaklı."
+msgstr[1] "\"{name}\" bir Steam ID değil: 17 değil, {n} basamaklı."
+
+#: ui/pages/exclusions_page.cpp
+msgid "\"{name}\" is not a Steam ID: use digits only."
+msgstr "\"{name}\" bir Steam ID değil: yalnızca rakam kullanın."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Accounts to keep"
+msgstr "Korunacak hesaplar"
+
+#: ui/pages/exclusions_page.cpp
+msgid "A kept account keeps its sign-in entry, its files and its Steam settings through every cleanup."
+msgstr "Korunan bir hesabın giriş kaydı, dosyaları ve Steam ayarları hiçbir temizlikte kaldırılmaz."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Steam was found, but no account has signed in on it."
+msgstr "Steam bulundu ama hiçbir hesapla giriş yapılmamış."
+
+#: ui/pages/exclusions_page.cpp
+msgid "No Steam accounts were detected on this PC."
+msgstr "Bu bilgisayarda Steam hesabı algılanmadı."
+
+#: ui/pages/exclusions_page.cpp
+msgid "signed in last"
+msgstr "son giriş yapan"
+
+#: ui/pages/exclusions_page.cpp
+msgid "For accounts that never signed in here."
+msgstr "Burada hiç giriş yapmamış hesaplar için."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Type a Steam ID, then press Enter"
+msgstr "Bir Steam ID yazıp Enter'a basın"
+
+#: ui/pages/exclusions_page.cpp
+msgid "A Steam ID has 17 digits and starts with 7656."
+msgstr "Steam ID 17 basamaklıdır ve 7656 ile başlar."
+
+#: ui/pages/exclusions_page.cpp
+msgid "What is kept for these accounts"
+msgstr "Bu hesaplar için neler korunur"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its sign-in entry in Steam's account list (loginusers.vdf)."
+msgstr "Steam'in hesap listesindeki giriş kaydı (loginusers.vdf)."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its userdata folder, with its Steam settings and game configs."
+msgstr "Steam ayarları ve oyun yapılandırmalarıyla birlikte userdata klasörü."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its Steam registry entries (HKCU\\Software\\Valve\\Steam\\Users)."
+msgstr "Steam kayıt defteri girdileri (HKCU\\Software\\Valve\\Steam\\Users)."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Its controller configs."
+msgstr "Kontrolcü yapılandırmaları."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Automatic sign-in (AutoLoginUser, RememberPassword, LastGameNameUsed), when it points at a kept account."
+msgstr "Korunan bir hesaba aitse otomatik giriş (AutoLoginUser, RememberPassword, LastGameNameUsed)."
+
+#: ui/pages/exclusions_page.cpp
+msgid "The Remote Play and recent players files (remoteclients.vdf, coplay), whenever any account is kept: they cannot be split per account."
+msgstr "Herhangi bir hesap korunuyorsa Remote Play ve son birlikte oynananlar dosyaları (remoteclients.vdf, coplay): bunlar hesaplara göre ayrılamaz."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Steam Guard files"
+msgstr "Steam Guard dosyaları"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Older Steam installs keep Steam Guard files (ssfn) that spare this PC the Steam Guard code. They are kept all together or not at all."
+msgstr "Eski Steam kurulumlarında, bu bilgisayarda Steam Guard kodu sorulmasını önleyen Steam Guard dosyaları (ssfn) bulunur. Ya hepsi birden korunur ya da hiçbiri."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Paths"
+msgstr "Yollar"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Files and folders a cleanup never removes. A folder keeps everything inside it. Upper and lower case do not matter."
+msgstr "Temizliğin hiçbir zaman kaldırmadığı dosya ve klasörler. Bir klasör, içindeki her şeyi korur. Büyük ve küçük harf fark etmez."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Registry keys and values a cleanup never removes. Write an entry in one of these forms:"
+msgstr "Temizliğin hiçbir zaman kaldırmadığı kayıt defteri anahtarları ve değerleri. Girdiyi şu biçimlerden biriyle yazın:"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keeps the key and everything below it."
+msgstr "Anahtarı ve altındaki her şeyi korur."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Keeps one value of that key."
+msgstr "O anahtarın tek bir değerini korur."
+
+#: ui/pages/exclusions_page.cpp
+#: ui/pages/settings_page.cpp
+msgid "{n} account"
+msgid_plural "{n} accounts"
+msgstr[0] "{n} hesap"
+msgstr[1] "{n} hesap"
+
+#: ui/pages/exclusions_page.cpp
+msgid "{n} path"
+msgid_plural "{n} paths"
+msgstr[0] "{n} yol"
+msgstr[1] "{n} yol"
+
+#: ui/pages/exclusions_page.cpp
+msgid "{n} registry entry"
+msgid_plural "{n} registry entries"
+msgstr[0] "{n} kayıt defteri girdisi"
+msgstr[1] "{n} kayıt defteri girdisi"
+
+#: ui/pages/exclusions_page.cpp
+msgid "Every cleanup leaves these alone. Nothing is kept yet."
+msgstr "Hiçbir temizlik bunlara dokunmaz. Henüz korunan bir şey yok."
+
+#: ui/pages/exclusions_page.cpp
+msgid "Every cleanup leaves these alone. Kept now: {list}."
+msgstr "Hiçbir temizlik bunlara dokunmaz. Şu anda korunanlar: {list}."
+
+#: ui/pages/settings_page.cpp
+msgid "Automation"
+msgstr "Otomasyon"
+
+#: ui/pages/settings_page.cpp
+msgid "Updates"
+msgstr "Güncellemeler"
+
+#: ui/pages/settings_page.cpp
+msgid "Steam"
+msgstr "Steam"
+
+#: ui/pages/settings_page.cpp
+msgid "Storage"
+msgstr "Depolama"
+
+#: ui/pages/settings_page.cpp
+msgid "System follows the Windows app mode."
+msgstr "\"Sistem\", Windows uygulama modunu izler."
+
+#: ui/pages/settings_page.cpp
+msgid "Accent color"
+msgstr "Vurgu rengi"
+
+#: ui/pages/settings_page.cpp
+msgid "Marks the selection, the main action and keyboard focus."
+msgstr "Seçimi, ana işlemi ve klavye odağını belirtir."
+
+#: ui/pages/settings_page.cpp
+msgid "Interface scale"
+msgstr "Arayüz ölçeği"
+
+#: ui/pages/settings_page.cpp
+msgid "Size of text and controls."
+msgstr "Metinlerin ve denetimlerin boyutu."
+
+#: ui/pages/settings_page.cpp
+msgid "Increase contrast"
+msgstr "Karşıtlığı artır"
+
+#: ui/pages/settings_page.cpp
+msgid "Makes dividers and control outlines easier to see."
+msgstr "Ayırıcıları ve denetim kenarlıklarını daha görünür yapar."
+
+#: ui/pages/settings_page.cpp
+msgid "App language"
+msgstr "Uygulama dili"
+
+#: ui/pages/settings_page.cpp
+msgid "Update translations"
+msgstr "Çevirileri güncelle"
+
+#: ui/pages/settings_page.cpp
+msgid "Fetches corrected texts from GitHub at launch and when you change the language. No account data is sent."
+msgstr "Açılışta ve dili değiştirdiğinizde düzeltilmiş metinleri GitHub'dan alır. Hesap verisi gönderilmez."
+
+#: ui/pages/settings_page.cpp
+msgid "The translations are AI generated and can contain mistakes. Fix a text for yourself and send it to the project."
+msgstr "Çeviriler yapay zekâ ile oluşturuldu ve hata içerebilir. Bir metni kendiniz için düzeltip projeye gönderin."
+
+#: ui/pages/settings_page.cpp
+msgid "Back up before cleaning"
+msgstr "Temizlemeden önce yedekle"
+
+#: ui/pages/settings_page.cpp
+msgid "The Cleanup page starts with its backup switch on, so a cleanup can be undone."
+msgstr "Temizlik sayfası yedekleme anahtarı açık olarak gelir, böylece temizlik geri alınabilir."
+
+#: ui/pages/settings_page.cpp
+msgid "Confirm before a Full Wipe"
+msgstr "Tam silme öncesinde sor"
+
+#: ui/pages/settings_page.cpp
+msgid "Asks first, because a Full Wipe deletes the saved data of every account that is not kept."
+msgstr "Önce sorar, çünkü Tam silme korunmayan her hesabın kayıtlı verilerini siler."
+
+#: ui/pages/settings_page.cpp
+msgid "Backups to keep"
+msgstr "Saklanacak yedekler"
+
+#: ui/pages/settings_page.cpp
+msgid "When a cleanup makes a new backup, the oldest backups beyond this number are deleted."
+msgstr "Bir temizlik yeni yedek aldığında, bu sayıyı aşan en eski yedekler silinir."
+
+#: ui/pages/settings_page.cpp
+msgid "Run Quick Clean when I sign in"
+msgstr "Oturum açınca Hızlı temizlik yap"
+
+#: ui/pages/settings_page.cpp
+msgid "Each time you sign in to Windows, Quick Clean runs without opening a window and makes a backup first. Uses a Windows Task Scheduler task."
+msgstr "Windows'ta her oturum açtığınızda Hızlı temizlik pencere açmadan çalışır ve önce yedek alır. Windows Görev Zamanlayıcı'daki bir görevi kullanır."
+
+#: ui/pages/settings_page.cpp
+msgid "Check for updates at startup"
+msgstr "Açılışta güncellemeleri denetle"
+
+#: ui/pages/settings_page.cpp
+msgid "Tells you when a newer version is out. Sends one request to GitHub when the app starts, nothing else."
+msgstr "Daha yeni bir sürüm çıktığında bildirir. Uygulama açılırken GitHub'a tek bir istek gönderir, başka bir şey göndermez."
+
+#: ui/pages/settings_page.cpp
+msgid "Installed version"
+msgstr "Yüklü sürüm"
+
+#: ui/pages/settings_page.cpp
+msgid "Compared with the latest release on GitHub."
+msgstr "GitHub'daki en son sürümle karşılaştırılır."
+
+#: ui/pages/settings_page.cpp
+msgid "Skipped version"
+msgstr "Atlanan sürüm"
+
+#: ui/pages/settings_page.cpp
+msgid "The update notice stays hidden for this release."
+msgstr "Bu sürüm için güncelleme bildirimi gizli kalır."
+
+#: ui/pages/settings_page.cpp
+msgid "Status"
+msgstr "Durum"
+
+#: ui/pages/settings_page.cpp
+msgid "Re-detect after you move Steam or add a library folder."
+msgstr "Steam'i taşıdıktan veya kütüphane klasörü ekledikten sonra yeniden algılayın."
+
+#: ui/pages/settings_page.cpp
+msgid "Install folder"
+msgstr "Yükleme klasörü"
+
+#: ui/pages/settings_page.cpp
+msgid "Account data folder"
+msgstr "Hesap verileri klasörü"
+
+#: ui/pages/settings_page.cpp
+msgid "Library folders"
+msgstr "Kütüphane klasörleri"
+
+#: ui/pages/settings_page.cpp
+msgid "Portable mode"
+msgstr "Taşınabilir mod"
+
+#: ui/pages/settings_page.cpp
+msgid "Keeps settings and backups next to the app. To turn it on, put a file named portable.flag next to the exe and restart."
+msgstr "Ayarları ve yedekleri uygulamanın yanında tutar. Açmak için exe dosyasının yanına portable.flag adlı bir dosya koyup uygulamayı yeniden başlatın."
+
+#: ui/pages/settings_page.cpp
+msgid "Settings folder"
+msgstr "Ayar klasörü"
+
+#: ui/pages/settings_page.cpp
+msgid "Your settings, exclusions and window layout."
+msgstr "Ayarlarınız, hariç tuttuklarınız ve pencere düzeni."
+
+#: ui/pages/settings_page.cpp
+msgid "Data folder"
+msgstr "Veri klasörü"
+
+#: ui/pages/settings_page.cpp
+msgid "Backups and saved configs."
+msgstr "Yedekler ve kayıtlı yapılandırmalar."
+
+#: ui/pages/settings_page.cpp
+msgid "Log folder"
+msgstr "Günlük klasörü"
+
+#: ui/pages/settings_page.cpp
+msgid "Version"
+msgstr "Sürüm"
+
+#: ui/pages/settings_page.cpp
+msgid "Source code"
+msgstr "Kaynak kodu"
+
+#: ui/pages/settings_page.cpp
+msgid "Releases"
+msgstr "Sürümler"
+
+#: ui/pages/settings_page.cpp
+msgid "Purple"
+msgstr "Mor"
+
+#: ui/pages/settings_page.cpp
+msgid "Pink"
+msgstr "Pembe"
+
+#: ui/pages/settings_page.cpp
+msgid "Orange"
+msgstr "Turuncu"
+
+#: ui/pages/settings_page.cpp
+msgid "Yellow"
+msgstr "Sarı"
+
+#: ui/pages/settings_page.cpp
+msgid "Graphite"
+msgstr "Grafit"
+
+#: ui/pages/settings_page.cpp
+msgid "Default blue"
+msgstr "Varsayılan mavi"
+
+#: ui/pages/settings_page.cpp
+msgid "Find a text"
+msgstr "Metin bul"
+
+#: ui/pages/settings_page.cpp
+msgid "Keeps every backup"
+msgstr "Tüm yedekleri saklar"
+
+#: ui/pages/settings_page.cpp
+msgid "0 keeps every backup"
+msgstr "0 tüm yedekleri saklar"
+
+#: ui/pages/settings_page.cpp
+msgid "Reading the Task Scheduler"
+msgstr "Görev Zamanlayıcı okunuyor"
+
+#: ui/pages/settings_page.cpp
+msgid "Adding the sign-in task"
+msgstr "Oturum açma görevi ekleniyor"
+
+#: ui/pages/settings_page.cpp
+msgid "Quick Clean now runs when you sign in"
+msgstr "Artık oturum açtığınızda Hızlı temizlik yapılacak"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not add the sign-in task"
+msgstr "Oturum açma görevi eklenemedi"
+
+#: ui/pages/settings_page.cpp
+msgid "Task Scheduler refused the change. The switch is off."
+msgstr "Görev Zamanlayıcı değişikliği reddetti. Anahtar kapalı."
+
+#: ui/pages/settings_page.cpp
+msgid "Removing the sign-in task"
+msgstr "Oturum açma görevi kaldırılıyor"
+
+#: ui/pages/settings_page.cpp
+msgid "The sign-in task was removed"
+msgstr "Oturum açma görevi kaldırıldı"
+
+#: ui/pages/settings_page.cpp
+msgid "Could not remove the sign-in task"
+msgstr "Oturum açma görevi kaldırılamadı"
+
+#: ui/pages/settings_page.cpp
+msgid "Task Scheduler refused the change. The task is still there."
+msgstr "Görev Zamanlayıcı değişikliği reddetti. Görev hâlâ duruyor."
+
+#: ui/pages/settings_page.cpp
+msgid "Could not read the Task Scheduler state."
+msgstr "Görev Zamanlayıcı durumu okunamadı."
+
+#: ui/pages/settings_page.cpp
+msgid "Read it again"
+msgstr "Yeniden oku"
+
+#: ui/pages/settings_page.cpp
+msgid "Next run: {time}"
+msgstr "Sonraki çalışma: {time}"
+
+#: ui/pages/settings_page.cpp
+#: app/app_state.cpp
+msgid "Checking for updates"
+msgstr "Güncellemeler denetleniyor"
+
+#: ui/pages/settings_page.cpp
+msgid "This is the latest release."
+msgstr "Bu en son sürüm."
+
+#: ui/pages/settings_page.cpp
+msgid "Version {version} is available on GitHub."
+msgstr "GitHub'da {version} sürümü var."
+
+#: ui/pages/settings_page.cpp
+msgid "Could not reach GitHub. Check the connection and try again."
+msgstr "GitHub'a ulaşılamadı. Bağlantıyı kontrol edip tekrar deneyin."
+
+#: ui/pages/settings_page.cpp
+msgid "Asking GitHub for the latest release."
+msgstr "GitHub'dan en son sürüm soruluyor."
+
+#: ui/pages/settings_page.cpp
+msgid "Check now"
+msgstr "Şimdi denetle"
+
+#: ui/pages/settings_page.cpp
+msgid "Stop skipping"
+msgstr "Atlamayı bırak"
+
+#: ui/pages/settings_page.cpp
+msgid "{accounts} and {folders} found."
+msgstr "{accounts} ve {folders} bulundu."
+
+#: ui/pages/settings_page.cpp
+msgid "{n} library folder"
+msgid_plural "{n} library folders"
+msgstr[0] "{n} kütüphane klasörü"
+msgstr[1] "{n} kütüphane klasörü"
+
+#: ui/pages/settings_page.cpp
+msgid "Install Steam or start it once, then re-detect."
+msgstr "Steam'i yükleyin veya bir kez başlatın, ardından yeniden algılayın."
+
+#: ui/pages/settings_page.cpp
+msgid "Found"
+msgstr "Bulundu"
+
+#: ui/pages/settings_page.cpp
+msgid "Steam Tracer Cleaner looks for Steam in the registry and in Steam's default install folder. Until it is found, Cleanup, Audit and Configs have nothing to work on."
+msgstr "Steam Tracer Cleaner, Steam'i kayıt defterinde ve Steam'in varsayılan yükleme klasöründe arar. Steam bulunana kadar Temizlik, Denetim ve Yapılandırmalar sayfalarında yapılacak bir şey yoktur."
+
+#: ui/pages/settings_page.cpp
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "{n} klasör"
+msgstr[1] "{n} klasör"
+
+#: ui/pages/settings_page.cpp
+msgid "No library folders were found."
+msgstr "Kütüphane klasörü bulunamadı."
+
+#: ui/pages/settings_page.cpp
+msgid "{n} account signed in on this PC"
+msgid_plural "{n} accounts signed in on this PC"
+msgstr[0] "Bu bilgisayarda {n} hesapla giriş yapıldı"
+msgstr[1] "Bu bilgisayarda {n} hesapla giriş yapıldı"
+
+#: ui/pages/settings_page.cpp
+msgid "Choose accounts to keep"
+msgstr "Korunacak hesapları seç"
+
+#: ui/pages/settings_page.cpp
+msgid "On"
+msgstr "Açık"
+
+#: ui/pages/settings_page.cpp
+msgid "Off"
+msgstr "Kapalı"
+
+#: ui/pages/settings_page.cpp
+msgid "Repository on GitHub"
+msgstr "GitHub'daki depo"
+
+#: ui/pages/settings_page.cpp
+msgid "Releases and downloads"
+msgstr "Sürümler ve indirmeler"
+
+#: ui/pages/settings_page.cpp
+msgid "Changes are saved as you make them."
+msgstr "Değişiklikler yaptığınız anda kaydedilir."
+
+#: ui/pages/settings_page.cpp
+msgid "Search settings"
+msgstr "Ayarlarda ara"
+
+#: ui/pages/settings_page.cpp
+msgid "No setting name or description contains \"{query}\"."
+msgstr "Hiçbir ayar adı veya açıklaması \"{query}\" içermiyor."
+
+#: ui/pages/settings_page.cpp
+msgid "No matching settings"
+msgstr "Eşleşen ayar yok"
+
+#: ui/pages/settings_widgets.cpp
+msgid "This folder does not exist yet"
+msgstr "Bu klasör henüz yok"
+
+#: app/translations.cpp
+msgid "Updating the translations"
+msgstr "Çeviriler güncelleniyor"
+
+#. message
+#: core/autoexec.cpp
+msgid "The existing file could not be backed up: {error}"
+msgstr "Var olan dosya yedeklenemedi: {error}"
+
+#. message
+#: core/autoexec.cpp
+msgid "The file could not be copied: {error}"
+msgstr "Dosya kopyalanamadı: {error}"
+
+#: core/autoexec.cpp
+msgid "This game is not supported."
+msgstr "Bu oyun desteklenmiyor."
+
+#. message
+#: core/autoexec.cpp
+msgid "No installed copy of {game} was found in any Steam library."
+msgstr "Hiçbir Steam kütüphanesinde yüklü {game} bulunamadı."
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the file {path}"
+msgstr "Dosya silinemedi: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the folder {path}"
+msgstr "Klasör silinemedi: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Not a valid registry path: {path}"
+msgstr "Geçerli bir kayıt defteri yolu değil: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the registry value {path}"
+msgstr "Kayıt defteri değeri silinemedi: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not delete the registry key {path}"
+msgstr "Kayıt defteri anahtarı silinemedi: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not clear the registry value {path}"
+msgstr "Kayıt defteri değeri boşaltılamadı: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not set the registry value {path}"
+msgstr "Kayıt defteri değeri ayarlanamadı: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not read the Steam settings file {path}"
+msgstr "Steam ayar dosyası okunamadı: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "The Steam settings file has unexpected content: {path}"
+msgstr "Steam ayar dosyasında beklenmeyen içerik var: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not save the Steam settings file {path}"
+msgstr "Steam ayar dosyası kaydedilemedi: {path}"
+
+#. message
+#: core/cleaner.cpp
+msgid "Could not open the browser cookies in {path}"
+msgstr "Şu konumdaki tarayıcı çerezleri açılamadı: {path}"
+
+#: core/cleaner.cpp
+msgid "This kind of item is not supported"
+msgstr "Bu tür öğe desteklenmiyor"
+
+#: core/profile.cpp
+msgid "Quick Clean"
+msgstr "Hızlı temizlik"
+
+#: core/profile.cpp
+msgid "Caches, logs and crash reports. Steam rebuilds all of it."
+msgstr "Önbellekler, günlükler ve çökme raporları. Steam hepsini yeniden oluşturur."
+
+#: core/profile.cpp
+msgid "Account Reset"
+msgstr "Hesap sıfırlama"
+
+#: core/profile.cpp
+msgid "Quick Clean, plus saved sign-ins and Steam's cookies in your browsers. Excluded accounts stay signed in."
+msgstr "Hızlı temizlik, ayrıca kayıtlı girişler ve tarayıcılarınızdaki Steam çerezleri. Hariç tutulan hesapların oturumu açık kalır."
+
+#: core/profile.cpp
+msgid "Full Wipe"
+msgstr "Tam silme"
+
+#: core/profile.cpp
+msgid "Account Reset, plus game saves, screenshots and controller layouts. Excluded accounts are kept."
+msgstr "Hesap sıfırlama, ayrıca oyun kayıtları, ekran görüntüleri ve kontrolcü düzenleri. Hariç tutulan hesaplar korunur."
+
+#: core/profile.cpp
+msgid "Game Reset"
+msgstr "Oyun sıfırlama"
+
+#: core/profile.cpp
+msgid "Saves and settings of the games you choose. Other games and excluded accounts are left alone."
+msgstr "Seçtiğiniz oyunların kayıtları ve ayarları. Diğer oyunlara ve hariç tutulan hesaplara dokunulmaz."
+
+#: core/targets.cpp
+msgid "Steam crash reports"
+msgstr "Steam çökme raporları"
+
+#: core/targets.cpp
+msgid "Files Steam writes when it crashes. Nothing you use is lost. The dumps folder and .dmp files in the Steam folder."
+msgstr "Steam çöktüğünde yazdığı dosyalar. Kullandığınız hiçbir şey kaybolmaz. Steam klasöründeki dumps klasörü ve .dmp dosyaları."
+
+#: core/targets.cpp
+msgid "Steam logs"
+msgstr "Steam günlükleri"
+
+#: core/targets.cpp
+msgid "Records of what Steam did. Steam starts new ones. The logs folder, overlay logs and .last files in the Steam folder."
+msgstr "Steam'in yaptıklarının kayıtları. Steam yenilerini başlatır. Steam klasöründeki logs klasörü, oyun içi arayüz günlükleri ve .last dosyaları."
+
+#: core/targets.cpp
+msgid "Store and library data"
+msgstr "Mağaza ve kütüphane verileri"
+
+#: core/targets.cpp
+msgid "Steam downloads it again, so the library looks bare for a moment after the next start. appcache: httpcache, librarycache, appinfo.vdf, packageinfo.vdf."
+msgstr "Steam bunları yeniden indirir, bu yüzden sonraki açılıştan sonra kütüphane kısa bir süre boş görünür. appcache: httpcache, librarycache, appinfo.vdf, packageinfo.vdf."
+
+#: core/targets.cpp
+msgid "Download manifests"
+msgstr "İndirme manifestleri"
+
+#: core/targets.cpp
+msgid "Lists of downloaded game files, which also show which games this PC had. Steam gets them again when it updates a game. The depotcache folder of each library."
+msgstr "İndirilen oyun dosyalarının listeleri, bu bilgisayarda hangi oyunların bulunduğunu da gösterir. Steam bir oyunu güncellerken bunları yeniden alır. Her kütüphanedeki depotcache klasörü."
+
+#: core/targets.cpp
+msgid "Shader cache"
+msgstr "Gölgelendirici önbelleği"
+
+#: core/targets.cpp
+msgid "Graphics data games prepare on their first start. Games build it again, so that first start can stutter. steamapps\\shadercache in each library."
+msgstr "Oyunların ilk açılışta hazırladığı grafik verileri. Oyunlar bunları yeniden oluşturur, bu yüzden ilk açılış takılabilir. Her kütüphanedeki steamapps\\shadercache."
+
+#: core/targets.cpp
+msgid "Unfinished Workshop downloads"
+msgstr "Yarım kalan Atölye indirmeleri"
+
+#: core/targets.cpp
+msgid "Workshop items that were still downloading. Steam downloads them again. steamapps\\workshop\\temp and downloads in each library."
+msgstr "Hâlâ indirilmekte olan Atölye öğeleri. Steam bunları yeniden indirir. Her kütüphanedeki steamapps\\workshop\\temp ve downloads."
+
+#: core/targets.cpp
+msgid "Steam web cache"
+msgstr "Steam web önbelleği"
+
+#: core/targets.cpp
+msgid "Pages, cookies and sessions saved by Steam's built-in browser. Steam builds it again. htmlcache, GPUCache, Code Cache and Local State under %LOCALAPPDATA%\\Steam."
+msgstr "Steam'in yerleşik tarayıcısının kaydettiği sayfalar, çerezler ve oturumlar. Steam bunları yeniden oluşturur. %LOCALAPPDATA%\\Steam altındaki htmlcache, GPUCache, Code Cache ve Local State."
+
+#: core/targets.cpp
+msgid "Remembered accounts"
+msgstr "Hatırlanan hesaplar"
+
+#: core/targets.cpp
+msgid "The accounts on Steam's sign-in screen. They no longer show there; excluded accounts stay. config\\loginusers.vdf."
+msgstr "Steam'in giriş ekranındaki hesaplar. Artık orada görünmezler, hariç tutulan hesaplar kalır. config\\loginusers.vdf."
+
+#: core/targets.cpp
+msgid "Old Steam Guard files"
+msgstr "Eski Steam Guard dosyaları"
+
+#: core/targets.cpp
+msgid "Files older Steam versions used to skip the Steam Guard code. Current Steam no longer makes them. ssfn files in the Steam folder."
+msgstr "Eski Steam sürümlerinin Steam Guard kodunu atlamak için kullandığı dosyalar. Güncel Steam bunları artık oluşturmaz. Steam klasöründeki ssfn dosyaları."
+
+#: core/targets.cpp
+msgid "Sign-in registry values"
+msgstr "Kayıt defterindeki giriş değerleri"
+
+#: core/targets.cpp
+msgid "Which account Steam signs in to on its own, so Steam asks you to sign in again. With an excluded account, Steam signs in to that one instead. AutoLoginUser, RememberPassword, LastGameNameUsed and PseudoUUID under HKCU\\Software\\Valve\\Steam."
+msgstr "Steam'in kendiliğinden hangi hesaba giriş yaptığı. Kaldırılınca Steam yeniden giriş yapmanızı ister. Hariç tutulan bir hesap varsa Steam o hesaba giriş yapar. HKCU\\Software\\Valve\\Steam altındaki AutoLoginUser, RememberPassword, LastGameNameUsed ve PseudoUUID."
+
+#: core/targets.cpp
+msgid "Per-account registry keys"
+msgstr "Hesaplara ait kayıt defteri anahtarları"
+
+#: core/targets.cpp
+msgid "Settings older Steam versions kept for each account. Excluded accounts are skipped. HKCU\\Software\\Valve\\Steam\\Users."
+msgstr "Eski Steam sürümlerinin her hesap için tuttuğu ayarlar. Hariç tutulan hesaplar atlanır. HKCU\\Software\\Valve\\Steam\\Users."
+
+#: core/targets.cpp
+msgid "Running Steam notes"
+msgstr "Çalışan Steam'in notları"
+
+#: core/targets.cpp
+msgid "Registry notes about the running Steam process. Steam writes them again when it starts. HKCU\\Software\\Valve\\Steam\\ActiveProcess."
+msgstr "Çalışan Steam işlemi hakkında kayıt defterindeki notlar. Steam başladığında bunları yeniden yazar. HKCU\\Software\\Valve\\Steam\\ActiveProcess."
+
+#: core/targets.cpp
+msgid "Streaming devices and co-play"
+msgstr "Yayın cihazları ve coplay"
+
+#: core/targets.cpp
+msgid "Devices Steam paired for streaming and the co-play files of recent sessions. Skipped while any account is excluded. config\\remoteclients.vdf and coplay files."
+msgstr "Steam'in yayın için eşleştirdiği cihazlar ve son oturumların coplay dosyaları. Herhangi bir hesap hariç tutulurken atlanır. config\\remoteclients.vdf ve coplay dosyaları."
+
+#: core/targets.cpp
+msgid "Profile pictures"
+msgstr "Profil resimleri"
+
+#: core/targets.cpp
+msgid "Avatars Steam saved for you and your friends. Steam downloads them again; those of excluded accounts stay. config\\avatarcache."
+msgstr "Steam'in sizin ve arkadaşlarınız için kaydettiği avatarlar. Steam bunları yeniden indirir, hariç tutulan hesaplarınkiler kalır. config\\avatarcache."
+
+#: core/targets.cpp
+msgid "Game saves and settings"
+msgstr "Oyun kayıtları ve ayarları"
+
+#: core/targets.cpp
+msgid "Each account's local saves, game settings and Steam settings. Only saves kept in Steam Cloud can come back. Excluded accounts are kept. userdata\\<id>."
+msgstr "Her hesabın yerel oyun kayıtları, oyun ayarları ve Steam ayarları. Yalnızca Steam Cloud'da tutulan kayıtlar geri gelebilir. Hariç tutulan hesaplar korunur. userdata\\<id>."
+
+#: core/targets.cpp
+msgid "Steam Input layouts"
+msgstr "Steam Input düzenleri"
+
+#: core/targets.cpp
+msgid "Your controller button layouts. Layouts without a Steam Cloud copy are lost. userdata\\<id>\\config\\controller_configs and Steam Controller Configs."
+msgstr "Kontrolcü tuş düzenleriniz. Steam Cloud'da kopyası olmayan düzenler kaybolur. userdata\\<id>\\config\\controller_configs ve Steam Controller Configs."
+
+#: core/targets.cpp
+msgid "Steam cookies in your browsers"
+msgstr "Tarayıcılarınızdaki Steam çerezleri"
+
+#: core/targets.cpp
+msgid "Signs you out of the Steam store and community websites in Chrome, Edge, Brave, Vivaldi and Firefox. Close those browsers first."
+msgstr "Chrome, Edge, Brave, Vivaldi ve Firefox'ta Steam mağaza ve topluluk sitelerindeki oturumunuzu kapatır. Önce bu tarayıcıları kapatın."
+
+#: core/targets.cpp
+msgid "Game crash reports"
+msgstr "Oyun çökme raporları"
+
+#: core/targets.cpp
+msgid "Crash files of Steam, SteamVR and Valve games such as Counter-Strike 2 and Dota 2. Nothing you use is lost. %LOCALAPPDATA%\\CrashDumps."
+msgstr "Steam, SteamVR ve Counter-Strike 2, Dota 2 gibi Valve oyunlarının çökme dosyaları. Kullandığınız hiçbir şey kaybolmaz. %LOCALAPPDATA%\\CrashDumps."
+
+#: core/targets.cpp
+msgid "Saved sign-in tokens"
+msgstr "Kayıtlı giriş token'ları"
+
+#: core/targets.cpp
+msgid "Keep accounts signed in, so Steam asks for the password again. With an excluded account only the others' entries go; otherwise Steam makes the file anew. config\\config.vdf."
+msgstr "Hesapların oturumunu açık tutarlar, kaldırılınca Steam parolayı yeniden sorar. Hariç tutulan bir hesap varsa yalnızca diğerlerinin girdileri kaldırılır, yoksa Steam dosyayı baştan oluşturur. config\\config.vdf."
+
+#: core/targets.cpp
+msgid "Game stats cache"
+msgstr "Oyun istatistikleri önbelleği"
+
+#: core/targets.cpp
+msgid "Achievement and stats data saved for each game. Steam downloads it again. appcache\\stats."
+msgstr "Her oyun için kaydedilen başarım ve istatistik verileri. Steam bunları yeniden indirir. appcache\\stats."
+
+#: core/targets.cpp
+msgid "Big Picture web cache"
+msgstr "Big Picture web önbelleği"
+
+#: core/targets.cpp
+msgid "Web cache of Big Picture mode. Steam builds it again. tenfoot\\config\\httpcache."
+msgstr "Big Picture modunun web önbelleği. Steam bunu yeniden oluşturur. tenfoot\\config\\httpcache."
+
+#: core/targets.cpp
+msgid "Overlay web cache"
+msgstr "Oyun içi arayüz web önbelleği"
+
+#: core/targets.cpp
+msgid "Web cache of the browser in the in-game overlay. Steam builds it again. config\\overlayhtmlcache."
+msgstr "Oyun içi Steam arayüzündeki tarayıcının web önbelleği. Steam bunu yeniden oluşturur. config\\overlayhtmlcache."
+
+#: core/targets.cpp
+msgid "Unfinished game downloads"
+msgstr "Yarım kalan oyun indirmeleri"
+
+#: core/targets.cpp
+msgid "Parts of installs and updates that did not finish. Steam downloads them again from the start. steamapps\\downloading in each library."
+msgstr "Tamamlanmamış yükleme ve güncellemelerin parçaları. Steam bunları baştan indirir. Her kütüphanedeki steamapps\\downloading."
+
+#: core/targets.cpp
+msgid "Per-game registry entries"
+msgstr "Oyunlara ait kayıt defteri girdileri"
+
+#: core/targets.cpp
+msgid "What Steam noted for each game, such as language and install state. Steam adds entries again as needed. HKCU\\Software\\Valve\\Steam\\Apps."
+msgstr "Steam'in her oyun için not ettikleri, örneğin dil ve yükleme durumu. Steam gerektikçe girdileri yeniden ekler. HKCU\\Software\\Valve\\Steam\\Apps."
+
+#: core/targets.cpp
+msgid "steam:// link handler"
+msgstr "steam:// bağlantı ilişkilendirmesi"
+
+#: core/targets.cpp
+msgid "Lets links on websites open Steam. Steam registers it again when it starts. HKCR\\steam and HKCU\\Software\\Classes\\steam."
+msgstr "Web sitelerindeki bağlantıların Steam'i açmasını sağlar. Steam başladığında bunu yeniden kaydeder. HKCR\\steam ve HKCU\\Software\\Classes\\steam."
+
+#: core/targets.cpp
+msgid "Non-Steam games in your library"
+msgstr "Kütüphanenizdeki Steam dışı oyunlar"
+
+#: core/targets.cpp
+msgid "Programs you added to your Steam library yourself. They leave the library; excluded accounts are skipped. userdata\\<id>\\config\\shortcuts.vdf."
+msgstr "Steam kütüphanenize kendi eklediğiniz programlar. Kütüphaneden çıkarlar, hariç tutulan hesaplar atlanır. userdata\\<id>\\config\\shortcuts.vdf."
+
+#: core/targets.cpp
+msgid "Screenshots"
+msgstr "Ekran görüntüleri"
+
+#: core/targets.cpp
+msgid "Screenshots taken with Steam, for each account. They are deleted from this PC. userdata\\<id>\\760\\remote."
+msgstr "Her hesabın Steam ile aldığı ekran görüntüleri. Bu bilgisayardan silinirler. userdata\\<id>\\760\\remote."
+
+#: core/targets.cpp
+msgid "Inventory message cache"
+msgstr "Envanter iletisi önbelleği"
+
+#: core/targets.cpp
+msgid "Inventory notifications saved for each account. Steam gets them again. userdata\\<id>\\inventorymsgcache."
+msgstr "Her hesap için kaydedilen envanter bildirimleri. Steam bunları yeniden alır. userdata\\<id>\\inventorymsgcache."
+
+#: core/targets.cpp
+msgid "Account library images"
+msgstr "Hesapların kütüphane görselleri"
+
+#: core/targets.cpp
+msgid "Library artwork and details saved for each account. Steam downloads them again. userdata\\<id>\\config\\librarycache."
+msgstr "Her hesap için kaydedilen kütüphane görselleri ve ayrıntıları. Steam bunları yeniden indirir. userdata\\<id>\\config\\librarycache."
+
+#: core/targets.cpp
+msgid "Collections and hidden games"
+msgstr "Koleksiyonlar ve gizli oyunlar"
+
+#: core/targets.cpp
+msgid "Your library collections, hidden games and tags, for each account. They come back only from a Steam Cloud copy. userdata\\<id>\\7\\remote\\sharedconfig.vdf."
+msgstr "Her hesabın kütüphane koleksiyonları, gizli oyunları ve etiketleri. Yalnızca Steam Cloud'daki bir kopyadan geri gelirler. userdata\\<id>\\7\\remote\\sharedconfig.vdf."
+
+#: core/targets.cpp
+msgid "Installed game records"
+msgstr "Yüklü oyun bilgileri"
+
+#: core/targets.cpp
+msgid "The files that tell Steam a game is installed. Steam shows those games as not installed until you add them back. steamapps\\appmanifest_*.acf in each library."
+msgstr "Steam'e bir oyunun yüklü olduğunu bildiren dosyalar. Siz yeniden ekleyene kadar Steam bu oyunları yüklü değil olarak gösterir. Her kütüphanedeki steamapps\\appmanifest_*.acf."
+
+#: core/targets.cpp
+msgid "Saved sign-in tokens (this PC)"
+msgstr "Kayıtlı giriş token'ları (bu bilgisayar)"
+
+#: core/targets.cpp
+msgid "PC-wide tokens that keep accounts signed in, so Steam asks for the password again. With an excluded account only the others' entries go. %LOCALAPPDATA%\\Steam\\local.vdf."
+msgstr "Hesapların oturumunu açık tutan, bilgisayar genelindeki token'lar. Kaldırılınca Steam parolayı yeniden sorar. Hariç tutulan bir hesap varsa yalnızca diğerlerinin girdileri kaldırılır. %LOCALAPPDATA%\\Steam\\local.vdf."
+
+#: core/targets.cpp
+msgid "Game recording data"
+msgstr "Oyun videosu kayıtları"
+
+#: core/targets.cpp
+msgid "Steam Game Recording data for each account; excluded accounts are skipped. userdata\\<id>\\gamerecordings."
+msgstr "Her hesabın Steam oyun videosu kaydı verileri, hariç tutulan hesaplar atlanır. userdata\\<id>\\gamerecordings."
+
+#: core/targets.cpp
+msgid "Workshop message cache"
+msgstr "Atölye iletisi önbelleği"
+
+#: core/targets.cpp
+msgid "Workshop notifications saved for each account. Steam gets them again. userdata\\<id>\\ugcmsgcache."
+msgstr "Her hesap için kaydedilen Atölye bildirimleri. Steam bunları yeniden alır. userdata\\<id>\\ugcmsgcache."

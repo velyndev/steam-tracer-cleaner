@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "app/app_state.hpp"
+#include "core/i18n/i18n.hpp"
 
 namespace stc::ui {
 namespace {
@@ -39,14 +40,18 @@ struct RoutedToast {
 };
 std::vector<RoutedToast> g_routed_toasts;
 
-// Dialog filter specs; the pointers stay valid during the call.
-std::vector<COMDLG_FILTERSPEC> to_specs(std::span<const FileFilter> filters) {
+// Sets the file types of a dialog, which copies them.
+void set_filters(IFileDialog* dialog, std::span<const FileFilter> filters) {
+    std::vector<std::wstring> names;
+    names.reserve(filters.size());  // the specs point into it
     std::vector<COMDLG_FILTERSPEC> specs;
-    specs.reserve(filters.size());
     for (const auto& f : filters) {
-        specs.push_back({f.name, f.pattern});
+        names.push_back(from_utf8(f.name));
+        specs.push_back({names.back().c_str(), f.pattern});
     }
-    return specs;
+    if (!specs.empty()) {
+        dialog->SetFileTypes(static_cast<UINT>(specs.size()), specs.data());
+    }
 }
 
 std::optional<std::filesystem::path> run_dialog(IFileDialog* dialog) {
@@ -145,21 +150,29 @@ std::wstring from_utf8(std::string_view s) {
 
 std::string path_to_utf8(const std::filesystem::path& p) { return to_utf8(p.native()); }
 
+std::string to_lower(std::string_view s) {
+    std::wstring wide = from_utf8(s);
+    if (!wide.empty()) {
+        CharLowerBuffW(wide.data(), static_cast<DWORD>(wide.size()));
+    }
+    return to_utf8(wide);
+}
+
 std::string format_bytes(std::uint64_t bytes) {
     constexpr std::uint64_t kKiB = 1024ULL;
     constexpr std::uint64_t kMiB = kKiB * 1024ULL;
     constexpr std::uint64_t kGiB = kMiB * 1024ULL;
-    char buf[64];
+    const auto in = [bytes](std::uint64_t unit) { return static_cast<double>(bytes) / static_cast<double>(unit); };
     if (bytes >= kGiB) {
-        std::snprintf(buf, sizeof(buf), "%.2f GiB", static_cast<double>(bytes) / static_cast<double>(kGiB));
-    } else if (bytes >= kMiB) {
-        std::snprintf(buf, sizeof(buf), "%.1f MiB", static_cast<double>(bytes) / static_cast<double>(kMiB));
-    } else if (bytes >= kKiB) {
-        std::snprintf(buf, sizeof(buf), "%.0f KiB", static_cast<double>(bytes) / static_cast<double>(kKiB));
-    } else {
-        std::snprintf(buf, sizeof(buf), "%llu B", static_cast<unsigned long long>(bytes));
+        return i18n::format_decimal(in(kGiB), 2) + " GiB";
     }
-    return buf;
+    if (bytes >= kMiB) {
+        return i18n::format_decimal(in(kMiB), 1) + " MiB";
+    }
+    if (bytes >= kKiB) {
+        return i18n::format_decimal(in(kKiB), 0) + " KiB";
+    }
+    return std::to_string(bytes) + " B";
 }
 
 namespace {
@@ -183,10 +196,6 @@ bool parse_backup_timestamp(std::wstring_view stamp, SYSTEMTIME* utc) {
            digits(11, 2, &utc->wMinute) && digits(13, 2, &utc->wSecond);
 }
 
-std::string count_ago(long long n, const char* one, const char* many) {
-    return std::to_string(n) + " " + (n == 1 ? one : many) + " ago";
-}
-
 }  // namespace
 
 std::string format_backup_age(std::wstring_view stamp) {
@@ -205,14 +214,14 @@ std::string format_backup_age(std::wstring_view stamp) {
     constexpr long long kMinute = 60;
     constexpr long long kHour = 60 * kMinute;
     constexpr long long kDay = 24 * kHour;
-    if (seconds < kMinute) return "Just now";
-    if (seconds < kHour) return count_ago(seconds / kMinute, "minute", "minutes");
-    if (seconds < kDay) return count_ago(seconds / kHour, "hour", "hours");
-    if (seconds < 2 * kDay) return "Yesterday";
-    if (seconds < 14 * kDay) return count_ago(seconds / kDay, "day", "days");
-    if (seconds < 60 * kDay) return count_ago(seconds / (7 * kDay), "week", "weeks");
-    if (seconds < 365 * kDay) return count_ago(seconds / (30 * kDay), "month", "months");
-    return count_ago(seconds / (365 * kDay), "year", "years");
+    if (seconds < kMinute) return tr("Just now");
+    if (seconds < kHour) return trn("{n} minute ago", "{n} minutes ago", seconds / kMinute);
+    if (seconds < kDay) return trn("{n} hour ago", "{n} hours ago", seconds / kHour);
+    if (seconds < 2 * kDay) return tr("Yesterday");
+    if (seconds < 14 * kDay) return trn("{n} day ago", "{n} days ago", seconds / kDay);
+    if (seconds < 60 * kDay) return trn("{n} week ago", "{n} weeks ago", seconds / (7 * kDay));
+    if (seconds < 365 * kDay) return trn("{n} month ago", "{n} months ago", seconds / (30 * kDay));
+    return trn("{n} year ago", "{n} years ago", seconds / (365 * kDay));
 }
 
 std::string format_backup_timestamp(std::wstring_view stamp) {
@@ -252,24 +261,21 @@ bool open_in_explorer(const std::filesystem::path& path) {
 
 void set_dialog_owner(void* hwnd) { g_dialog_owner = static_cast<HWND>(hwnd); }
 
-std::optional<std::filesystem::path> open_file_dialog(const wchar_t* title, std::span<const FileFilter> filters) {
+std::optional<std::filesystem::path> open_file_dialog(const char* title, std::span<const FileFilter> filters) {
     ComPtr<IFileOpenDialog> dialog;
     if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog)))) {
         spdlog::warn("open_file_dialog: CoCreateInstance failed");
         return std::nullopt;
     }
-    const auto specs = to_specs(filters);
-    if (!specs.empty()) {
-        dialog->SetFileTypes(static_cast<UINT>(specs.size()), specs.data());
-    }
-    dialog->SetTitle(title);
+    set_filters(dialog.Get(), filters);
+    dialog->SetTitle(from_utf8(title).c_str());
     DWORD flags = 0;
     dialog->GetOptions(&flags);
     dialog->SetOptions(flags | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST);
     return run_dialog(dialog.Get());
 }
 
-std::optional<std::filesystem::path> save_file_dialog(const wchar_t* title, std::span<const FileFilter> filters,
+std::optional<std::filesystem::path> save_file_dialog(const char* title, std::span<const FileFilter> filters,
                                                       const wchar_t* default_name,
                                                       const wchar_t* default_extension) {
     ComPtr<IFileSaveDialog> dialog;
@@ -277,11 +283,8 @@ std::optional<std::filesystem::path> save_file_dialog(const wchar_t* title, std:
         spdlog::warn("save_file_dialog: CoCreateInstance failed");
         return std::nullopt;
     }
-    const auto specs = to_specs(filters);
-    if (!specs.empty()) {
-        dialog->SetFileTypes(static_cast<UINT>(specs.size()), specs.data());
-    }
-    dialog->SetTitle(title);
+    set_filters(dialog.Get(), filters);
+    dialog->SetTitle(from_utf8(title).c_str());
     if (default_name != nullptr) {
         dialog->SetFileName(default_name);
     }
@@ -294,13 +297,13 @@ std::optional<std::filesystem::path> save_file_dialog(const wchar_t* title, std:
     return run_dialog(dialog.Get());
 }
 
-std::optional<std::filesystem::path> pick_folder(const wchar_t* title) {
+std::optional<std::filesystem::path> pick_folder(const char* title) {
     ComPtr<IFileOpenDialog> dialog;
     if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog)))) {
         spdlog::warn("pick_folder: CoCreateInstance failed");
         return std::nullopt;
     }
-    dialog->SetTitle(title);
+    dialog->SetTitle(from_utf8(title).c_str());
     DWORD flags = 0;
     dialog->GetOptions(&flags);
     dialog->SetOptions(flags | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST);
@@ -541,6 +544,17 @@ facet::ToastId show_action_toast(const char* text, const facet::ToastOptions& op
     return id;
 }
 
+float button_width(const char* label) {
+    const facet::TextStyle style = facet::ControlTextStyle(facet::ResolveControlSize(facet::ControlSize::Inherit));
+    const float text = facet::MeasureText(style, label, ImGui::FindRenderedTextEnd(label)).x;
+    return std::ceil(text / facet::Scale() + 2.0F * facet::T().spacing.md + 1.0F);
+}
+
+float small_pill_height() {
+    return std::round(std::round(facet::MeasureText(facet::TextStyle::Caption, "Ag").y) +  // i18n: not shown
+                      facet::Px(facet::T().spacing.xs));
+}
+
 void poll_toast_actions() {
     const int frame = ImGui::GetFrameCount();
     for (std::size_t i = 0; i < g_routed_toasts.size();) {
@@ -566,17 +580,17 @@ void steam_not_found_state(stc::app::AppState& state) {
     const float height = ImGui::GetContentRegionAvail().y / facet::Scale();
     facet::EmptyStateOptions options;
     options.message =
-        "Steam Tracer Cleaner looks for Steam in the registry and in its default install folder. "
-        "Install Steam or start it once, then re-detect.";
+        tr("Steam Tracer Cleaner looks for Steam in the registry and in its default install folder. "
+           "Install Steam or start it once, then re-detect.");
     options.icon = facet::Icon("warning");
-    options.actionLabel = "Re-detect Steam";
+    options.actionLabel = trl("Re-detect Steam");
     options.height = std::max(0.0F, height);
-    if (facet::EmptyState("Steam was not found###steam-not-found", options)) {
+    if (facet::EmptyState(trl("Steam was not found###steam-not-found"), options)) {
         state.refresh_steam();
         if (state.install) {
-            facet::ShowToast("Steam found", {.tone = facet::Tone::Success});
+            facet::ShowToast(tr("Steam found"), {.tone = facet::Tone::Success});
         } else {
-            facet::ShowToast("Steam is still not found", {.tone = facet::Tone::Warning});
+            facet::ShowToast(tr("Steam is still not found"), {.tone = facet::Tone::Warning});
         }
     }
 }
